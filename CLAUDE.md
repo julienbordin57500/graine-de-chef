@@ -22,7 +22,9 @@ Une **journée en trois temps** (durées dans `PH`, section « Données du jeu �
 - **Produits de saison** (récolte à la main seulement, pas de machine) : hiver châtaigne (marrons chauds, bûche),
   printemps fraise, été pastèque, automne potiron. Les plats de saison valent plus et les clients les préfèrent.
 - Paliers : Food truck → Bistrot → Brasserie → Restaurant étoilé, puis **prestige** (« Nouveau resto », étoiles +10 % pour toujours).
-- Musique lofi fabriquée en direct (Web Audio), bruitages, réglages dans la roue dentée.
+- **Musique coupée le 05/12** (Julien trouvait le grésillement horrible) : il prépare une playlist lofi d'environ 45 min
+  à mettre à la place (fichier audio). Le code de l'ancienne musique (`Music`) reste car les bruitages passent par lui.
+  Bruitages et réglages dans la roue dentée.
 - Partie enregistrée sur le téléphone (`localStorage`, clé `graine-de-chef-v1`). Rien sur un serveur.
 - Équilibrage testé avec un joueur automatique : jour 1 ≈ 450 €, Bistrot vers le jour 4-7, Brasserie vers le jour 11 (≈ 4 min 30 par journée).
 

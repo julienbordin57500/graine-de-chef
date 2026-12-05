@@ -1,5 +1,8 @@
 # Historique de Graine de Chef
 
+## 05/12/2026 — musique retirée
+- Grésillement jugé horrible par Julien : la musique fabriquée en direct est coupée, en attendant sa playlist lofi.
+
 ## 05/12/2026 — v3 : la journée en trois temps
 - Demande de Julien : récolte le matin (avec quelqu'un qui achète les produits bruts), mise en place en cuisine
   (tapoter pour accélérer + une interaction), service du soir plus long où l'on confirme chaque vente, sans ennui.

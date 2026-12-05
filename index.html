@@ -1186,8 +1186,7 @@ function sheetPhaseEnd(p){
   else{const dr=S.rep-T.rep0,row=(a,b,c='')=>`<div class="${c}"><span>${a}</span><b>${b}</b></div>`;
     openSheet(`<div class="center">${bigIk('moon')}<h2>Fin du jour ${S.day-1}</h2></div><div class="recap">${row('Produits récoltés',fmt(T.harvest))}${T.market?row('Vendu au marché',eur(T.market)):''}${row('Plats préparés',fmt(T.cooked))}${row('Clients servis',fmt(T.served))}${T.lost?row('Clients repartis',fmt(T.lost)):''}${row('Meilleure série','×'+T.best)}${T.tips?row('Pourboires',eur(T.tips)):''}${row('Réputation',(dr>=0?'+':'−')+fmtN(Math.abs(dr)))}${row('Gagné aujourd\'hui',eur(T.money),'big')}</div><button class="btn wide" data-act="start">Jour ${S.day}</button>`);}
 }
-function sheetSettings(){openSheet(`<h2>Réglages</h2><div class="card" style="margin-top:16px"><div class="row"><div class="grow"><div class="nm">Musique</div><div class="ds">Ambiance lofi tranquille</div></div><button class="switch${S.music?' on':''}" data-act="music" aria-pressed="${S.music}" aria-label="Musique"></button></div>`+
-  `<div class="row" style="margin-top:14px"><div class="grow"><div class="nm">Bruitages</div><div class="ds">Récoltes, ventes, cuisine</div></div><button class="switch${S.sound?' on':''}" data-act="sound" aria-pressed="${S.sound}" aria-label="Bruitages"></button></div></div>`+
+function sheetSettings(){openSheet(`<h2>Réglages</h2><div class="card" style="margin-top:16px"><div class="row"><div class="grow"><div class="nm">Bruitages</div><div class="ds">Récoltes, ventes, cuisine</div></div><button class="switch${S.sound?' on':''}" data-act="sound" aria-pressed="${S.sound}" aria-label="Bruitages"></button></div></div>`+
   `<h3>Ta partie</h3><div class="card"><div class="ds">Saison : <b>${Z.n.replace(/^l'|^le /,'')}</b> (elle suit le calendrier)</div><div class="ds">Journées terminées : <b>${fmt(S.stats.days||0)}</b></div><div class="ds">Plats vendus : <b>${fmt(S.stats.sold)}</b></div><div class="ds">Meilleure série : <b>×${S.stats.best||0}</b></div><div class="ds">Gagné en tout : <b>${eur(S.stats.earnAll)}</b></div><div class="ds">Étoiles : <b>${S.stars}</b></div></div>`+
   `<button class="btn alt wide" data-act="reset">Recommencer à zéro</button><button class="btn wide" data-act="close">Fermer</button>`);}
 function sheetAdd(){const list=DISHES.filter(id=>S.unlockedRecipes[id]&&inSeason(id)&&!S.carte.includes(id)),n=slots()-S.carte.length;
@@ -1338,7 +1337,7 @@ const Snd={t:{},
   tick(){if(this.can()&&this.ok('tick',400))this.tone(1250,1250,.05,'square',.035);},
   fanfare(){if(this.can())[523,659,784,1046].forEach((f,i)=>this.tone(f,f,.3,'triangle',.14,i*.1));}
 };
-function unlockAudio(){Music.init();if(!Music.ctx)return;if(Music.ctx.state!=='running')Music.ctx.resume();if(S.music&&!Music.playing)Music.start();}
+function unlockAudio(){Music.init();if(!Music.ctx)return;if(Music.ctx.state!=='running')Music.ctx.resume();}
 
 /* ================= Temps qui passe ================= */
 function catchUp(sec){
@@ -1364,7 +1363,7 @@ document.addEventListener('pointerdown',e=>{
   const t=e.target.closest('[data-tap]');if(t)harvest(t.dataset.tap,t,e);});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;act(el.dataset.act,el);});
 ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
-document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(Music.ctx)Music.ctx.suspend();}else{if(Music.ctx&&S.music)Music.ctx.resume();tick();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(Music.ctx)Music.ctx.suspend();}else{if(Music.ctx)Music.ctx.resume();tick();}});
 addEventListener('pagehide',save);
 renderAll();
 if(!S.seen){S.seen=true;sheetWelcome();}
