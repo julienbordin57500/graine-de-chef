@@ -620,6 +620,19 @@ body.frenzy .plot .crop{animation-duration:.35s}
 .ps-board .btn.ps-team{min-height:46px;margin-top:10px;font-size:17px}
 .ps-tm{margin:6px 0 0;font:600 12px var(--f);color:var(--cream)}
 .btag.v{background:#FFC3D8}
+
+/* ===== v7.2 : main du tuto, grenier, habitants ===== */
+.psign{padding-top:calc(env(safe-area-inset-top) + 104px)}
+.hand{position:fixed;z-index:18;width:56px;height:56px;pointer-events:none;transition:left .25s,top .25s}
+.hand svg{width:100%;height:100%;transform-origin:21px 5px;animation:handTap 1s ease-in-out infinite}
+.hand::before{content:"";position:absolute;left:7px;top:-9px;width:28px;height:28px;border-radius:50%;border:3px solid #fff;opacity:0;animation:handRing 1s ease-out infinite}
+@keyframes handTap{0%,100%{transform:translate(7px,12px) rotate(-8deg)}45%{transform:none}60%{transform:scale(.9)}}
+@keyframes handRing{0%,45%{transform:scale(.4);opacity:0}55%{opacity:.95}100%{transform:scale(1.5);opacity:0}}
+.gren{display:flex;align-items:center;gap:10px;padding:10px;background:#FFE07A;border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink)}
+.gr-ic{width:58px;height:58px;flex:none}.gr-ic svg{width:100%;height:100%}
+.gren .nm{font:18px/1.1 var(--fT);white-space:normal}.gren .ds{font:600 13px/1.25 var(--f);margin-top:2px}
+.gren .btn{min-height:44px;padding:4px 14px 4px 8px;font-size:18px}
+.gr-ch{width:120px;height:120px}
 </style>
 </head>
 <body data-tab="potager">
@@ -891,10 +904,19 @@ function custSVG(seed,type,mood){
   if(type==='noel'){body='#D93A2F';neck='';top=`<path d="M8 22C8 6 30 4 39 13L34 22Z" fill="#D93A2F" ${OL}/><rect x="6" y="19" width="32" height="7" rx="3.5" fill="#fff" ${OL}/><circle cx="39" cy="12" r="4" fill="#fff" ${OL}/>`;extra=`<path d="M11 31C11 47 33 47 33 31C29 37 15 37 11 31Z" fill="#fff" ${OL}/>`;brow='';}
   if(type==='or'){body='#F7B32F';top=`<path d="M10 19L11 7L17 12L22 5L27 12L33 7L34 19Z" fill="#FFD25E" ${OL}/>`;extra=`<path d="M15 42L22 45L15 48ZM29 42L22 45L29 48Z" fill="#FFF6E6" ${OL}/>`;}
   if(type==='mamie'){body='#D9418C';brow='#9C8F7C';top=`<circle cx="22" cy="9.5" r="6" fill="#E8DCC8" ${OL}/><path d="M8 27C7 11 37 11 36 27C33 20 27 17.5 22 18.5C17 17.5 11 20 8 27Z" fill="#E8DCC8" ${OL}/>`;neck=`<path d="M14 44Q22 49 30 44L29 64H15Z" fill="#FFF6E6" ${OL}/><path d="M18 54h8" stroke="#D9418C" stroke-width="2" stroke-linecap="round"/>`;extra=`<g fill="none" stroke="${O}" stroke-width="1.6"><circle cx="18.2" cy="28" r="3.4"/><circle cx="25.8" cy="28" r="3.4"/><path d="M21.6 27.6h.8"/></g><circle cx="13" cy="32.5" r="2.2" fill="#F4A6A0"/><circle cx="31" cy="32.5" r="2.2" fill="#F4A6A0"/>`;}
+  if(/^v\d$/.test(String(type))){const n=+type[1];back='';neck='';brow='#3B2A20';extra='';
+    if(n===0){body='#C7B3EE';top=`<path d="M7.5 27C6 10 38 10 36.5 27C33 20 11 20 7.5 27Z" fill="#9C6ADE" ${OL}/><circle cx="15" cy="18" r="1.4" fill="#fff"/><circle cx="22" cy="14.5" r="1.4" fill="#fff"/><circle cx="29" cy="18" r="1.4" fill="#fff"/><path d="M34 25l6 4-5 3z" fill="#9C6ADE" ${OL}/>`;extra=`<g fill="#fff" stroke="${O}" stroke-width="1">${[[15.5,43.5],[18.5,45.2],[22,45.8],[25.5,45.2],[28.5,43.5]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.5"/>`).join('')}</g>`;}
+    else if(n===1){body='#3B4A6B';brow='#8E8676';top=`<path d="M8.5 29C7 21 9 17 12.5 16L13.5 26ZM35.5 29C37 21 35 17 31.5 16L30.5 26Z" fill="#B9B2A6" ${OL}/>`;neck=`<path d="M15.5 42L22 46.5L18 50.5ZM28.5 42L22 46.5L26 50.5Z" fill="#fff" ${OL}/>`;extra=`<path d="M9 49L27 64H31L13 46Z" fill="#3E63C9"/><path d="M13 46L31 64H35L17 44Z" fill="#fff"/><path d="M17 44L35 64H36.5L37 60L21 43Z" fill="#E5483B"/><path d="M16.5 32Q19.5 29.8 22 31.6Q24.5 29.8 27.5 32Q25 34.2 22 32.9Q19 34.2 16.5 32Z" fill="#B9B2A6" stroke="${O}" stroke-width="1.4" stroke-linejoin="round"/>`;}
+    else if(n===2){body='#3B6FB6';top=`<path d="M8 22C8 10 36 10 36 22Z" fill="#3B6FB6" ${OL}/><rect x="10" y="17" width="24" height="3.5" fill="#F7B32F"/><path d="M6 22H40Q41 25.5 37 25.5H8Q5 25.5 6 22Z" fill="#2B5590" ${OL}/>`;extra=`<path d="M11 47L31 63" stroke="#8A5634" stroke-width="3.5" stroke-linecap="round"/>`;}
+    else if(n===3){body='#C9402F';back=`<path d="M7.5 27C6 12 38 12 36.5 27L38 48C33 51 28 49 28 46H16C16 49 11 51 6 48Z" fill="#6B3E26" ${OL}/>`;top=`<path d="M8.5 26C8 11 36 11 35.5 26C30 20 20 21 8.5 26Z" fill="#6B3E26" ${OL}/>`;extra=`<g fill="none" stroke="${O}" stroke-width="1.6"><circle cx="18.2" cy="28" r="3.4"/><circle cx="25.8" cy="28" r="3.4"/><path d="M21.6 27.6h.8"/></g>`;}
+    else if(n===4){body='#F7B32F';top=`<path d="M8 24C8 10 36 10 36 24Z" fill="#5DB443" ${OL}/><path d="M9 23Q2 23 3 19Q5 17 10 19Z" fill="#3F8A2C" ${OL}/><circle cx="22" cy="11" r="1.6" fill="#3F8A2C"/>`;extra=`<g fill="#C9873E"><circle cx="15" cy="32" r=".9"/><circle cx="17.2" cy="33.6" r=".9"/><circle cx="29" cy="32" r=".9"/><circle cx="26.8" cy="33.6" r=".9"/></g>`;}
+    else if(n===5){body='#7FCBEA';top=`<circle cx="22" cy="11.5" r="5.5" fill="#2E2219" ${OL}/><path d="M8 26C8 10 36 10 36 26C32 19 12 19 8 26Z" fill="#2E2219" ${OL}/><path d="M13 16L15 8.5H29L31 16Z" fill="#fff" ${OL}/><path d="M22 10v4.4M19.8 12.2h4.4" stroke="#E5483B" stroke-width="1.8"/>`;}
+    else if(n===6){body='#4E7F52';brow='#8E8676';top=`<path d="M10 31C11 45 33 45 34 31C31 36.5 13 36.5 10 31Z" fill="#D8D0BE" ${OL}/><path d="M9 21C9 9 35 9 35 21Z" fill="#F2C230" ${OL}/><path d="M4 23Q22 15.5 40 23Q40.5 26.5 36 25.5Q22 21 8 25.5Q3.5 26.5 4 23Z" fill="#F2C230" ${OL}/>`;}
+    else{body='#5DB443';neck=`<path d="M16 42.4Q22 46 28 42.4L26 64H18Z" fill="#FFF6E6" ${OL}/>`;top=`<path d="M8 26C8 10 36 10 36 26C32 19 12 19 8 26Z" fill="#B5352A" ${OL}/>`+[0,72,144,216,288].map(a=>`<circle cx="${(31+3*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(13+3*Math.sin(a*Math.PI/180)).toFixed(1)}" r="2.6" fill="#FF8FB8" stroke="${O}" stroke-width="1.2"/>`).join('')+`<circle cx="31" cy="13" r="1.8" fill="#F7B32F"/>`;}}
   if(type==='marche'){top=`<path d="M7 27C5 9 39 9 37 27C33 19 11 19 7 27Z" fill="${hat}" ${OL}/><circle cx="36" cy="25" r="3" fill="${hat}" ${OL}/>`;extra=`<path d="M13 47h18v17H13z" fill="#FFF6E6" ${OL}/>`;}
   const ears=`<circle cx="8.6" cy="28.5" r="3.2" fill="${sk}" ${OL}/><circle cx="35.4" cy="28.5" r="3.2" fill="${sk}" ${OL}/>`+(er?`<circle cx="8.2" cy="33.3" r="1.7" fill="#F7B32F" stroke="${O}" stroke-width="1.2"/><circle cx="35.8" cy="33.3" r="1.7" fill="#F7B32F" stroke="${O}" stroke-width="1.2"/>`:'');
   const calm=!mood||mood==='ok',brows=calm&&brow?`<path d="M16.3 23.7q1.9-1.3 3.8 0M23.9 23.7q1.9-1.3 3.8 0" fill="none" stroke="${brow}" stroke-width="1.5" stroke-linecap="round"/>`:'';
-  const glass=gl&&type!=='critique'&&type!=='mamie'?`<g fill="none" stroke="${O}" stroke-width="1.6" stroke-linecap="round"><circle cx="18.2" cy="28" r="3.3"/><circle cx="25.8" cy="28" r="3.3"/><path d="M21.5 27.4h1M14.9 27.4H10.6M29.1 27.4h4.3"/></g>`:'';
+  const glass=gl&&type!=='critique'&&type!=='mamie'&&!/^v\d$/.test(String(type))?`<g fill="none" stroke="${O}" stroke-width="1.6" stroke-linecap="round"><circle cx="18.2" cy="28" r="3.3"/><circle cx="25.8" cy="28" r="3.3"/><path d="M21.5 27.4h1M14.9 27.4H10.6M29.1 27.4h4.3"/></g>`:'';
   return `<svg viewBox="0 0 44 64" aria-hidden="true">${back}<path d="M7 64C7 47 13 41 22 41C31 41 37 47 37 64Z" fill="${body}" ${OL}/><path d="M12.6 53L13.6 64M31.4 53L30.4 64" stroke="${O}" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>${neck}${ears}<circle cx="22" cy="27" r="14" fill="${sk}" ${OL}/>${brows}${top}${calm?face(22,28,.7):moodFace(22,28,mood)}${glass}${extra}</svg>`;
 }
 const skinOf=seed=>{const r=rng(seed);return SKIN[r()*SKIN.length|0];};
@@ -1000,7 +1022,7 @@ const DAYSEC=180;
 const newToday=rep=>({xp:0,keys:0,vil:0,nx:0,team:0,gift:0,night:0,crows:0,cafe:0,gold:0,stars:0,bonus:0,harvest:0,market:0,cooked:0,served:0,money:0,dish:0,tips:0,lost:0,burnt:0,best:0,perfect:0,order:0,orderFail:false,rep0:rep||0});
 function fresh(){
   const inv={},prices={};[...RAW,...DISHES].forEach(k=>inv[k]=0);DISHES.forEach(k=>prices[k]=1);
-  return {v:7,keys:0,reno:{},vil:{},tut:{},tutOff:false,legacy:false,night:null,xp:0,lvl:1,mast:{},defis:[],defAll:false,gift:{last:'',streak:0},money:0,rep:0,palier:0,stars:0,inv,prices,unlockedItems:{patate:true},unlockedRecipes:{frites:true},
+  return {v:7,keys:0,reno:{},vil:{},tut:{},tutOff:false,legacy:false,night:null,feu:0,xp:0,lvl:1,mast:{},defis:[],defAll:false,gift:{last:'',streak:0},money:0,rep:0,palier:0,stars:0,inv,prices,unlockedItems:{patate:true},unlockedRecipes:{frites:true},
     machines:{},commis:{},cook:{},boost:{},carte:['frites'],tools:0,tables:0,deco:0,vitrine:0,serveur:0,
     day:1,phase:'pause',next:'matin',pt:0,queue:[],coins:[],qNo:1,offer:null,combo:0,rush:0,svT:0,acc:0,
     ev:null,orders:[],order:null,deal:null,yday:{dish:0,served:0,harvest:0,cooked:0},today:newToday(0),
@@ -1303,7 +1325,7 @@ function startPhase(p){
   if(!PH[p])return;
   if(p==='plan'){S.today=newToday(S.rep);rollDay();S.phase='plan';S.next=null;S.pt=0;S.offer=null;
     closeSheet();renderTop();renderPhase();if(tab!=='potager')setTab('potager');else renderTab(true);setTimeout(sheetPlan,320);save();return;}
-  S.phase=p;S.pt=phT(p);if(p==='soir'&&S.night)S.night.b=0;S.next=null;S.acc=0;S.combo=0;S.svT=0;
+  S.phase=p;S.pt=phT(p);if(p==='soir'&&S.night)S.night.b=0;if(p==='soir'&&S.feu>0){S.feu--;S.rush=20;setTimeout(()=>toast('Coup de feu d\'ouverture : tout rapporte double pendant 20 s'),700);}S.next=null;S.acc=0;S.combo=0;S.svT=0;
   EV={offer:4,gold:U01(7,12),goldN:0,over:U01(9,14),goldC:U01(18,40),crow:U01(4,7)};goldVeg=null;overEv=null;crow=null;bk=0;bkF=0;pfS=0;
   closeSheet();renderPhase();
   if(tab!==PH[p].tab)setTab(PH[p].tab);else renderTab(true);
@@ -1794,7 +1816,7 @@ function hallSync(goneId,instant){
   const h=$('.hall');if(!h)return;let w=0;const seen=new Set();
   for(const c of S.queue){seen.add(c.id);let el=h.querySelector(`.cust[data-cid="${c.id}"]`);
     if(!el){el=document.createElement('div');el.className='cust k-'+c.k;el.dataset.cid=c.id;
-      el.innerHTML=`<div class="cs">${custSVG(c.seed,c.k)}</div><div class="bub">${art(c.d)}<span class="pb"><i data-bar="q:${c.id}"></i></span>${c.vil!=null?`<span class="btag v">${VIL[c.vil].n}</span>`:TAG[c.k]?`<span class="btag">${TAG[c.k]}</span>`:''}</div>`;
+      el.innerHTML=`<div class="cs">${custSVG(c.seed,c.vil!=null?'v'+c.vil:c.k)}</div><div class="bub">${art(c.d)}<span class="pb"><i data-bar="q:${c.id}"></i></span>${c.vil!=null?`<span class="btag v">${VIL[c.vil].n}</span>`:TAG[c.k]?`<span class="btag">${TAG[c.k]}</span>`:''}</div>`;
       h.appendChild(el);if(!instant){placeEl(el,ENTRY);el.style.opacity=0;el.offsetWidth;el.style.opacity=1;}}
     const p=c.st==='wait'?DOORP[Math.min(w++,1)]:SEATP[c.seat];
     if(placeEl(el,p)&&!instant)walkEl(el);
@@ -1898,6 +1920,7 @@ function CAN(k){const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.slice(i+1
     case'prest':return S.palier>=3&&prestGain()>=1;
     case'add':return S.carte.length<slots()&&DISHES.some(id=>S.unlockedRecipes[id]&&inSeason(id)&&!S.carte.includes(id));
     case'ord':return!!S.order&&!S.order.done&&(S.inv[S.order.d]||0)>=S.order.qty;
+    case'grenier':return S.keys>=GREN&&!timed()&&chapDone(0);
     case'reno':{const[i,j]=b.split('-').map(Number);return chapOpen(i)&&!timed()&&S.keys>=RENO[i].it[j].c;}
   }return true;}
 function BAR(k){const[a,b]=k.split(':');
@@ -1917,7 +1940,7 @@ function update(){
   defCheck();
   const rd=S.defis.some(d=>d.done&&!d.cl)||(!S.defAll&&S.defis.length>0&&S.defis.every(d=>d.cl));if(defBtn._r!==rd){defBtn._r=rd;defBtn.classList.toggle('ready',rd);}
   if(defBtn.hidden!==!S.defis.length)defBtn.hidden=!S.defis.length;
-  const nd=canReno();if(navDot!==nd){navDot=nd;const nb=document.querySelector('#nav [data-act="tab:domaine"]');if(nb)nb.classList.toggle('dot',nd);}
+  const nd=domDot();if(navDot!==nd){navDot=nd;const nb=document.querySelector('#nav [data-act="tab:domaine"]');if(nb)nb.classList.toggle('dot',nd);}
   const lk=S.lvl+':'+Math.floor(S.xp/xpNeed(S.lvl)*24);if(lk!==lvlK){lvlK=lk;$('#setBtn').innerHTML=lvlSVG();}
   const fz=bkF>0&&S.phase==='matin';if(fz!==fzOn){fzOn=fz;document.body.classList.toggle('frenzy',fz);}
   const ro=S.rush>0&&S.phase==='soir';if(ro!==rushOn){rushOn=ro;document.body.classList.toggle('rush',ro);}
@@ -1935,6 +1958,7 @@ function update(){
   const pt=$('#phase .pt');
   if(pt){const s=Math.ceil(S.pt),hurry=S.phase!=='pause'&&s<=5;pt.classList.toggle('hurry',hurry);
     if(hurry&&s>0&&s!==lastSec){lastSec=s;Snd.tick();pt.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:300,easing:'ease-out'});}}
+  handSync();
 }
 
 /* Petites animations ponctuelles (en réponse à un geste ou à un évènement du jeu) */
@@ -1961,6 +1985,16 @@ function seasonFx(){
   setTimeout(()=>lay.remove(),11000);
 }
 let restT=0;
+const HAND=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 6c3 0 5 2 5 5v17l2-1c3-1 5 0 6 2l1 1c2-1 5-1 6 2 2-1 5 0 6 3v12c0 9-7 15-16 15h-3c-6 0-10-3-13-8l-7-11c-1-2 0-5 3-5 2 0 3 1 5 3l1 2V11c0-3 2-5 5-5z" fill="#fff" stroke="#2E2219" stroke-width="3" stroke-linejoin="round"/><path d="M29 29v8M37 31v7M45 33v6" stroke="#2E2219" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+function handTarget(){if(S.tutOff||S.day!==1||paused()||MG||document.hidden)return null;const T=S.today;
+  if(S.phase==='matin'&&T.harvest<8&&tab==='potager')return $('.plot[data-tap]');
+  if(S.phase==='aprem'&&T.cooked<1&&tab==='cuisine')return $('#screen [data-act^="mg:"]');
+  if(S.phase==='soir'&&T.served<2&&tab==='salle')return $('.cust[data-st="sit"]');
+  return null;}
+function handSync(){const t=handTarget();let h=$('#hand');
+  if(!t){if(h)h.remove();return;}
+  if(!h){h=document.createElement('div');h.id='hand';h.className='hand';h.innerHTML=HAND;document.body.appendChild(h);}
+  const r=t.getBoundingClientRect();h.style.left=(r.left+r.width*.5-21)+'px';h.style.top=(r.top+r.height*.55-5)+'px';}
 function harvest(id,el,e){
   if(S.phase!=='matin'){
     el.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:220});
@@ -2110,7 +2144,7 @@ const hsv=on=>`<svg viewBox="0 0 10 9"${on?' class="on"':''} aria-hidden="true">
 let domSay='';
 const aggTxt=its=>{const m={};its.forEach(x=>m[x.b]=(m[x.b]||1)*(1+x.v));return Object.entries(m).map(([b,v])=>`${BONT[b]} +${Math.round((v-1)*100)}${NB}%`).join(' · ');};
 function villAlbum(){return `<div class="vils">`+VIL.map((v,i)=>{const met=(S.vil[i]||0)>0,h=vilH(i);
-  return `<div class="vil${met?'':' unk'}"><div class="vl-pic">${custSVG(v.seed,'normal')}</div><div class="grow"><div class="vl-n">${met?v.n:'???'}</div><div class="vl-j">${v.j}</div><div class="vl-h">${[0,1,2,3,4].map(k=>hsv(k<h)).join('')}</div>${met?`<div class="vl-f">Aime ${art(vilFav(v))}</div>`:''}</div></div>`;}).join('')+'</div>';}
+  return `<div class="vil${met?'':' unk'}"><div class="vl-pic">${custSVG(v.seed,'v'+i)}</div><div class="grow"><div class="vl-n">${met?v.n:'???'}</div><div class="vl-j">${v.j}</div><div class="vl-h">${[0,1,2,3,4].map(k=>hsv(k<h)).join('')}</div>${met?`<div class="vl-f">Aime ${art(vilFav(v))}</div>`:''}</div></div>`;}).join('')+'</div>';}
 function vDomaine(){
   let h=title('Le domaine')+`<div class="dkeys">${ik('key')}<b>${fmt(S.keys)}</b><span>clé${S.keys>1?'s':''}</span></div>`;
   if(!unl('domaine'))return h+`<div class="chap"><div class="chap-say"><div class="cs-pic">${MAMIE()}</div><div class="cs-b">Mon domaine a besoin d'un bon coup de neuf. Je te le montre dès que tu passes chef niveau 2 !</div></div></div>`;
@@ -2121,19 +2155,34 @@ function vDomaine(){
     h+=`<div class="renos">`+c.it.map((x,j)=>{const k=ci+'-'+j,ok=!!S.reno[k];
       return `<div class="reno${ok?' done':''}" data-reno="${k}"><div class="rn-art">${RART[ci*4+j]()}${ok?'':'<i class="rn-pl"></i>'}</div><div class="rn-n">${x.n}</div><div class="rn-b">${bonTxt(x)}</div>${ok?'<div class="rn-ok">Rénové</div>':!open?`<div class="rn-lk">Niveau ${c.lv}</div>`:!ro?'<div class="rn-lk">Au marché</div>':`<button class="btn rn-btn" data-act="reno:${k}" data-can="reno:${k}">${ik('key')}${x.c}</button>`}</div>`;}).join('')+'</div>';
   }else h+=`<div class="chap"><div class="chap-say"><div class="cs-pic">${MAMIE()}</div><div class="cs-b">Tout le domaine est rénové. Je n'aurais jamais cru revoir ça un jour. Merci, chef !</div></div></div>`;
+  if(chapDone(0))h+=secT('Le grenier')+`<div class="gren"><div class="gr-ic">${ik('chest')}</div><div class="grow"><div class="nm">Les coffres du grenier</div><div class="ds">Argent, recette de Mamie, réputation ou coup de feu d'ouverture.</div></div><button class="btn" data-act="grenier" data-can="grenier">${ik('key')}${GREN}</button></div>`;
   const fin=RENO.map((c,i)=>i).filter(chapDone);
   if(fin.length)h+=secT('Déjà rénové')+'<div class="list">'+fin.map(i=>`<div class="card"><div class="row"><div class="med">${ik('house')}</div><div class="grow"><div class="nm">${RENO[i].n}</div><div class="ds">${aggTxt(RENO[i].it)}</div></div></div></div>`).join('')+'</div>';
   h+=secT('Les habitants')+(unl('vil')?villAlbum()+`<p class="note c pill" style="margin-top:12px">Sers vite un habitant, et son plat préféré : son amitié grandit. Chaque cœur rapporte une prime et une clé.</p>`:pill(`Au niveau ${LVL.vil}, les habitants du village viendront manger chez toi.`));
   h+=pill(`Gagne des clés avec le coffre du chef, les services 3 étoiles, les niveaux, les commandes du village et les soirées spéciales.`);
   return h;
 }
+const GREN=3;
+const domDot=()=>{if(canReno())return true;if(!unl('domaine')||timed()||!chapDone(0)||S.keys<GREN*2)return false;const i=curChap();return i>=RENO.length||S.lvl<RENO[i].lv;};
+function grenier(){if(S.keys<GREN||timed()||!chapDone(0))return;S.keys-=GREN;const x=Math.random(),y=S.yday.dish||0;let r=null;
+  if(x>=.45&&x<.7){S.feu=(S.feu||0)+1;r={ic:'fire',t:'Coup de feu d\'ouverture',d:`Au prochain service, 20 s où tout rapporte double.${S.feu>1?` (${S.feu} en réserve)`:''}`};}
+  else if(x>=.7&&x<.88){const ds=S.carte.filter(d=>REC[d]&&MST[mStars(d)+1]);if(ds.length){const d=ds[Math.random()*ds.length|0],n=Math.max(15,Math.round(MST[mStars(d)+1]*.3));addMast(d,n);r={ic:'list',t:`Recette de Mamie : ${REC[d].n}`,d:`+${fmt(n)} plats d'expérience dans ton carnet de recettes.`};}}
+  else if(x>=.88){S.rep+=8;r={ic:'heart',t:'+8 de réputation',d:'Un vieux livre d\'or plein de compliments.'};}
+  if(!r){const m=r5(Math.max(150,y*.3));credit(m,false);r={ic:'coin',t:`+${eur(m)}`,d:'Une vieille tirelire pleine à craquer !'};}
+  save();Snd.sparkle();if(tab==='domaine')renderTab();sheetChest(r);}
+function sheetChest(r){
+  openSheet(`<div class="center"><div class="bigic gr-ch">${ik('chest')}</div><h2>Le coffre du grenier</h2></div><div class="lvu-new gr-r"><div class="lvu-ic">${ik(r.ic)}</div><div class="grow"><div class="nm">${r.t}</div><div class="ds">${r.d}</div></div></div><button class="btn wide" data-act="grenier" data-can="grenier">${ik('key')}Encore un coffre (${GREN} clés)</button><button class="btn alt wide" data-act="close">Fermer</button>`);
+  const c=$('#sheet .gr-ch svg'),w=$('#sheet .gr-r');
+  if(c)c.animate([{transform:'none'},{transform:'rotate(-9deg)'},{transform:'rotate(8deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.12)'},{transform:'none'}],{duration:520,easing:'ease-in-out'});
+  if(w)w.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:380,delay:480,easing:'ease-out',fill:'backwards'});
+  setTimeout(()=>{if(w&&w.isConnected){const b=w.getBoundingClientRect();spark(b.left+b.width/2,b.top+b.height/2,16,'gold');}},560);}
 function renoBuy(k){const[i,j]=k.split('-').map(Number),c=RENO[i],x=c&&c.it[j];if(!x||S.reno[k]||!chapOpen(i)||timed()||S.keys<x.c)return;
   S.keys-=x.c;S.reno[k]=1;BONC=null;domSay=x.s;Snd.fanfare();save();renderTab();
   const card=document.querySelector(`[data-reno="${k}"]`);
   if(card){card.animate([{transform:'scale(.88)'},{transform:'scale(1.08)'},{transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.9,.3,1.4)'});const r=card.getBoundingClientRect();spark(r.left+r.width/2,r.top+r.height/2,16,'gold');flyText(r.left+r.width/2,r.top+24,bonTxt(x),'gold');}
   gainXP(8*x.c);
   if(chapDone(i)){const m=r5(Math.max(200,(S.yday.dish||0)*.5)),nx=RENO[i+1];credit(m,false);S.rep+=10;domSay='';save();
-    const say=()=>{if($('#sheet.on')){setTimeout(say,400);return;}talk([c.end,`Tiens, pour te remercier : ${eur(m)} et +10 de réputation.${nx?` Prochain chantier : ${nx.n.charAt(0).toLowerCase()+nx.n.slice(1)}${S.lvl<nx.lv?`, quand tu seras niveau ${nx.lv}`:''}.`:''}`],()=>{if(tab==='domaine')renderTab(true);},{last:'Merci Mamie'});};setTimeout(say,900);}
+    const say=()=>{if($('#sheet.on')){setTimeout(say,400);return;}talk([c.end,...(i===0?['Et j\'ai retrouvé la clé du grenier ! Là-haut, des coffres pleins de trésors t\'attendent : 3 clés le coffre.']:[]),`Tiens, pour te remercier : ${eur(m)} et +10 de réputation.${nx?` Prochain chantier : ${nx.n.charAt(0).toLowerCase()+nx.n.slice(1)}${S.lvl<nx.lv?`, quand tu seras niveau ${nx.lv}`:''}.`:''}`],()=>{if(tab==='domaine')renderTab(true);},{last:'Merci Mamie'});};setTimeout(say,900);}
 }
 
 /* ================= Mamie parle (tuto) ================= */
@@ -2329,6 +2378,7 @@ function act(k,el){
     case'tutoff':S.tutOff=true;hideTalk();save();if(S.phase==='pause')showSign(S.next||'plan');else if(S.phase==='plan')sheetPlan();break;
     case'lvok':if(lvQ.length)sheetLevel(lvQ.shift());else{const f=LVDONE;LVDONE=null;closeSheet();if(f)f();}break;
     case'reno':renoBuy(b);break;
+    case'grenier':grenier();break;
     case'team':if(S.phase==='pause'&&PH[S.next]&&PH[S.next].t)teamPlay(S.next);break;
     case'chef':sheetChef();break;
     case'defc':defClaim(+b,el);break;

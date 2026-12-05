@@ -6,7 +6,7 @@ Jeu idle / clicker de Julien (pour lui seul pour l'instant), sur iPhone dans Saf
 - Fichiers : `index.html` (tout le jeu : HTML + CSS + JS, aucun outil à installer) et `apple-touch-icon.png` (icône d'écran d'accueil).
 - Détail des versions : `historique.md`.
 
-## Le jeu (v7, 05/12/2026)
+## Le jeu (v7.2, 05/12/2026)
 Chaque journée = **le marché** (sans chrono), puis trois temps courts (durées dans `PH`, section « Données du jeu »).
 **Une pancarte en bois** (`SIGN`, `showSign`) ouvre chaque moment : ce qu'il faut faire en 3 lignes, bouton pour démarrer ;
 le chrono ne part qu'au bouton. Elle rappelle aussi le résultat du moment d'avant (« 42 plats préparés »).
@@ -57,6 +57,14 @@ le chrono ne part qu'au bouton. Elle rappelle aussi le résultat du moment d'ava
   - La partie garde niveau, clés, domaine et habitants au prestige.
   - **Parties commencées avant la v7** (`S.legacy`) : défis, corbeaux, panier, café, séries « Parfait » et client en or
     restent ouverts quel que soit le niveau (`V6K`), pour ne rien retirer à Julien.
+- **v7.2 (05/12, demandé par Julien)** :
+  - **Main du tuto** (`HAND`, `handTarget`, `handSync` appelé à la fin de `update()`) : au jour 1 seulement, elle tapote la
+    parcelle (jusqu'à 8 récoltes), le poste de cuisine (jusqu'au 1er plat), puis un client assis (jusqu'à 2 servis).
+  - **Grenier de Mamie** (onglet Domaine, ouvert quand le chapitre 1 est fini ; `grenier`, `sheetChest`, `GREN` = 3 clés le coffre) :
+    45 % argent (30 % des ventes de la veille, 150 € mini), 25 % coup de feu d'ouverture (`S.feu` : 20 s au début du prochain soir),
+    18 % expérience de recette, 12 % +8 de réputation. Point rouge sur l'onglet si 6 clés et rien à rénover (`domDot`).
+  - **Habitants reconnaissables** : chaque habitant a son look fixe dans `custSVG` (types `v0` à `v7`), visible même en hiver.
+  - **Pancarte plus basse** (`.psign`, marge haute + 104 px) : le médaillon ne cache plus les pièces et les cœurs.
 - Machines et commis travaillent toute la journée, et aussi sans le joueur.
 - Absence de plus de 2 min : l'équipe tient le resto (ventes à 15 % du rythme, 8 h maxi), puis une nouvelle journée commence.
 - **Produits de saison** (récolte à la main seulement, pas de machine) : hiver châtaigne (marrons chauds, bûche),
@@ -92,7 +100,7 @@ Données du jeu (ITEMS, MACH, REC, PAL, UPG, PH) · Dessins (ART, saisons SZ, ic
   morningStep / kitchenStep / serviceStep ; salle : arrive / seatCust / serveSit / collect ; défis : DEFT / rollDefis / defCheck ; cadeau : giftClaim ; v7 : LVU / RENO / NIGHTS / VIL / bon ; progression : gainXP / lvQ / giveKeys / addMast ; corbeaux : crowSpawn)
 · Format · Objectif du moment · Écrans (vPotager, vMachines, vCuisine avec station / cookSVG, vSalle avec hallBG)
 · Affichage (dont la salle du soir : hallSync, hallTap) · Mini-jeux (mgOpen, MGF)
-· Domaine (vDomaine, RART, renoBuy) · Mamie (talk, TUT) · Équipe (teamPlay) · Niveaux (sheetLevel, lvStrip, routeHTML)
+· Domaine (vDomaine, RART, renoBuy, grenier, sheetChest) · Mamie (talk, TUT, main du tuto handSync) · Équipe (teamPlay) · Niveaux (sheetLevel, lvStrip, routeHTML)
 · Fenêtres (pancartes SIGN / showSign, sheetPlan, sheetDefis, sheetGift, sheetChef, bilan sheetPhaseEnd) · Actions
 · Musique lofi · Temps qui passe · Démarrage.
 Chercher avec `grep`, ne pas tout relire (le fichier est long).
@@ -107,10 +115,13 @@ Chercher avec `grep`, ne pas tout relire (le fichier est long).
   Autre façon rapide : un script de test qui écrit ses résultats dans `document.title`, lu avec `--dump-dom` en headless.
 - **Robot d'équilibrage** : coller `outils/robot-equilibrage.html` juste avant `</body>` d'une copie, ouvrir avec
   `?test=bot&days=20` (`&skill=0.7` pour un joueur moyen), `--virtual-time-budget=40000` ; une ligne par jour dans le titre.
+- Captures headless : les transitions CSS restent figées (fenêtre à moitié montée, salle invisible). Pour une capture,
+  ajouter `<style>*{transition:none!important}</style>` et couper les bruitages (`Snd`) dans le script injecté.
 - Le navigateur intégré ne recharge pas une page déjà ouverte à la même adresse : fermer l'onglet puis rouvrir.
 
 ## Revenir en arrière
 - Commit 1 = v1 (look « appli ») ; commit 2 = v2 (ferme douillette, sans la journée en trois temps) ;
+  `b90fba7` = v7.1 (juste avant la v7.2 : main du tuto, grenier, looks des habitants) ; `d1d3428` = v7 ;
   `034e4db` = v6 (juste avant la v7 : tuto Mamie, déblocages par niveau, domaine, habitants, soirées, équipe).
   `e22d234` = v5 (juste avant la v6 : niveau de chef, étoiles de recettes, corbeaux, panier, café).
   `f665f2c` = v4.1 (nouveau look, juste avant la v5 : marché, pancartes, défis, coup de feu).

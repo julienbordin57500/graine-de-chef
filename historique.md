@@ -1,5 +1,14 @@
 # Historique de Graine de Chef
 
+## 05/12/2026 — v7.2 : main du tuto, grenier de Mamie, habitants reconnaissables
+- Demande de Julien (points 3 à 5 de mes propositions), mise en ligne validée sur images.
+- Jour 1 : une main montre le geste (parcelle, poste de cuisine, client assis) puis disparaît quand c'est compris.
+- Grenier de Mamie : coffres à 3 clés (argent, coup de feu d'ouverture, expérience de recette, réputation), pour que les
+  clés servent toujours en attendant le niveau du chapitre suivant.
+- Les 8 habitants ont chacun leur look (foulard, moustache et écharpe du maire, casquette du facteur…), même en hiver.
+- Pancarte descendue de 104 px : elle ne cache plus le haut de l'écran.
+- Testé : tests de bout en bout (3 coffres, coup de feu d'ouverture, grenier fermé avant la cour, main qui apparaît et part).
+
 ## 05/12/2026 — v7.1 : anciennes parties respectées, équilibrage au robot
 - Demande de Julien (points 1 et 2 de mes propositions) : ne rien retirer aux parties commencées avant la v7, et vérifier
   l'argent avec un joueur automatique.
