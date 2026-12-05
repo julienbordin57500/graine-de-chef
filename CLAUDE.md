@@ -3,8 +3,29 @@
 Jeu idle / clicker de Julien (pour lui seul pour l'instant), sur iPhone dans Safari.
 - **En ligne :** https://julienbordin57500.github.io/graine-de-chef/
 - **Dépôt :** `julienbordin57500/graine-de-chef`. Pousser sur `main` publie le jeu (GitHub Pages, 1 à 2 min).
-- Fichiers : `index.html` (tout le jeu : HTML + CSS + JS, aucun outil à installer) et `apple-touch-icon.png` (icône d'écran d'accueil).
+- Fichiers : `index.html` (tout le jeu), `apple-touch-icon.png`, `icone-192.png`, `icone-512.png`, `manifest.webmanifest` et `sw.js`
+  (vraie appli hors ligne), `sons/` (bruitages), `musique/` (lofi).
+- **Depuis la v9, `index.html` est construit** par `outils/v9/build.py` : `base-v8.html` + retouches `patches.py` (chacune vérifiée)
+  + morceaux `v9*.js` / `v9*.css`. Modifier les morceaux, puis lancer `outils/v9/chk.sh` (construit, écrit `sw.js`, vérifie la syntaxe).
+  Tests : `outils/tests/` (voir « Tester »).
 - Détail des versions : `historique.md`.
+
+## v9 (nuit du 05 au 06/12/2026, demandé par Julien : « vas-y, fais tout ça, publie direct »)
+- **Vraie appli** : manifeste + `sw.js` (plein écran, marche sans réseau ; la page se recharge du réseau d'abord, la musique se met
+  en cache à la première écoute). Barre d'état transparente. Fenêtre « Le jeu sur ton écran d'accueil » une fois dans Safari (`sheetInstall`).
+  **L'appli de l'écran d'accueil ne voit pas la partie de Safari** : on copie un code dans Safari, l'appli le demande au premier lancement (`sheetAppHello`).
+- **Sauvegarde par code** (`makeCode` / `readCode` ; `GDC2-` = partie compressée gzip en base64) : Réglages › Sauvegarder ou remettre une partie.
+- **Réglages refaits** (`sheetSettings`, `S.opt` : musique, bruitages, ambiance de 0 à 10 ; Enchaîner ; petites scènes ; moins d'animations ;
+  grand texte) + **carnet de Mamie** (`CARNET`, crédits des sons `CREDITS`). **Enchaîner** (`fastSign`) : la pancarte démarre seule après 4 s
+  (toucher le fond l'arrête), bilan du soir court.
+- **Vrais sons** (`Audio9`, `SFX`, `AMBS`) : enregistrements CC0 de Freesound dans `sons/` (page qui se tourne, livre, toc sur bois, cloche
+  de comptoir, caisse, coq…), ambiances en boucle selon l'onglet et le moment (oiseaux, cuisine, salle, grillons), musique lofi HoliznaCC0
+  (CC0, 7 morceaux) dans `musique/`. Les anciens sons synthétisés ne servent que de secours.
+- **La production** (Julien : « les recettes, c'est hyper redondant ») : l'après-midi disparaît. Le matin = récolte et cuisine en même temps
+  (75 s, bouton Potager / Cuisine `prodSeg`). **Les légumes mûrs repoussent** (`S.ripe`, `RIPE` : 8 + 2 par niveau d'outil, 0,8 par seconde ;
+  jauge sur chaque bac) : fini les 200 patates le jour 1. **Cuisine sans mini-jeu** : on tapote un poste (`cookTap`, 4 tapes par plat simple),
+  les commis cuisinent seuls. Niveau 9 : « Le coup de main » (tape double) remplace les séries « Parfait ».
+- Correctif : deux fermetures de fenêtre coup sur coup vidaient la fenêtre suivante (`closeSheet`).
 
 ## Le jeu (v8, 05/12/2026)
 Chaque journée = **le marché** (sans chrono), puis trois temps courts (durées dans `PH`, section « Données du jeu »).
@@ -140,6 +161,7 @@ Chercher avec `grep`, ne pas tout relire (le fichier est long).
 - Le navigateur intégré ne recharge pas une page déjà ouverte à la même adresse : fermer l'onglet puis rouvrir.
 
 ## Revenir en arrière
+- `e4deed7` = v8 (juste avant la v9 : appli, sons, production).
 - Commit 1 = v1 (look « appli ») ; commit 2 = v2 (ferme douillette, sans la journée en trois temps) ;
   `01104e3` = v7.2 (juste avant la v8 : décors vivants, salles par palier, scènes, nouveaux dessins) ;
   `b90fba7` = v7.1 (juste avant la v7.2 : main du tuto, grenier, looks des habitants) ; `d1d3428` = v7 ;

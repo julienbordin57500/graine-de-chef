@@ -1,5 +1,5 @@
 STATUT : EN COURS
-DERNIÈRE ACTIVITÉ : 06/12 00 h 35 (session du soir)
+DERNIÈRE ACTIVITÉ : 06/12 00 h 25 (session du soir)
 
 > **Session de 3 h 45 : si la dernière activité ci-dessus date de moins de 25 minutes, la session du soir travaille encore. Arrête-toi sans rien toucher.**
 
@@ -47,11 +47,11 @@ Note de reprise. Une session programmée à 3 h 45 la lit et continue le travail
   dans les clients et les bulles, ou partout).
 
 ## Ordre de travail (une publication sur `main` après chaque bloc testé)
-- [ ] A. Vraie appli (manifest.webmanifest, sw.js, icônes 192/512) + sauvegarde par code (Réglages)
-- [ ] B. Vrais bruitages (dossier `sons/`) + musique lofi (dossier `musique/`), crédits dans le carnet
-- [ ] J. Récolte + cuisine ensemble, récolte rééquilibrée
+- [x] A. Vraie appli (manifest.webmanifest, sw.js, icônes 192/512) + sauvegarde par code (Réglages)
+- [x] B. Vrais bruitages (dossier `sons/`) + musique lofi (dossier `musique/`), crédits dans le carnet
+- [x] J. Récolte + cuisine ensemble, récolte rééquilibrée
 - [ ] K. Service plein écran + le passe + bug des rectangles
-- [ ] C. Réglages complets + carnet de Mamie + option « Enchaîner »
+- [x] C. Réglages complets + carnet de Mamie + option « Enchaîner »
 - [ ] D. Demandes des habitants
 - [ ] E. Décoration de la salle
 - [ ] F. Concours du dimanche
@@ -62,6 +62,7 @@ Note de reprise. Une session programmée à 3 h 45 la lit et continue le travail
 ## Où j'en suis
 (mis à jour à chaque étape)
 - 00 h 10 : branche `v9-chantier` créée, outils de test dans `outils/tests/`. Début du bloc A.
+- 00 h 25 : A, B, C, J finis et testés, publiés sur main. Tests : `e2e.sh "t9=1" inject-v9.txt 12000`, `e2e.sh "t9j=1" inject-v9.txt 9000`, e2e7, e2e8, t8. Suite : K (service plein écran + le passe + bug des rectangles).
 
 ## Comment travailler
 - Lire `CLAUDE.md` (repères dans `index.html`, chercher avec `grep`, ne pas tout relire).

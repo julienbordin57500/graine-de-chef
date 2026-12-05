@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Graine de Chef">
 <meta name="theme-color" content="#F6F1E8">
 <title>Graine de Chef</title>
@@ -671,6 +672,51 @@ body[data-tab=potager] #tint,body[data-tab=machines] #tint,body[data-tab=domaine
 .msc .mfly{animation:mfly 1.8s ease-in-out infinite}
 @keyframes mfly{0%{transform:translate(0,0);opacity:0}15%{opacity:1}50%{transform:translate(30px,-26px)}85%{opacity:1}100%{transform:translate(64px,-4px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.msc .mw,.msc .mp,.msc .mfly{animation:none}}
+
+/* ===== v9 : appli, sauvegarde, réglages, carnet ===== */
+textarea.code{display:block;width:100%;margin:12px 0 0;padding:10px 12px;border:3px solid var(--ink);border-radius:14px;background:#fff;font:500 16px/1.3 var(--f);color:var(--ink);resize:none;-webkit-user-select:text;user-select:text;word-break:break-all;outline:0}
+textarea.code[readonly]{font:500 12px/1.35 ui-monospace,Menlo,monospace;color:var(--mute);background:#F6EEDF;height:64px}
+textarea.code::placeholder{color:#B5A68F}
+.ico{width:22px;height:22px;flex:none;display:inline-block;vertical-align:-5px}
+.btn .ico{width:22px;height:22px}
+.steps{display:flex;flex-direction:column;gap:10px;margin:16px 0 0}
+.stp{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#fff;border:3px solid var(--ink);border-radius:16px}
+.stp>b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:18px var(--fT);border:3px solid var(--ink)}
+.stp .nm .ico{width:20px;height:20px;color:#2F7BD8;vertical-align:-4px}
+.stp .btn{min-height:40px;font-size:16px;padding:4px 12px 4px 8px;box-shadow:0 4px 0 var(--ink)}
+.appic img{width:84px;height:84px;border-radius:20px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:block;margin:0 auto}
+.vol{font:17px var(--fT);font-variant-numeric:tabular-nums}
+.rng{-webkit-appearance:none;appearance:none;display:block;width:100%;height:32px;margin:6px 0 0;background:transparent;touch-action:pan-x}
+.rng::-webkit-slider-runnable-track{height:14px;border-radius:7px;border:3px solid var(--ink);background:linear-gradient(90deg,var(--green) calc(var(--v,5)*10%),#EADFCB 0)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--cream);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.rng::-moz-range-track{height:8px;border-radius:7px;border:3px solid var(--ink);background:#EADFCB}
+.rng::-moz-range-progress{height:8px;background:var(--green)}
+.rng::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--cream);border:3px solid var(--ink)}
+.cn-top{display:flex;align-items:center;gap:12px}
+.cn-top h2{text-align:left;margin:0}.cn-top .sub{text-align:left;margin-top:4px}
+.cn-pic{flex:none;width:84px;height:84px;border-radius:50%;background:#FBE3B8;border:3px solid var(--ink);overflow:hidden}
+.cn-pic svg{width:100%;height:100%;transform:translateY(8px) scale(1.15)}
+.cn{margin-top:16px}
+.cn-c{display:flex;gap:12px;align-items:flex-start}
+.cn-ic{flex:none;width:46px;height:46px;border-radius:14px;background:#FBEED6;border:2.5px solid var(--ink);display:grid;place-items:center}
+.cn-ic svg{width:36px;height:36px}
+.cn-c .ds{margin-top:3px;line-height:1.35}
+.cred .ds{font-size:12.5px;line-height:1.4;margin:3px 0}
+.ps-fast .ps-l,.ps-fast .ps-tm{display:none}
+.cd{display:inline-grid;place-items:center;width:28px;height:28px;margin-left:10px;border-radius:50%;background:var(--cream);color:var(--ink);border:2.5px solid var(--ink);font:16px var(--fT);font-style:normal}
+.recap.short>div:not(:first-child):not(.big){display:none}
+body.bigt #sheet>*,body.bigt .tk-b,body.bigt .ps-board{zoom:1.12}
+body.calm #bg *,body.calm .dhero *,body.calm .msc *,body.calm .plot .crop,body.calm .med.run>svg,body.calm .card.busy .med.big>svg,body.calm .amb i,body.calm .ph-matin .phi svg,body.calm .plate .stm,body.calm .fire{animation:none!important}
+/* ===== v9 : production ===== */
+.pseg{display:flex;gap:8px;margin:0 0 12px;padding:5px;background:rgba(46,34,25,.18);border-radius:20px}
+.pseg button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:15px;font:18px var(--fT);color:var(--cream);text-shadow:0 2px 0 rgba(46,34,25,.5)}
+.pseg button svg{width:30px;height:30px}
+.pseg button.on{background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);text-shadow:none}
+.rp{position:absolute;left:26%;right:26%;top:68%;height:10px;border-radius:5px;background:rgba(46,34,25,.35);border:2px solid var(--ink);overflow:hidden;pointer-events:none}
+.rp>i{position:absolute;inset:0;background:#8BD86A;transform-origin:left;transition:transform .15s linear}
+.rp>i.low{background:#F2A65A}
+.plot:has(.rp>i.low) .crop{opacity:.5;transition:opacity .3s}
+.st[data-cook]{cursor:pointer;touch-action:manipulation}
 </style>
 </head>
 <body data-tab="potager">
@@ -1208,7 +1254,7 @@ function fresh(){
     machines:{},commis:{},cook:{},boost:{},carte:['frites'],tools:0,tables:0,deco:0,vitrine:0,serveur:0,
     day:1,phase:'pause',next:'matin',pt:0,queue:[],coins:[],qNo:1,offer:null,combo:0,rush:0,svT:0,acc:0,
     ev:null,orders:[],order:null,deal:null,yday:{dish:0,served:0,harvest:0,cooked:0},today:newToday(0),
-    stats:{harvest:0,cooked:0,sold:0,earnRun:0,earnAll:0,customers:0,prest:0,best:0,days:0},music:false,sound:true,seen:false,last:Date.now()};
+    stats:{harvest:0,cooked:0,sold:0,earnRun:0,earnAll:0,customers:0,prest:0,best:0,days:0},music:false,sound:true,seen:false,opt:{mus:6,sfx:8,amb:5,fast:false,scn:true,calm:false,big:false},pwa:0,ripe:{},last:Date.now()};
 }
 function load(){
   const d=fresh();
@@ -1242,7 +1288,7 @@ let S=DEMO?demo():load();
 S.carte=S.carte.filter(id=>REC[id]&&inSeason(id));
 const TABS=['potager','machines','cuisine','salle','domaine'];
 let tab=TABS.includes(Q.get('tab'))?Q.get('tab'):PH[S.phase]&&PH[S.phase].tab?PH[S.phase].tab:'potager';
-function save(){if(DEMO)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){if(DEMO||NOSAVE)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 /* ================= Règles ================= */
 const evIs=k=>!!S.ev&&S.ev.k===k;
@@ -1280,16 +1326,16 @@ const LVU=[
   {l:3,k:'defis',ic:'trophy',n:'Les défis du jour',d:'3 défis chaque matin au marché, et le coffre du chef.'},
   {l:4,k:'crow',ic:'crow',n:'Les corbeaux',d:'Chasse-les au potager : chaque corbeau chassé lâche un bonus.'},
   {l:5,k:'vil',ic:'heart',n:'Les habitants du village',d:'Des habitués qui viennent manger chez toi et deviennent tes amis.'},
-  {l:6,k:'panier',ic:'sprout',n:'La récolte folle',d:'Remplis le panier en récoltant : chaque tape compte triple.'},
+  {l:6,k:'panier',ic:'sprout',n:'La récolte folle',d:'Remplis le panier en récoltant : 6 secondes où rien ne s\'épuise.'},
   {l:7,k:'nuits',ic:'moon',n:'Les soirées spéciales',d:'Mariage, fête des habitants : gros objectifs, grosses récompenses.'},
   {l:8,k:'cafe',ic:'cafe',n:'Le café',d:'Ramasse vite les pièces : le café rapporte en plus.'},
-  {l:9,k:'pfs',ic:'knife',n:'Les séries « Parfait »',d:'Enchaîne les « Parfait » : des plats en plus à chaque fois.'},
+  {l:9,k:'coup',ic:'knife',n:'Le coup de main',d:'En cuisine, chaque tape compte double.'},
   {l:10,k:'gold',ic:'star',n:'Le client en or',d:'Attrape-le pendant le service : coup de feu de 20 secondes.'},
   {l:11,k:'match',ic:'ball',n:'La soirée match',d:'Deux buts, deux coups de feu : tout le village vient.'},
   {l:13,k:'chandelles',ic:'candle',n:'Le dîner aux chandelles',d:'Peu de clients, mais ils paient double.'}
 ];
 const LVL={};LVU.forEach(u=>LVL[u.k]=u.l);
-const V6K=new Set(['defis','crow','panier','cafe','pfs','gold']);
+const V6K=new Set(['defis','crow','panier','cafe','coup','gold']);
 const unl=k=>S.lvl>=(LVL[k]||1)||(!!S.legacy&&V6K.has(k));
 const phT=p=>PH[p].t*(S.day===1&&!S.tutOff?.5:1);
 const timed=()=>!!(PH[S.phase]&&PH[S.phase].t);
@@ -1430,7 +1476,7 @@ function rollDefis(){
   if(left){credit(left,false);setTimeout(()=>toast(`Défis d'hier récupérés : +${eur(left)}`),900);}
   S.defAll=false;S.defis=[];if(S.day<2||!unl('defis'))return;
   const pick=a=>a[Math.random()*a.length|0],base=Math.max(40,S.yday.dish||0);
-  const ks=[pick(['harvest','harvest','gold','crows']),pick(['perfect','cooked']),pick(S.orders.length?['served','best','stars','order']:['served','best','stars'])];
+  const ks=[pick(['harvest','harvest','gold','crows']),'cooked',pick(S.orders.length?['served','best','stars','order']:['served','best','stars'])];
   S.defis=ks.map(k=>({k,q:DEFT[k].q(),r:Math.max(30,r5(base*U01(.06,.1))),done:false,cl:false}));
 }
 function defCheck(){if(!S.defis||!S.defis.length)return;
@@ -1483,7 +1529,7 @@ const crowEl=()=>document.querySelector('.plot .crw');
 function crowSpawn(){
   if(!unl('crow')||tab!=='potager'||document.hidden)return;
   const ids=RAW.filter(id=>S.unlockedItems[id]&&inSeason(id)&&S.inv[id]>=3&&!(goldVeg&&goldVeg.id===id));if(!ids.length)return;
-  const id=ids[Math.random()*ids.length|0],el=document.querySelector(`.plot[data-tap="${id}"]`);if(!el)return;
+  const id=ids[Math.random()*ids.length|0],el=document.querySelector(`.plot[data-tap="${id}"]`);if(!el)return;Snd.crow();
   crow={id,t:2.8};el.insertAdjacentHTML('beforeend',`<i class="crw">${ik('crow')}</i>`);
   el.lastElementChild.animate([{transform:'translate(70px,-90px) rotate(20deg)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1.2)'});Snd.pop();
 }
@@ -1507,7 +1553,7 @@ function startPhase(p){
   if(!PH[p])return;
   if(p==='plan'){S.today=newToday(S.rep);rollDay();S.phase='plan';S.next=null;S.pt=0;S.offer=null;
     closeSheet();renderTop();renderPhase();if(tab!=='potager')setTab('potager');else renderTab(true);setTimeout(sheetPlan,320);save();return;}
-  S.phase=p;S.pt=phT(p);if(p==='soir'&&S.night)S.night.b=0;if(p==='soir'&&S.feu>0){S.feu--;S.rush=20;setTimeout(()=>toast('Coup de feu d\'ouverture : tout rapporte double pendant 20 s'),700);}S.next=null;S.acc=0;S.combo=0;S.svT=0;
+  S.phase=p;S.pt=phT(p);if(p==='matin')ripeFill();if(p==='soir'&&S.night)S.night.b=0;if(p==='soir'&&S.feu>0){S.feu--;S.rush=20;setTimeout(()=>toast('Coup de feu d\'ouverture : tout rapporte double pendant 20 s'),700);}S.next=null;S.acc=0;S.combo=0;S.svT=0;
   EV={offer:4,gold:U01(7,12),goldN:0,over:U01(9,14),goldC:U01(18,40),crow:U01(4,7)};goldVeg=null;overEv=null;crow=null;bk=0;bkF=0;pfS=0;
   closeSheet();renderPhase();
   if(tab!==PH[p].tab)setTab(PH[p].tab);else renderTab(true);
@@ -1517,7 +1563,7 @@ function endPhase(){
   const p=S.phase;if(p==='pause'||p==='plan')return;
   if(MG)mgClose();
   if(p==='matin'){S.offer=null;goldVeg=null;crow=null;bk=0;bkF=0;}
-  if(p==='aprem')overEv=null;
+  if(p==='aprem'||p==='matin')overEv=null;
   if(p==='soir'){
     for(const k of S.coins){credit(k.amount,false,true);S.today.dish+=k.amount;}S.coins=[];
     for(const c of S.queue){if(c.st==='eat'){credit(c.pay,false,true);S.today.dish+=c.pay;}else S.inv[c.d]+=1;}S.queue=[];
@@ -1527,10 +1573,10 @@ function endPhase(){
     if(S.order&&!S.order.done){S.rep=Math.max(0,S.rep-2);S.today.orderFail=true;}
     S.yday={dish:T.dish,served:T.served,harvest:T.harvest,cooked:T.cooked};S.day++;defCheck();
   }
-  S.phase='pause';S.next=p==='matin'?'aprem':p==='aprem'?'soir':'plan';S.pt=0;
+  S.phase='pause';S.next=p==='soir'?'plan':'soir';S.pt=0;
   renderTop();renderPhase();renderTab();renderOffer();Snd.fanfare();save();
   const T=S.today;
-  if(p==='matin')showSign('aprem',`Récolte finie : ${fmt(T.harvest)} produit${T.harvest>=2?'s':''}${T.market?` · ${eur(T.market)} au marché`:''}`);
+  if(p==='matin')showSign('soir',`Production finie : ${fmt(T.harvest)} récolté${T.harvest>=2?'s':''} · ${fmt(T.cooked)} plat${T.cooked>=2?'s':''} préparé${T.cooked>=2?'s':''}`);
   else if(p==='aprem')showSign('soir',`${fmt(T.cooked)} plat${T.cooked>=2?'s':''} préparé${T.cooked>=2?'s':''}${T.perfect?` · ${T.perfect} « Parfait »`:''}`);
   else sheetPhaseEnd(p);
 }
@@ -1540,7 +1586,7 @@ function phaseStep(dt){
   if(S.rush>0)S.rush=Math.max(0,S.rush-dt);
   if(S.phase==='pause'||S.phase==='plan')return;
   S.pt-=dt;
-  if(S.phase==='matin')morningStep(dt);
+  if(S.phase==='matin'){morningStep(dt);ripeStep(dt);kitchenStep(dt);}
   else if(S.phase==='aprem')kitchenStep(dt);
   else serviceStep(dt);
   if(S.pt<=0)endPhase();
@@ -1626,7 +1672,7 @@ function serviceStep(dt){
   if(nmIs('match')&&S.night.b<2&&S.pt<=phT('soir')*(2-S.night.b)/3){S.night.b++;S.rush=Math.max(S.rush,10);Snd.fanfare();splash('But !','Coup de feu : tout rapporte double');}
 }
 function arrive(){
-  S.stats.customers++;
+  S.stats.customers++;if(tab==='salle'&&S.phase==='soir')Snd.door();
   const avail=S.carte.filter(id=>inSeason(id)&&(S.inv[id]||0)>=1);
   if(!avail.length){S.today.lost++;visitor('Plus rien ?');return;}
   let k='normal',v=-1;
@@ -1661,13 +1707,13 @@ function serveSit(c,fly){
   const f=c.t/c.max,sp=f>.72?2:f>.4?1:0;let tip=sp?Math.round(pay*Math.min(.6,(sp===2?.15:.05)+.025*S.combo)*bon('tip')):0;if(S.rush>0){tip*=2;pay*=2;}
   if(fly){const tk=document.querySelector(`.tok[data-dish="${c.d}"]`),ce=custEl(c);if(tk&&ce)flyDish(c.d,tk,ce);}
   if(c.vil!=null)vilGain(c,sp);
-  served(c,pay,tip,rep,sp===2?' Éclair !':sp===1?' Rapide':'');
+  Snd.plate();served(c,pay,tip,rep,sp===2?' Éclair !':sp===1?' Rapide':'');
 }
 function finishEat(c){qDrop(c);S.coins.push({seat:c.seat,amount:c.pay,t:3.5,cafe:unl('cafe')&&Math.random()<.35});hallSync(c.id);}
 function collect(k,auto){
   S.coins=S.coins.filter(x=>x!==k);const cf=k.cafe&&!auto?Math.max(1,Math.round(k.amount*.5)):0,tot=k.amount+cf;credit(tot,true,true);S.today.dish+=tot;if(cf)S.today.cafe++;
   const b=document.querySelector(`.coins[data-coin="${k.seat}"]`);
-  if(b){const r=b.getBoundingClientRect();if(!auto){flyText(r.left+r.width/2,r.top,`+${eur(tot)}${cf?' Café !':''}`,'gold');spark(r.left+r.width/2,r.top+r.height/2,cf?10:6,'gold');coinFly(r.left+r.width/2,r.top+r.height/2,cf?5:3);}}
+  if(b){const r=b.getBoundingClientRect();if(!auto){Snd.coins();flyText(r.left+r.width/2,r.top,`+${eur(tot)}${cf?' Café !':''}`,'gold');spark(r.left+r.width/2,r.top+r.height/2,cf?10:6,'gold');coinFly(r.left+r.width/2,r.top+r.height/2,cf?5:3);}}
   hallSync();
 }
 function leave(c){qDrop(c);S.inv[c.d]+=1;if(c.st==='sit'){S.rep=Math.max(0,S.rep-.5);S.combo=0;S.today.lost++;}hallLeave(c.id,'Trop long !');hallSync();}
@@ -1763,7 +1809,7 @@ function vPotager(){
   if(focus&&unl('panier'))h+=`<div class="fever bk"><span class="o2">Panier</span><div class="fv"><i data-bar="basket"></i></div></div>`;
   h+=`<div class="field${focus?' go':''}">`;let i=0;
   for(const id of RAW){const it=ITEMS[id];if(!inSeason(id))continue;
-    if(S.unlockedItems[id])h+=`<div class="plot" data-tap="${id}" style="--sd:-${(i++*.9).toFixed(1)}s">${plotSVG(id,false)}${it.s?szb():''}<span class="gb o2">${ik('star')}En or</span>${crow&&crow.id===id?`<i class="crw">${ik('crow')}</i>`:''}</div>`;
+    if(S.unlockedItems[id])h+=`<div class="plot" data-tap="${id}" style="--sd:-${(i++*.9).toFixed(1)}s">${plotSVG(id,false)}${it.s?szb():''}${focus?`<i class="rp"><i data-bar="ripe:${id}"></i></i>`:''}<span class="gb o2">${ik('star')}En or</span>${crow&&crow.id===id?`<i class="crw">${ik('crow')}</i>`:''}</div>`;
     else if(it.p<=S.palier&&shop)h+=`<button class="plot lock" data-act="buyItem:${id}" data-can="buyItem:${id}" aria-label="Ouvrir la parcelle : ${it.pl}">${plotSVG(id,true)}${it.s?szb():''}</button>`;
   }
   h+='</div>';
@@ -1831,7 +1877,7 @@ function cookSVG(id,cl){
 }
 function station(id){
   const r=REC[id],cl=S.commis[id]||0,g=MGT[id]||'cuire';
-  return `<div class="st" role="button" tabindex="0" aria-label="${r.n} : aider en cuisine" data-act="mg:${id}" data-card="${id}" data-busy="${id}" data-boost="${id}">`+
+  return `<div class="st" role="button" tabindex="0" aria-label="${r.n} : aider en cuisine" data-cook="${id}" data-card="${id}" data-busy="${id}" data-boost="${id}">`+
     `<div class="st-h"><span class="st-n">${r.n}</span><span class="st-q" data-u="inv:${id}"></span></div>`+
     `<div class="st-art">${cookSVG(id,cl)}${mstHTML(id)}</div><div class="st-bar"><i data-bar="cook:${id}"></i></div>`+
     `<div class="st-f">${Object.keys(r.need).map(k=>`<span class="cm" data-ko="${id}:${k}" title="${nameOf(k)}">${art(k)}<b data-u="inv:${k}"></b></span>`).join('')}<span class="st-g">${ik(MGI[g])}</span></div>`+
@@ -1852,11 +1898,11 @@ function orderCard(){const o=S.order;if(!o)return'';
   return `<div class="oticket${o.done?' done':''}"><div class="tk-top"><span>BON DE COMMANDE · ${o.who.toUpperCase()}</span><span>+${eur(o.reward)}</span></div><div class="row"><div class="ot-art">${art(o.d)}</div><div class="grow"><div class="nm">${fmt(o.qty)} ${REC[o.d].n.toLowerCase()}</div>`+
     (o.done?'<div class="ds">Livrée. Merci chef !</div></div>':`<div class="bar"><i data-bar="ord"></i></div><div class="ds"><b data-u="ord"></b> prêts · à livrer avant la fin du service</div></div><button class="btn" data-act="deliver" data-can="ord">Livrer</button>`)+`</div></div>`;}
 function vCuisine(){
-  const focus=S.phase==='aprem',ids=DISHES.filter(id=>S.unlockedRecipes[id]&&inSeason(id));
-  let h=focus?'':title('La cuisine')+goalBar()+pill(S.phase==='plan'?'C\'est le marché : embauche des commis et débloque des recettes avant de lancer la journée.':'La cuisine ouvre à la mise en place, l\'après-midi. Tes commis, eux, cuisinent toute la journée.');
+  const focus=S.phase==='matin',ids=DISHES.filter(id=>S.unlockedRecipes[id]&&inSeason(id));
+  let h=focus?'':title('La cuisine')+goalBar()+pill(S.phase==='plan'?'C\'est le marché : embauche des commis et débloque des recettes avant de lancer la journée.':'On cuisine pendant la production, le matin. Tes commis, eux, cuisinent toute la journée.');
   h+=orderCard();
   h+=`<div class="kitchen${focus?' go':''}">${ids.map(station).join('')}</div>`;
-  if(focus&&S.stats.days<3)h+=`<p class="note c pill" style="margin-top:14px">Touche un poste : réussis le mini-jeu et les plats sortent tout de suite. « Parfait » en donne encore plus.</p>`;
+  if(focus&&S.stats.days<3)h+=`<p class="note c pill" style="margin-top:14px">Tapote un poste pour cuisiner plus vite. Il te manque des légumes ? Retourne au potager.</p>`;
   if(shopOpen()){h+=secT('L\'équipe')+`<div class="list">${ids.map(commisRow).join('')}</div>`;
   const locked=DISHES.filter(id=>!S.unlockedRecipes[id]&&inSeason(id)&&REC[id].p<=S.palier);
   if(locked.length)h+=secT('Nouvelles recettes')+`<div class="list">${locked.map(recRow).join('')}</div>`;}
@@ -2023,7 +2069,7 @@ function renderTab(anim){
 function renderAll(){renderTop();renderNav();renderPhase();renderBg();renderTab(true);}
 function setTab(t){
   const from=TABS.indexOf(tab),to=TABS.indexOf(t);
-  tab=t;document.body.dataset.tab=t;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.act==='tab:'+t));
+  if(t!==tab)Snd.tab();tab=t;document.body.dataset.tab=t;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.act==='tab:'+t));
   renderBg();$('#screen').scrollTop=0;renderTab(true);
   if(from!==to)$('#screen').animate([{transform:`translateX(${to>from?24:-24}px)`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'});
   if(t==='domaine'&&unl('domaine')&&!S.tut.dom){S.tut.dom=1;save();setTimeout(()=>talk(DOMT,null,{last:'Au travail !'}),380);}
@@ -2246,8 +2292,8 @@ const SCENES={
 };
 const NOSCN=/test=e2e/.test(location.search);
 function sceneGo(p,done){
-  if(!SCENES[p]||NOSCN||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return;}
-  const d=fxEl('scn',SCENES[p]()+`<div class="scn-t"><div class="sign o2">${snowCap()}${PH[p].n}</div><p class="o2">Jour ${S.day}</p></div>`);d.id='scn';
+  if(!SCENES[p]||NOSCN||!S.opt.scn||S.opt.calm||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return;}
+  const d=fxEl('scn',SCENES[p]()+`<div class="scn-t"><div class="sign o2">${snowCap()}${PH[p].n}</div><p class="o2">Jour ${S.day}</p></div>`);d.id='scn';Snd.scene(p);
   let fired=false;const fire=()=>{if(!fired){fired=true;done();}};
   const A=(sel,k,o)=>d.querySelectorAll(sel).forEach((e,i)=>e.animate(k,Object.assign({fill:'both',easing:'ease-out'},typeof o==='function'?o(i):o)));
   A('.scn-t',[{transform:'translateY(-60px) scale(.8)',opacity:0},{transform:'translateY(6px) scale(1.04)',opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:520,delay:120});
@@ -2269,7 +2315,7 @@ let restT=0;
 const HAND=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 6c3 0 5 2 5 5v17l2-1c3-1 5 0 6 2l1 1c2-1 5-1 6 2 2-1 5 0 6 3v12c0 9-7 15-16 15h-3c-6 0-10-3-13-8l-7-11c-1-2 0-5 3-5 2 0 3 1 5 3l1 2V11c0-3 2-5 5-5z" fill="#fff" stroke="#2E2219" stroke-width="3" stroke-linejoin="round"/><path d="M29 29v8M37 31v7M45 33v6" stroke="#2E2219" stroke-width="2.5" stroke-linecap="round"/></svg>`;
 function handTarget(){if(S.tutOff||S.day!==1||paused()||MG||document.hidden)return null;const T=S.today;
   if(S.phase==='matin'&&T.harvest<8&&tab==='potager')return $('.plot[data-tap]');
-  if(S.phase==='aprem'&&T.cooked<1&&tab==='cuisine')return $('#screen [data-act^="mg:"]');
+  if(S.phase==='matin'&&T.harvest>=8&&T.cooked<1)return tab==='cuisine'?$('#screen [data-cook]'):$('#nav [data-act="tab:cuisine"]');
   if(S.phase==='soir'&&T.served<2&&tab==='salle')return $('.cust[data-st="sit"]');
   return null;}
 function handSync(){const t=handTarget();let h=$('#hand');
@@ -2283,7 +2329,7 @@ function harvest(id,el,e){
     return;}
   const g=!!goldVeg&&goldVeg.id===id;if(g){goldVeg=null;S.today.gold=(S.today.gold||0)+1;}
   if(crow&&crow.id===id)crowChase(el);
-  let a=tapYield(id)*(g?20:1);if(bkF>0)a*=3;else if(unl('panier')&&++bk>=40){bk=0;bkF=6;Snd.fanfare();toast('Récolte folle ! Chaque tape compte triple pendant 6 s');}
+  let a=tapYield(id)*(g?20:1);if(bkF>0)a*=2;else if(unl('panier')&&++bk>=40){bk=0;bkF=6;Snd.fanfare();toast('Récolte folle ! Pendant 6 s, rien ne s\'épuise et chaque tape compte double');}
   S.inv[id]+=a;S.stats.harvest+=a;S.today.harvest+=a;Snd.pop();gainXP(.25);if(g){Snd.sparkle();toast('Récolte en or !');}
   const c=el.querySelector('.crop');if(c)c.animate([{transform:'scale(1)'},{transform:'scale(1.14,.84)'},{transform:'scale(.94,1.1)'},{transform:'scale(1)'}],{duration:300,easing:'ease-out'});
   const rc=el.getBoundingClientRect(),f=document.createElement('div');f.className='float o2'+(g?' gold':'');f.textContent=(g?'En or ! +':'+')+fmtN(a);
@@ -2485,7 +2531,7 @@ function talk(lines,done,opt={}){
   const d=document.createElement('div');d.id='talk';d.className='talk';
   d.innerHTML=`<div class="tk-box"><div class="tk-pic">${MAMIE()}</div><div class="tk-b"><span class="tk-n">Mamie Odette</span><p class="tk-t"></p><div class="tk-bt">${opt.skip?'<button class="tk-skip" data-act="tutoff">Passer le tuto</button>':''}<button class="btn" data-act="talkn">Suivant</button></div></div></div>`;
   d.addEventListener('click',e=>{if(!e.target.closest('button'))talkNext();});
-  document.body.appendChild(d);
+  document.body.appendChild(d);Snd.book();
   d.querySelector('.tk-box').animate([{transform:'translateY(110%)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1.2)'});
   d.animate([{opacity:0},{opacity:1}],{duration:200});
   talkShow();
@@ -2496,7 +2542,7 @@ function talkShow(){const d=$('#talk');if(!d||!TALK)return;const t=TALK.lines[TA
   clearInterval(tkT);let n=0;el.textContent='';TALK.typing=true;
   tkT=setInterval(()=>{n=Math.min(t.length,n+2);el.textContent=t.slice(0,n);if(n%8<2)Snd.voice();if(n>=t.length){clearInterval(tkT);if(TALK)TALK.typing=false;}},24);}
 function talkNext(){if(!TALK)return;if(TALK.typing){clearInterval(tkT);TALK.typing=false;const el=$('#talk .tk-t');if(el)el.textContent=TALK.lines[TALK.i];return;}
-  if(TALK.i<TALK.lines.length-1){TALK.i++;talkShow();return;}const f=TALK.done;hideTalk();if(f)f();}
+  if(TALK.i<TALK.lines.length-1){TALK.i++;Snd.page();talkShow();return;}const f=TALK.done;Snd.bookc();hideTalk();if(f)f();}
 function hideTalk(now){clearInterval(tkT);const d=$('#talk');TALK=null;if(!d)return;d.removeAttribute('id');if(now){d.remove();return;}d.style.pointerEvents='none';
   d.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'}).onfinish=()=>d.remove();}
 
@@ -2505,8 +2551,7 @@ function teamPlay(p){
   if(!PH[p]||!PH[p].t)return;hideSign();
   S.phase=p;S.next=null;S.pt=0;S.combo=0;S.acc=0;
   const T=S.today,t=phT(p);T.team++;
-  if(p==='matin'){const ids=RAW.filter(id=>S.unlockedItems[id]&&inSeason(id)),taps=Math.round(t*3.5*.5);
-    ids.forEach(id=>{const a=tapYield(id)*taps/ids.length;S.inv[id]+=a;S.stats.harvest+=a;T.harvest+=a;});gainXP(taps*.12);}
+  if(p==='matin')teamProd(t,T);
   else if(p==='aprem'){const g=Math.round(t/6),ds=S.carte.filter(id=>S.unlockedRecipes[id]&&inSeason(id));
     for(let i=0;i<g;i++){const can=ds.filter(canCook).sort((a,b)=>(S.inv[a]||0)-(S.inv[b]||0));if(!can.length)break;const id=can[0];let made=0;
       for(let j=0;j<2&&canCook(id);j++){consume(id);made++;}S.inv[id]+=made;S.stats.cooked+=made;T.cooked+=made;addMast(id,made);}
@@ -2539,8 +2584,8 @@ function routeHTML(){const R=ROUTE().filter(u=>u.l>S.lvl).slice(0,6);
 const nightCard=()=>{const n=S.night,N=NIGHTS[n.k];return `<div class="pev night" style="--nc:${N.c}"><div class="pev-ic">${ik(N.ic)}</div><div class="grow"><div class="nm">Ce soir : ${N.n}</div><div class="ds">${N.d(n)}</div><div class="ds nobj">Objectif : ${N.o(n)}. Gain : ${eur(n.r)} et 2 clés.</div></div></div>`;};
 
 let sheetT;
-function openSheet(html){clearTimeout(sheetT);$('#sheet').innerHTML=html;$('#sheet').classList.add('on');$('#veil').classList.add('on');cacheRefs();update();}
-function closeSheet(){$('#sheet').classList.remove('on');$('#veil').classList.remove('on');sheetT=setTimeout(()=>{$('#sheet').innerHTML='';cacheRefs();},300);}
+function openSheet(html){clearTimeout(sheetT);if(!$('#sheet').classList.contains('on'))Snd.sheet();$('#sheet').innerHTML=html;$('#sheet').classList.add('on');$('#veil').classList.add('on');cacheRefs();update();}
+function closeSheet(){if($('#sheet').classList.contains('on'))Snd.shut();$('#sheet').classList.remove('on');$('#veil').classList.remove('on');clearTimeout(sheetT);sheetT=setTimeout(()=>{if($('#sheet').classList.contains('on'))return;$('#sheet').innerHTML='';cacheRefs();},300);}
 const bigIk=k=>`<div class="bigic">${ik(k)}</div>`;
 function sheetWelcome(){openSheet(`<div class="center">${logo(104)}<h2>Graine de Chef</h2><p class="sub">C'est ${Z.n} à la ferme. Chaque matin, c'est le marché : tu fais tes achats et tu découvres tes défis. Puis trois temps rapides : la récolte, la mise en place en cuisine, et le coup de feu du soir.</p><button class="btn wide" data-act="start">Commencer la journée</button></div>`);}
 /* Le tableau du matin */
@@ -2588,9 +2633,9 @@ function showSign(p,note){
   const kt=PH[p].t?`${s.k} · ${phT(p)} s`:s.k,n=p==='soir'&&S.night?NIGHTS[S.night.k]:null,team=PH[p].t&&(S.day>1||S.tutOff);
   const d=document.createElement('div');d.id='psign';d.className='psign';
   d.innerHTML=`<div class="ps-board" style="--pc:${s.c}"><i class="ps-rope l"></i><i class="ps-rope r"></i><div class="ps-med">${ik(s.ic)}</div><div class="ps-k">Jour ${S.day} · ${kt}</div><div class="ps-t o2">${snowCap()}${s.t}</div>${note?`<div class="ps-note">${note}</div>`:''}${n?`<div class="ps-night" style="--nc:${n.c}">${ik(n.ic)}<div><b>Ce soir : ${n.n}</b>Objectif : ${n.o(S.night)}</div></div>`:''}<ul class="ps-l">${signL(s.l).map(([i,t])=>`<li><span>${ik(i)}</span>${t}</li>`).join('')}</ul><button class="btn wide" data-act="go">${s.b}</button>${team?`<button class="btn alt wide ps-team" data-act="team">${ik('toque')}Laisser l'équipe faire</button><p class="ps-tm">L'équipe s'en occupe sans toi, mais deux fois moins bien.</p>`:''}</div>`;
-  document.body.appendChild(d);
+  document.body.appendChild(d);fastSign(d,p);
   d.querySelector('.ps-board').animate([{transform:'translateY(-130%) rotate(-5deg)'},{transform:'translateY(12px) rotate(1.5deg)',offset:.65},{transform:'none'}],{duration:640,easing:'ease-out'});
-  d.animate([{opacity:0},{opacity:1}],{duration:200});Snd.pop();
+  d.animate([{opacity:0},{opacity:1}],{duration:200});Snd.sign();
 }
 function hideSign(now){const d=$('#psign');if(!d)return;if(now){d.remove();return;}d.removeAttribute('id');d.style.pointerEvents='none';
   d.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}).onfinish=()=>d.remove();
@@ -2615,7 +2660,7 @@ function sheetPhaseEnd(p){
   else if(p==='zz')openSheet(`<div class="center">${bigIk('pot')}<h2>Le soir tombe</h2><p class="sub">Tu as préparé ${fmt(T.cooked)} plat${T.cooked>=2?'s':''}${T.perfect?`, dont ${T.perfect} fois « parfait »`:''}${T.burnt?` (et ${T.burnt} brûlé${T.burnt>1?'s':''})`:''}. Les clients arrivent : glisse chaque plat jusqu'à la bonne table.</p><button class="btn wide" data-act="start">Ouvrir le resto</button></div>`);
   else{const dr=S.rep-T.rep0,row=(a,b,c='')=>`<div class="${c}"><span>${a}</span><b>${b}</b></div>`;
     const st=T.stars||0,sd=S.defis.filter(d=>d.done&&!d.cl).length;[1,2,3].forEach(i=>{if(i<=st)setTimeout(()=>Snd.pop(),250+i*250);});
-    openSheet(`<div class="center"><h2>Fin du jour ${S.day-1}</h2><div class="rstars">${[1,2,3].map(i=>`<i class="rs${i<=st?' on':''}" style="animation-delay:${(.25+i*.25).toFixed(2)}s">${ik('star')}</i>`).join('')}</div><p class="sub">${STXT[st]}</p></div><div class="recap">${row('Clients servis',fmt(T.served))}${T.lost?row('Clients repartis',fmt(T.lost)):''}${row('Meilleure série','×'+T.best)}${T.tips?row('Pourboires',eur(T.tips)):''}${T.bonus?row(`Bonus ${st} étoile${st>1?'s':''}`,eur(T.bonus)):''}${T.order?row('Commande livrée',eur(T.order)):''}${T.orderFail?row('Commande pas livrée','−2 réputation'):''}${S.night?row(NIGHTS[S.night.k].n,S.night.done?'Réussie':'Ratée'):''}${T.keys?row(T.gift?'Clés (cadeau de Mamie inclus)':'Clés gagnées','+'+T.keys):''}${T.xp?row('Expérience','+'+fmt(Math.round(T.xp))+' XP'):''}${row('Réputation',(dr>=0?'+':'−')+fmtN(Math.abs(dr)))}${row('Gagné aujourd\'hui',eur(T.money),'big')}</div>${lvStrip()}${sd?`<p class="note c" style="margin-top:12px">${sd} défi${sd>1?'s':''} à récupérer : touche la coupe en haut.</p>`:''}<button class="btn wide" data-act="start">Le marché du jour ${S.day}</button>`);}
+    openSheet(`<div class="center"><h2>Fin du jour ${S.day-1}</h2><div class="rstars">${[1,2,3].map(i=>`<i class="rs${i<=st?' on':''}" style="animation-delay:${(.25+i*.25).toFixed(2)}s">${ik('star')}</i>`).join('')}</div><p class="sub">${STXT[st]}</p></div><div class="recap${S.opt.fast?' short':''}">${row('Clients servis',fmt(T.served))}${T.lost?row('Clients repartis',fmt(T.lost)):''}${row('Meilleure série','×'+T.best)}${T.tips?row('Pourboires',eur(T.tips)):''}${T.bonus?row(`Bonus ${st} étoile${st>1?'s':''}`,eur(T.bonus)):''}${T.order?row('Commande livrée',eur(T.order)):''}${T.orderFail?row('Commande pas livrée','−2 réputation'):''}${S.night?row(NIGHTS[S.night.k].n,S.night.done?'Réussie':'Ratée'):''}${T.keys?row(T.gift?'Clés (cadeau de Mamie inclus)':'Clés gagnées','+'+T.keys):''}${T.xp?row('Expérience','+'+fmt(Math.round(T.xp))+' XP'):''}${row('Réputation',(dr>=0?'+':'−')+fmtN(Math.abs(dr)))}${row('Gagné aujourd\'hui',eur(T.money),'big')}</div>${lvStrip()}${sd?`<p class="note c" style="margin-top:12px">${sd} défi${sd>1?'s':''} à récupérer : touche la coupe en haut.</p>`:''}<button class="btn wide" data-act="start">Le marché du jour ${S.day}</button>`);}
 }
 function sheetChef(){
   const need=xpNeed(S.lvl),ids=DISHES.filter(id=>S.unlockedRecipes[id]);
@@ -2641,14 +2686,15 @@ function pay(c){if(S.money>=c){S.money-=c;return true;}Snd.no();return false;}
 function bought(k){useDeal(k);Snd.buy();renderTab();celebrate(k);refreshPlan();}
 function upgradePalier(){const nx=PAL[S.palier+1];if(!nx||S.rep<nx.rep||!pay(nx.cost))return;S.palier++;Snd.fanfare();save();renderAll();
   openSheet(`<div class="center">${logo(96)}<h2>Bienvenue ${nx.a}</h2><p class="sub" style="font-size:15px">De nouvelles cultures, machines et recettes t'attendent. Ta carte peut maintenant proposer ${slots()} plats.</p><button class="btn wide" data-act="close">Super</button></div>`);}
-function doPrestige(){const g=prestGain();if(g<1)return;const o=S.stats,k={stars:S.stars+g,music:S.music,sound:S.sound},kp={legacy:S.legacy,lvl:S.lvl,xp:S.xp,reno:S.reno,vil:S.vil,keys:S.keys,tut:S.tut,gift:S.gift};
-  S=fresh();Object.assign(S,kp,{tutOff:true,stars:k.stars,music:k.music,sound:k.sound,seen:true});BONC=null;
+function doPrestige(){const g=prestGain();if(g<1)return;const o=S.stats,k={stars:S.stars+g,music:S.music,sound:S.sound,opt:S.opt,pwa:S.pwa},kp={legacy:S.legacy,lvl:S.lvl,xp:S.xp,reno:S.reno,vil:S.vil,keys:S.keys,tut:S.tut,gift:S.gift};
+  S=fresh();Object.assign(S,kp,{tutOff:true,stars:k.stars,music:k.music,sound:k.sound,opt:k.opt,pwa:k.pwa,seen:true});BONC=null;
   Object.assign(S.stats,{earnAll:o.earnAll,prest:(o.prest||0)+1,sold:o.sold,cooked:o.cooked,harvest:o.harvest,customers:o.customers,best:o.best||0,days:o.days||0});
   goldVeg=null;overEv=null;save();closeSheet();tab='potager';document.body.dataset.tab=tab;renderAll();
   toast(`Nouveau resto ouvert : ${k.stars} étoile${k.stars>1?'s':''}`);}
 let skipArm=0;
 function act(k,el){
   const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.slice(i+1);
+  if(ACT9[a]){ACT9[a](b,el);return;}
   switch(a){
     case'tab':setTab(b);break;
     case'goal':setTab(goal()[1]);break;
@@ -2691,7 +2737,7 @@ function act(k,el){
     case'settings':sheetSettings();break;
     case'sound':S.sound=!S.sound;sheetSettings();break;
     case'reset':sheetReset();break;
-    case'resetOk':{const m=S.music,s=S.sound;S=fresh();Object.assign(S,{music:m,sound:s,seen:true});goldVeg=null;overEv=null;BONC=null;lvQ=[];save();closeSheet();tab='potager';document.body.dataset.tab=tab;renderAll();tutWelcome();break;}
+    case'resetOk':{const m=S.music,s=S.sound,o=S.opt;S=fresh();Object.assign(S,{music:m,sound:s,opt:o,pwa:1,seen:true});goldVeg=null;overEv=null;BONC=null;lvQ=[];save();closeSheet();tab='potager';document.body.dataset.tab=tab;renderAll();tutWelcome();break;}
     case'close':closeSheet();break;
   }
 }
@@ -2789,7 +2835,222 @@ const Snd={t:{},
   voice(){if(this.can()&&this.ok('voice',60))this.tone(560+Math.random()*160,500,.045,'triangle',.05);},
   fanfare(){if(this.can())[523,659,784,1046].forEach((f,i)=>this.tone(f,f,.3,'triangle',.14,i*.1));}
 };
-function unlockAudio(){Music.init();if(!Music.ctx)return;if(Music.ctx.state!=='running')Music.ctx.resume();}
+function unlockAudio(){Music.init();if(!Music.ctx)return;if(Music.ctx.state!=='running')Music.ctx.resume();Audio9.start();}
+
+/* ===== v9 : vraie appli (plein écran, hors ligne), sauvegarde par code, réglages, carnet de Mamie, « Enchaîner » ===== */
+var STANDALONE=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+var TESTING=Q.has('test')||/t8=1/.test(location.search);
+var NOSAVE=false,SAVECODE='',PENDING=null;
+function swInit(){if(DEMO||TESTING||location.protocol!=='https:'||!('serviceWorker' in navigator))return;
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}}
+function startFlow(ms){setTimeout(()=>{if(giftDue())sheetGift();else if(S.phase==='plan')sheetPlan();else if(S.phase==='pause')showSign(S.next||'plan');},ms||0);}
+/* Petites icônes au trait (même famille) */
+const icoW=d=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICO={share:icoW('<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v9h14v-9h-1"/>'),add:icoW('<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/>'),
+  copy:icoW('<rect x="8.5" y="8.5" width="12" height="12" rx="3"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/>'),
+  book:icoW('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>'),
+  back:icoW('<path d="M15 5l-7 7 7 7"/>'),reload:icoW('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>')};
+/* Code de sauvegarde : la partie compressée en texte (GDC2) ou brute (GDC1) */
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s);};
+async function makeCode(){const j=JSON.stringify(S);
+  try{if(window.CompressionStream){const b=await new Response(new Blob([j]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();return 'GDC2-'+b64(new Uint8Array(b));}}catch(e){}
+  return 'GDC1-'+b64(new TextEncoder().encode(j));}
+async function readCode(t){const m=String(t||'').replace(/\s+/g,'').match(/GDC([12])-([A-Za-z0-9+/=]+)/);if(!m)return null;
+  try{const u=Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0));let j;
+    if(m[1]==='2'){if(!window.DecompressionStream)return null;j=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();}
+    else j=new TextDecoder().decode(u);
+    const s=JSON.parse(j);return s&&typeof s==='object'&&s.inv&&s.day>=1?s:null;}catch(e){return null;}}
+function copyText(t){if(!t){toast('Un instant…');return;}
+  const old=()=>{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:-999px;top:0;font-size:16px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();toast(ok?'Code copié':'Touche le code et copie-le');if(ok)Snd.paper();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>{toast('Code copié');Snd.paper();},old);else old();}
+function sheetSave(){openSheet(`<h2>Sauvegarder ma partie</h2><p class="sub">Ce code contient toute ta partie. Garde-le dans tes notes : il permet de la retrouver, ou de la mettre sur un autre téléphone.</p>`+
+  `<textarea class="code" id="saveCode" readonly rows="3">Préparation…</textarea><button class="btn wide" data-act="saveCopy">${ICO.copy}Copier le code</button>`+
+  (navigator.share?`<button class="btn alt wide" data-act="saveShare">${ICO.share}Envoyer dans mes notes</button>`:'')+
+  `<h3>Remettre une partie</h3><p class="note">Colle un code de partie ici. Ta partie actuelle sera remplacée.</p><textarea class="code" id="loadCode" rows="3" placeholder="Colle le code ici" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>`+
+  `<button class="btn alt wide" data-act="loadCode">Charger cette partie</button><button class="btn alt wide" data-act="settings">${ICO.back}Retour</button>`);
+  makeCode().then(c=>{SAVECODE=c;const t=$('#saveCode');if(t)t.value=c;});}
+async function loadFromCode(){const t=$('#loadCode');const s=await readCode(t&&t.value);if(!s){toast('Ce code ne marche pas');Snd.no();return;}
+  PENDING=s;openSheet(`<div class="center">${bigIk('chest')}<h2>Remplacer ta partie ?</h2><p class="sub">Partie du code : jour ${fmt(s.day)}, chef niveau ${s.lvl||1}, ${eur(s.money||0)}.${S.day>1||S.lvl>1?' Ta partie actuelle sera remplacée.':''}</p><button class="btn wide" data-act="loadOk">Oui, charger</button><button class="btn alt wide" data-act="close">Annuler</button></div>`);}
+function applySave(s){try{const cur=localStorage.getItem(KEY);if(cur)localStorage.setItem(KEY+'-avant',cur);s.seen=true;s.pwa=1;localStorage.setItem(KEY,JSON.stringify(s));}catch(e){toast('Impossible d\'enregistrer');return;}
+  NOSAVE=true;location.reload();}
+/* Installer sur l'écran d'accueil (Safari) */
+function sheetInstall(first){openSheet(`<div class="center"><div class="appic"><img src="apple-touch-icon.png" alt=""></div><h2>Le jeu sur ton écran d'accueil</h2><p class="sub">Il s'ouvre en plein écran comme une vraie appli, marche sans réseau, et Safari n'efface plus ta partie.</p></div>`+
+  `<div class="steps"><div class="stp"><b>1</b><div class="grow"><div class="nm">Copie ta partie</div><div class="ds">L'appli démarre vide : tu y colleras ce code.</div></div><button class="btn sm" data-act="saveQuick">${ICO.copy}Copier</button></div>`+
+  `<div class="stp"><b>2</b><div class="grow"><div class="nm">Touche ${ICO.share} dans Safari</div><div class="ds">Le bouton Partager, en bas de l'écran.</div></div></div>`+
+  `<div class="stp"><b>3</b><div class="grow"><div class="nm">« Sur l'écran d'accueil » ${ICO.add}</div><div class="ds">Puis « Ajouter » en haut à droite.</div></div></div>`+
+  `<div class="stp"><b>4</b><div class="grow"><div class="nm">Ouvre l'appli, colle le code</div><div class="ds">Elle te le demande au premier lancement.</div></div></div></div>`+
+  `<button class="btn ${first?'alt ':''}wide" data-act="${first?'installLater':'close'}">${first?'Plus tard':'Fermer'}</button>`);
+  makeCode().then(c=>SAVECODE=c);}
+function sheetAppHello(){openSheet(`<div class="center">${logo(84)}<h2>Bienvenue dans l'appli</h2><p class="sub">Tu jouais déjà dans Safari ? Colle le code de ta partie pour la retrouver ici.</p></div>`+
+  `<textarea class="code" id="loadCode" rows="3" placeholder="Colle le code ici" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>`+
+  `<button class="btn wide" data-act="loadCode">Retrouver ma partie</button><button class="btn alt wide" data-act="newGame">Commencer une nouvelle partie</button>`);}
+/* Réglages */
+function volTxt(v){return v?v*10+NB+'%':'Coupé';}
+function sheetSettings(){const o=S.opt;
+  const sl=(k,n,d)=>`<div class="card"><div class="row"><div class="grow"><div class="nm">${n}</div><div class="ds">${d}</div></div><b class="vol">${volTxt(o[k])}</b></div><input type="range" min="0" max="10" step="1" value="${o[k]}" data-opt="${k}" class="rng" style="--v:${o[k]}" aria-label="${n}"></div>`;
+  const sw=(k,n,d)=>`<div class="card"><div class="row"><div class="grow"><div class="nm">${n}</div><div class="ds">${d}</div></div><button class="switch${o[k]?' on':''}" data-act="opt:${k}" aria-pressed="${!!o[k]}" aria-label="${n}"></button></div></div>`;
+  openSheet(`<h2>Réglages</h2><button class="btn wide" data-act="carnet">${ICO.book}Le carnet de Mamie</button>`+
+  `<h3>Le son</h3><div class="list">${sl('mus','Musique','Lofi tranquille')}${sl('sfx','Bruitages','Récolte, cuisine, service, fenêtres')}${sl('amb','Ambiance','Oiseaux, cuisine, salle, grillons')}</div>`+
+  `<h3>Le confort</h3><div class="list">${sw('fast','Enchaîner','Les pancartes démarrent seules, bilan du soir court')}${sw('scn','Petites scènes','Entre les moments de la journée')}${sw('calm','Moins d\'animations','Décor plus calme, effets réduits')}${sw('big','Grand texte','Dans les fenêtres et les dialogues')}</div>`+
+  `<h3>Ta partie</h3>${STANDALONE?'':`<button class="btn alt wide" data-act="install">${ICO.add}Mettre sur l'écran d'accueil</button>`}<button class="btn alt wide" data-act="saveSheet">${ICO.copy}Sauvegarder ou remettre une partie</button>`+
+  `<div class="card" style="margin-top:14px"><div class="ds">Saison : <b>${Z.n.replace(/^l'|^le /,'')}</b> (elle suit le calendrier)</div><div class="ds">Journées terminées : <b>${fmt(S.stats.days||0)}</b></div><div class="ds">Plats vendus : <b>${fmt(S.stats.sold)}</b></div><div class="ds">Meilleure série : <b>×${S.stats.best||0}</b></div><div class="ds">Gagné en tout : <b>${eur(S.stats.earnAll)}</b></div><div class="ds">Étoiles : <b>${S.stars}</b></div></div>`+
+  `<button class="btn alt wide" data-act="reload">${ICO.reload}Recharger le jeu</button><button class="btn alt wide" data-act="reset">Recommencer à zéro</button><p class="note c" style="margin-top:12px">Graine de Chef · version 9${STANDALONE?' · appli':''}</p><button class="btn wide" data-act="close">Fermer</button>`);}
+function applyOpts(){const o=S.opt;document.body.classList.toggle('calm',!!o.calm);document.body.classList.toggle('bigt',!!o.big);S.sound=o.sfx>0;S.music=o.mus>0;if(window.Audio9)Audio9.apply();}
+document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('[data-opt]');if(!el)return;const k=el.dataset.opt,v=+el.value;S.opt[k]=v;el.style.setProperty('--v',v);
+  const b=el.closest('.card').querySelector('.vol');if(b)b.textContent=volTxt(v);applyOpts();if(k==='sfx')Snd.tap();});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('[data-opt]'))save();});
+/* « Enchaîner » : la pancarte démarre seule après un petit compte à rebours (touche le fond pour l'arrêter) */
+function fastSign(d,p){if(!S.opt.fast||!PH[p]||!PH[p].t||(S.day<2&&!S.tutOff))return;const b=d.querySelector('[data-act="go"]');if(!b)return;
+  d.querySelector('.ps-board').classList.add('ps-fast');let n=4;const lab=b.textContent;b.innerHTML=`${lab}<i class="cd">${n}</i>`;
+  const T=setInterval(()=>{if(!d.isConnected||d.id!=='psign'){clearInterval(T);return;}if($('#sheet').classList.contains('on')||$('#talk'))return;n--;const c=b.querySelector('.cd');if(c)c.textContent=n;if(n<=0){clearInterval(T);act('go');}},1000);
+  d.addEventListener('click',e=>{if(e.target===d){clearInterval(T);b.textContent=lab;}});}
+/* Le carnet de Mamie : toutes les règles, avec un dessin */
+const CARNET=[
+  ['sun','La journée','Chaque jour : le marché (sans chrono), puis la récolte le matin, la mise en place l\'après-midi et le service le soir. Le chrono ne part qu\'au bouton de la pancarte, et il s\'arrête dès qu\'une fenêtre est ouverte.'],
+  ['shop','Le marché','Tous les achats se font ici : parcelles, machines, commis, recettes, salle. Tu y choisis une commande du village et tu vois les défis du jour.'],
+  ['sprout','La récolte','Tapote les parcelles. Chasse les corbeaux avant qu\'ils volent ta récolte. Le légume en or vaut vingt fois plus. La marchande t\'achète parfois des produits.'],
+  ['pot','La cuisine','Touche un poste pour aider ton commis : couper (glisser), cuire (arrêter dans le vert), assembler (dans l\'ordre). « Parfait » donne 4 plats. Une casserole déborde ? Vite !'],
+  ['cloche','Le service','Touche un client assis pour le servir. Servi vite, il laisse un plus gros pourboire. Huit clients d\'affilée lancent un coup de feu : tout rapporte double. Ramasse les pièces sur les tables.'],
+  ['star','Les étoiles du soir','Sers 90 % des clients pour 3 étoiles. Chaque étoile ajoute 5 % des ventes du jour.'],
+  ['trophy','Défis et coffre','Trois défis par jour. Les trois réussis ouvrent le coffre du chef.'],
+  ['house','Le domaine de Mamie','Avec tes clés, rénove la ferme. Chaque rénovation donne un bonus pour toujours. Le grenier cache des coffres.'],
+  ['heart','Les habitants','Ils reviennent souvent. Sers-les vite, avec leur plat préféré, pour gagner des cœurs.'],
+  ['toque','Les niveaux','Tout ce que tu fais donne de l\'expérience. Chaque niveau : une prime, une clé, et souvent quelque chose de nouveau.'],
+  ['fire','Nouveau resto','Au restaurant étoilé, tu peux tout recommencer dans un nouveau resto. Tes étoiles rendent tout plus fort, pour toujours.']];
+const CREDITS=[];
+function sheetCarnet(){openSheet(`<div class="cn-top"><div class="cn-pic">${MAMIE()}</div><div><h2>Le carnet de Mamie</h2><p class="sub">Tout ce qu'il faut savoir pour tenir la ferme-auberge.</p></div></div><div class="list cn">`+
+  CARNET.map(([i,t,x])=>`<div class="card cn-c"><div class="cn-ic">${IK[i]?ik(i):art(i)}</div><div class="grow"><div class="nm">${t}</div><div class="ds">${x}</div></div></div>`).join('')+`</div>`+
+  (CREDITS.length?`<h3>Sons et musiques</h3><div class="card cred">${CREDITS.map(c=>`<div class="ds">${c}</div>`).join('')}</div>`:'')+
+  `<button class="btn alt wide" data-act="settings">${ICO.back}Retour</button>`);}
+/* Actions v9 (appelées avant le grand switch d'act) */
+const ACT9={
+  opt(b){S.opt[b]=!S.opt[b];applyOpts();save();sheetSettings();},
+  carnet(){sheetCarnet();Snd.book();},
+  saveSheet(){sheetSave();},saveCopy(){copyText(SAVECODE);},saveQuick(){copyText(SAVECODE);},
+  saveShare(){if(SAVECODE&&navigator.share)navigator.share({title:'Ma partie Graine de Chef',text:SAVECODE}).catch(()=>{});},
+  loadCode(){loadFromCode();},loadOk(){if(PENDING)applySave(PENDING);},
+  install(){sheetInstall(false);},installLater(){closeSheet();save();startFlow(350);},
+  newGame(){closeSheet();tutWelcome();},
+  reload(){save();NOSAVE=true;location.reload();}
+};
+/* ===== v9 : vrais bruitages (enregistrements CC0), ambiances et musique lofi ===== */
+/* nom : [fichiers (un au hasard), volume, écart mini entre deux sons en ms, variation de hauteur] */
+const SFX={
+  tap:[['clic.mp3'],.55,60,.06], tab:[['clic.mp3'],.45,80,.1],
+  page:[['page1.mp3','page2.mp3'],.8,120,.05], book:[['livre.mp3'],.8,250,0], bookc:[['livre-ferme.mp3'],.7,250,0],
+  sheet:[['papier1.mp3'],.65,200,.05], shut:[['papier2.mp3'],.45,200,.05], paper:[['papier1.mp3'],.6,150,0],
+  sign:[['toc.mp3'],.8,250,.04], no:[['erreur.mp3'],.7,200,0],
+  pop:[['recolte1.mp3','recolte1.mp3','recolte2.mp3'],.6,45,.12], coins:[['pieces.mp3'],.6,90,.08], ding:[['pieces.mp3'],.5,140,.1],
+  buy:[['caisse.mp3'],.55,300,0], bell:[['cloche.mp3'],.5,250,0], chime:[['fee.mp3'],.5,300,.03], sparkle:[['fee.mp3'],.55,200,.08],
+  alarm:[['minuteur.mp3'],.5,500,0], tick:[['clic.mp3'],.25,400,.2], plate:[['assiette.mp3'],.55,90,.07],
+  chop:[['couteau1.mp3','couteau2.mp3'],.6,70,.1], sizzle:[['friture.mp3'],.4,600,.05], door:[['porte.mp3'],.4,2500,.03],
+  rooster:[['coq.mp3'],.55,3000,0], crow:[['corbeau.mp3'],.5,700,.08], cluck:[['poule.mp3'],.5,500,.08], moo:[['vache.mp3'],.5,1500,.04], oink:[['cochon.mp3'],.5,700,.08],
+  cork:[['bouchon.mp3'],.6,200,.05], cheer:[['bravo.mp3'],.5,1500,0], fanfare:[['banjo.mp3'],.45,1500,0], thunder:[['tonnerre.mp3'],.6,4000,0], voice:[[],0,0,0]
+};
+const AMBS={oiseaux:['amb-oiseaux.m4a',.5],cuisine:['amb-cuisine.m4a',.45],salle:['amb-salle.m4a',.28],grillons:['amb-grillons.m4a',.7],pluie:['amb-pluie.m4a',.55]};
+const MUSIQUE=['lofi-1.m4a','lofi-2.m4a','lofi-3.m4a','lofi-4.m4a','lofi-5.m4a','lofi-6.m4a','lofi-7.m4a'];
+const MUSN=['Poor, But Happy','Blue Skies','Letting Go Of The Past','Puppy Love','Clouds','Happy, but a little off','New Shoes'];
+var Audio9={buf:{},wait:{},t:{},ready:false,ambK:'',ambN:null,ambB:{},mus:null,musI:-1,on:false,
+  init(){if(this.ready||!Music.ctx)return;const c=Music.ctx;this.ready=true;
+    try{if(navigator.audioSession)navigator.audioSession.type='ambient';}catch(e){}
+    this.sfxG=c.createGain();this.sfxG.connect(Music.out);this.ambG=c.createGain();this.ambG.connect(Music.out);this.musG=c.createGain();this.musG.connect(c.destination);
+    this.apply();const all=new Set();for(const k in SFX)SFX[k][0].forEach(f=>all.add(f));all.forEach(f=>this.load(f));},
+  apply(){if(!this.ready)return;const o=S.opt,c=Music.ctx,t=c.currentTime,set=(g,v)=>{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(v,t,.08);};
+    set(this.sfxG,(o.sfx/10)*1.6);set(this.ambG,(o.amb/10)*.9);set(this.musG,(o.mus/10)*.5);
+    if(this.mus)this.mus.volume=this.musDirect?Math.min(1,o.mus/10*.6):1;
+    if(o.mus>0)this.musPlay();else this.musPause();this.ambSync(true);},
+  load(f){if(this.buf[f]||this.wait[f])return this.wait[f];
+    return this.wait[f]=fetch('sons/'+f).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new Promise((ok,ko)=>Music.ctx.decodeAudioData(b,ok,ko))).then(b=>{this.buf[f]=b;return b;}).catch(()=>{delete this.wait[f];return null;});},
+  play(k,vol=1){const L=SFX[k];if(!L)return false;if(!L[0].length)return true;if(!this.ready||!S.opt.sfx||document.hidden||Music.ctx.state!=='running')return true;
+    const now=performance.now();if(now-(this.t[k]||0)<L[2])return true;this.t[k]=now;
+    const f=L[0][Math.random()*L[0].length|0],b=this.buf[f];if(!b)return false;
+    const c=Music.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=1+(Math.random()*2-1)*L[3];g.gain.value=L[1]*vol;s.connect(g);g.connect(this.sfxG);s.start();return true;},
+  /* Ambiance : boucle qui change selon l'onglet et le moment */
+  ambWant(){if(!S.opt.amb||document.hidden)return '';if(window.weatherAmb){const w=weatherAmb();if(w&&tab!=='cuisine'&&tab!=='salle')return w;}
+    if(tab==='cuisine')return 'cuisine';if(tab==='salle')return S.phase==='soir'?'salle':'';return tod()==='soir'?'grillons':'oiseaux';},
+  ambSync(force){if(!this.ready||Music.ctx.state!=='running')return;const k=this.ambWant();if(k===this.ambK&&!force)return;if(k===this.ambK&&this.ambN)return;this.ambK=k;
+    const c=Music.ctx,old=this.ambN;this.ambN=null;if(old){const t=c.currentTime;old.g.gain.setTargetAtTime(0,t,.4);setTimeout(()=>{try{old.s.stop()}catch(e){}},2000);}
+    if(!k)return;const A=AMBS[k];this.load(A[0]).then(b=>{if(!b||this.ambK!==k||this.ambN)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=true;
+      g.gain.value=0;g.gain.setTargetAtTime(A[1],c.currentTime,.5);s.connect(g);g.connect(this.ambG);s.start(0,Math.random()*b.duration*.8);this.ambN={s,g};});},
+  /* Musique : les morceaux lofi à la suite, dans un ordre mélangé */
+  musPlay(){if(!this.on||!S.opt.mus||document.hidden)return;if(!this.mus){const a=this.mus=new Audio();a.preload='auto';a.addEventListener('ended',()=>this.musNext());
+      a.addEventListener('error',()=>setTimeout(()=>this.musNext(),3000));try{Music.ctx.createMediaElementSource(a).connect(this.musG);}catch(e){this.musDirect=true;}
+      this.order=MUSIQUE.map((_,i)=>i).sort(()=>Math.random()-.5);this.musNext();this.apply();return;}
+    if(this.mus.paused)this.mus.play().catch(()=>{});},
+  musNext(){if(!this.mus)return;this.musI=(this.musI+1)%this.order.length;this.mus.src='musique/'+MUSIQUE[this.order[this.musI]];if(S.opt.mus&&!document.hidden)this.mus.play().catch(()=>{});},
+  musPause(){if(this.mus&&!this.mus.paused)this.mus.pause();},
+  start(){if(!Music.ctx||Music.ctx.state!=='running')return;this.init();this.on=true;this.musPlay();this.ambSync();}
+};
+/* Les anciens sons synthétisés restent en secours tant que le vrai son n'est pas chargé */
+['pop','ding','chime','buy','no','tap','bell','sparkle','alarm','tick','voice','fanfare'].forEach(k=>{const old=Snd[k];Snd[k]=function(){if(!Audio9.play(k))old.apply(Snd,arguments);};});
+['tab','page','book','bookc','sheet','shut','paper','sign','coins','plate','chop','sizzle','door','rooster','crow','cluck','moo','oink','cork','cheer','thunder'].forEach(k=>{Snd[k]=v=>Audio9.play(k,v);});
+Snd.scene=p=>{if(p==='matin')setTimeout(()=>Snd.rooster(),250);else if(p==='aprem')Snd.sizzle();else if(p==='soir')setTimeout(()=>Snd.door(),500);};
+Music.start=()=>{};Music.stop=()=>{};
+setInterval(()=>{if(Audio9.on)Audio9.ambSync();},800);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)Audio9.musPause();else setTimeout(()=>{Audio9.musPlay();Audio9.ambSync(true);},300);});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled&&!b.matches('.tk-skip,[data-act="talkn"],[data-act^="tab:"]'))Snd.tap();},true);
+CREDITS.push('Musique : HoliznaCC0, album « Happy Lo-Fi » ('+MUSN.join(', ')+'), domaine public (CC0), via OpenGameArt.');
+CREDITS.push('Bruitages : vrais enregistrements du domaine public (CC0), sur Freesound : page (esperri, LilMati) ; livre (mateusboga, qubodup) ; clic en bois (BenjaminNelan) ; toc sur bois (NoisyRedFox) ; papier (Atrius1, Korczu) ; pièces (Anthousai) ; caisse enregistreuse (Zott820) ; cloche de comptoir (tonmayster) ; minuteur (knufds) ; couteau (BenParamoreAudio, egomassive) ; friture (magnuswaker) ; assiettes (Glitchedtones) ; clochette de porte (ryuuzan) ; coq (BenjaminNelan) ; corbeau (Jofae) ; poule (MBPL) ; vache (Zozzy) ; cochon (qubodup) ; carillon (Qvantor) ; bouchon (milcahrawr) ; applaudissements (Breviceps) ; bruit sourd (Breviceps) ; oiseaux du matin (TRP) ; friture en cuisine (SignatureSoundsOrg) ; salle de restaurant (BenDrain) ; grillons (Refrain) ; pluie sur le toit (Duasun) ; tonnerre (Fission9) ; plante arrachée (Jofae) ; terre (f3bbbo) ; banjo (Fupicat).');
+/* ===== v9 : la production (récolte + cuisine dans le même moment) et les légumes qui repoussent ===== */
+/* La journée : le marché → la production (potager et cuisine ouverts, 75 s) → le service du soir. L'après-midi n'existe plus. */
+PH.matin.n='La production';PH.matin.t=75;PH.matin.sub='Récolte au potager et cuisine en même temps.';
+SIGN.matin={k:'Matin',ic:'sun',c:'#FFE07A',t:'La production',b:'C\'est parti',l:[['sprout','Récolte au potager : les légumes repoussent, passe d\'une parcelle à l\'autre.'],['pot','En cuisine, tapote un poste pour cuisiner plus vite. Tes commis aident tout seuls.'],['crow','Un corbeau se pose ? Chasse-le avant qu\'il vole ta récolte.','crow'],['star','Un légume brille ? Attrape-le : il vaut 20 fois plus.']]};
+TUT.matin=['Le matin, on produit : on récolte au potager et on cuisine pour ce soir, en même temps.','Tapote une parcelle pour récolter. Les légumes repoussent tout seuls : passe d\'une parcelle à l\'autre.','Si un légume se met à briller, attrape-le : il vaut vingt fois plus !'];
+TUT.aprem=['Ici, on transforme la récolte en plats pour ce soir.','Tapote le poste des frites : chaque tape fait avancer la cuisson. Plus tard, tes commis cuisineront tout seuls.','Il te manque des patates ? Retourne vite au potager !'];
+TUTB.matin='Au potager !';
+/* Chaque parcelle a des légumes mûrs qui repoussent : on ne vide plus tout en tapotant très vite */
+const RIPE={cap:()=>8+2*Math.min(S.tools,12),rate:()=>.8*(1+.12*S.tools)};
+if(!S.ripe)S.ripe={};
+function ripeFill(){RAW.forEach(id=>S.ripe[id]=RIPE.cap());}
+function ripeStep(dt){const c=RIPE.cap(),r=RIPE.rate()*dt;for(const id of RAW)if(S.unlockedItems[id])S.ripe[id]=Math.min(c,(S.ripe[id]==null?c:S.ripe[id])+r);}
+let emptyT=0;
+const _harvest=harvest;
+harvest=function(id,el,e){
+  if(S.phase==='matin'){const g=!!goldVeg&&goldVeg.id===id;
+    if(!g&&bkF<=0){const r=S.ripe[id]==null?RIPE.cap():S.ripe[id];
+      if(r<1){el.animate([{transform:'none'},{transform:'translateY(3px) scale(.98)'},{transform:'none'}],{duration:200});Snd.no();
+        const n=Date.now();if(n-emptyT>2600){emptyT=n;toast(S.unlockedItems.tomate||S.unlockedItems.salade?'Ça repousse : récolte une autre parcelle, ou va en cuisine.':'Ça repousse : va cuisiner tes patates en attendant.');}return;}
+      S.ripe[id]=r-1;}}
+  _harvest(id,el,e);};
+/* La cuisine : plus de mini-jeu obligatoire, on tapote le poste pour aller plus vite */
+let cookMsgT=0;
+function cookTap(id,el,e){
+  if(S.phase!=='matin'){el.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:220});
+    const n=Date.now();if(n-cookMsgT>2500){cookMsgT=n;toast(S.phase==='plan'?'On cuisine pendant la production : lance la journée.':'Tes commis cuisinent toute la journée. Toi, tu aides pendant la production.');}return;}
+  if(S.cook[id]==null){if(!canCook(id)){const miss=Object.keys(REC[id].need).filter(k=>(S.inv[k]||0)<REC[id].need[k]);
+      miss.forEach(k=>{const c=el.querySelector(`[data-ko="${id}:${k}"]`);if(c)c.animate([{transform:'scale(1)',background:'#F6C3B8'},{transform:'scale(1.25)',background:'#F6C3B8'},{transform:'scale(1)'}],{duration:420});});
+      Snd.no();const n=Date.now();if(n-cookMsgT>2200){cookMsgT=n;toast(`Il manque : ${miss.map(k=>nameOf(k).toLowerCase()).join(', ')}`);}return;}
+    consume(id);S.cook[id]=0;}
+  const r=REC[id],k=unl('coup')?2:1;S.cook[id]+=r.t*(r.t>=8?.18:.25)*k;
+  const c0=S.today.cooked;cookDone(id,true);const made=S.today.cooked-c0;
+  const g=MGT[id]||'cuire';if(g==='couper')Snd.chop();else if(g==='assembler')Snd.plate(.7);else{Snd.sizzle();Snd.tick();}
+  const art=el.querySelector('.st-art');if(art)art.animate([{transform:'scale(1)'},{transform:'scale(1.06,.94)'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'});
+  if(e&&e.clientX!=null)spark(e.clientX,e.clientY,made?8:3,made?'gold':null);
+  if(made){gainXP(made);const rc=el.getBoundingClientRect();flyText(rc.left+rc.width/2,rc.top+20,`+${made} ${made>1?'plats':'plat'}`,'good');}
+  update();}
+document.addEventListener('pointerdown',e=>{const st=e.target.closest('[data-cook]');if(st&&!e.target.closest('.ovb,button'))cookTap(st.dataset.cook,st,e);});
+/* L'équipe fait la production à ta place (deux fois moins bien) */
+function teamProd(t,T){const ids=RAW.filter(id=>S.unlockedItems[id]&&inSeason(id));
+  ids.forEach(id=>{const a=tapYield(id)*(RIPE.cap()+RIPE.rate()*t)*.3;S.inv[id]+=a;S.stats.harvest+=a;T.harvest+=a;});gainXP(ids.length*3);
+  const g=Math.round(t/8),ds=S.carte.filter(id=>S.unlockedRecipes[id]&&inSeason(id));
+  for(let i=0;i<g;i++){const can=ds.filter(canCook).sort((a,b)=>(S.inv[a]||0)-(S.inv[b]||0));if(!can.length)break;const id=can[0];let made=0;
+    for(let j=0;j<2&&canCook(id);j++){consume(id);made++;}S.inv[id]+=made;S.stats.cooked+=made;T.cooked+=made;addMast(id,made);}
+  gainXP(g*2);}
+/* Le bouton Potager / Cuisine pendant la production */
+function prodSeg(on){return `<div class="pseg"><button class="${on==='potager'?'on':''}" data-act="tab:potager">${ik('sprout')}<span>Potager</span></button><button class="${on==='cuisine'?'on':''}" data-act="tab:cuisine">${ik('pot')}<span>Cuisine</span></button></div>`;}
+VIEWS.potager=()=>(S.phase==='matin'?prodSeg('potager'):'')+vPotager();
+VIEWS.cuisine=()=>(S.phase==='matin'?prodSeg('cuisine'):'')+vCuisine();
+const _setTab=setTab;
+setTab=function(t){_setTab(t);if(t==='cuisine'&&S.phase==='matin'&&!S.tutOff&&S.day===1&&!S.tut.aprem&&!TALK)setTimeout(()=>{if(!TALK&&tab==='cuisine')talk(TUT.aprem,()=>{S.tut.aprem=1;});},250);};
+const _BAR=BAR;
+BAR=function(k){if(k.startsWith('ripe:')){const v=S.ripe[k.slice(5)];return v==null?1:Math.max(0,Math.min(1,v/RIPE.cap()));}return _BAR(k);};
+/* Parties en cours pendant l'ancien après-midi : on passe directement au service */
+if(S.phase==='aprem'){S.phase='pause';S.next='soir';S.pt=0;}
+if(S.phase==='pause'&&S.next==='aprem')S.next='soir';
+CARNET[0][2]='Chaque jour : le marché (sans chrono), puis la production le matin (récolte et cuisine en même temps) et le service le soir. Le chrono ne part qu\'au bouton de la pancarte, et il s\'arrête dès qu\'une fenêtre est ouverte.';
+CARNET[2][2]='Tapote les parcelles. Les légumes mûrs repoussent tout seuls (la jauge sous chaque parcelle) : passe d\'une parcelle à l\'autre. Chasse les corbeaux. Le légume en or vaut vingt fois plus.';
+CARNET[3][2]='Pendant la production, tapote un poste : chaque tape fait avancer la cuisson. Tes commis cuisinent aussi tout seuls, toute la journée. Une casserole déborde ? Touche-la vite.';
 
 /* ================= Temps qui passe ================= */
 function catchUp(sec){
@@ -2824,10 +3085,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(
 addEventListener('pagehide',save);
 if(DEMO&&!S.defis.length&&S.day>1)rollDefis();
 shdInit();renderAll();
-if(!S.seen){S.seen=true;tutWelcome();}
-else if(giftDue())setTimeout(sheetGift,400);
-else if(S.phase==='plan')setTimeout(sheetPlan,400);
-else if(S.phase==='pause')setTimeout(()=>showSign(S.next||'plan'),400);
+swInit();applyOpts();
+if(!S.seen){S.seen=true;if(STANDALONE&&!DEMO&&!TESTING)setTimeout(sheetAppHello,300);else tutWelcome();}
+else if(!STANDALONE&&!DEMO&&!TESTING&&!S.pwa){S.pwa=1;setTimeout(()=>sheetInstall(true),400);}
+else startFlow(400);
 setTimeout(seasonFx,400);
 setInterval(tick,100);setInterval(save,5000);
 </script>

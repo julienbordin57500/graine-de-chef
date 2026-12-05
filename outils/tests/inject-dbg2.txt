@@ -1,0 +1,63 @@
+<style>*,*::before,*::after{transition:none!important}</style>
+<script>try{for(const k in Snd)if(typeof Snd[k]==="function")Snd[k]=()=>{};}catch(e){}</script>
+<script>
+(function(){const q=new URLSearchParams(location.search),T=q.get('test');if(!T||!/^v9/.test(T))return;
+setTimeout(()=>{hideTalk(true);hideSign(true);closeSheet();
+  if(T==='v9-pot'){S.tut.matin=1;S.tut.aprem=1;S.tutOff=true;S.phase='matin';S.pt=50;S.next=null;ripeFill();S.ripe.patate=2;S.ripe.tomate=6;renderPhase();setTab('potager');setTimeout(()=>{hideSign(true);closeSheet();hideTalk(true);update();},400);}
+  if(T==='v9-cui'){S.tut.matin=1;S.tut.aprem=1;S.tutOff=true;S.phase='matin';S.pt=50;S.next=null;ripeFill();renderPhase();setTab('cuisine');setTimeout(()=>{hideSign(true);closeSheet();hideTalk(true);S.cook.frites=1.6;update();},400);}
+  if(T==='v9-set'){sheetSettings();setTimeout(()=>{$('#sheet').scrollTop=+(q.get('y')||0);},200);}
+  if(T==='v9-carnet'){sheetCarnet();setTimeout(()=>{$('#sheet').scrollTop=+(q.get('y')||0);},200);}
+  if(T==='v9-inst')sheetInstall(true);
+  if(T==='v9-save')sheetSave();
+  if(T==='v9-hello')sheetAppHello();
+  if(T==='v9-fast'){S.opt.fast=true;S.day=3;S.tutOff=true;S.phase='pause';S.next='matin';showSign('matin');}
+  if(T==='v9-recap'){S.opt.fast=true;S.phase='soir';Object.assign(S.today,{served:31,lost:2,best:14,tips:84,dish:640,money:910,xp:132});endPhase();}
+},500);})();
+</script>
+<script>
+(function(){if(!/t9=1/.test(location.search))return;setTimeout(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const log=[];const ok=(n,c)=>log.push((c?'OK ':'FAIL ')+n);
+try{hideTalk(true);hideSign(true);closeSheet();
+  const c1=await makeCode();ok('code créé '+c1.slice(0,5)+' '+c1.length,/^GDC[12]-/.test(c1));
+  const s1=await readCode('  bla '+c1+' \n');ok('code relu',s1&&s1.day===S.day&&s1.money===S.money);
+  ok('mauvais code refusé',(await readCode('GDC2-abc'))===null&&(await readCode('rien'))===null);
+  const old=S.money;S.money=12345;const c2=await makeCode();S.money=old;const s2=await readCode(c2);ok('argent dans le code',s2.money===12345);
+  sheetSettings();ok('réglages',!!$('#sheet [data-opt="mus"]')&&!!$('#sheet [data-act="opt:fast"]'));
+  act('opt:fast');ok('enchaîner activé',S.opt.fast===true&&$('#sheet [data-act="opt:fast"]').classList.contains('on'));
+  const r=$('#sheet [data-opt="sfx"]');r.value=3;r.dispatchEvent(new Event('input',{bubbles:true}));ok('volume bruitages',S.opt.sfx===3&&S.sound===true);
+  r.value=0;r.dispatchEvent(new Event('input',{bubbles:true}));ok('bruitages coupés',S.sound===false);r.value=8;r.dispatchEvent(new Event('input',{bubbles:true}));
+  act('opt:calm');ok('moins d animations',document.body.classList.contains('calm'));act('opt:calm');
+  act('carnet');ok('carnet',$('#sheet').textContent.includes('carnet de Mamie')&&$('#sheet .cn-c').length!==0);
+  closeSheet();await W(350);S.day=3;S.tutOff=true;S.phase='pause';S.next='matin';showSign('matin');ok('compte à rebours',!!$('#psign .cd'));
+  window.SCNHOLD=0;await W(4600);ok('démarre seul',S.phase==='matin'||!!$('#scn'));
+  S.opt.fast=false;
+}catch(e){log.push('ERR '+e.message+' @ '+(e.stack||'').split('\n')[1]);}
+setTimeout(()=>{document.title=log.join(' | ');},50);},500);})();
+</script>
+<script>
+(function(){if(!/t9j=1/.test(location.search))return;setTimeout(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const log=[];const ok=(n,c)=>log.push((c?'OK ':'FAIL ')+n);addEventListener('error',e=>log.push('WERR '+e.message));
+try{
+  S=fresh();S.money=0;tab='potager';renderAll();closeSheet();hideSign(true);
+  tutWelcome();for(let i=0;i<12&&$('#talk');i++)talkNext();
+  ok('production lancée '+S.pt,S.phase==='matin'&&Math.abs(S.pt-37.5)<.01);
+  const pl=$('[data-tap="patate"]');for(let i=0;i<60;i++)harvest('patate',pl,{clientX:100,clientY:300});
+  ok('récolte limitée : '+Math.round(S.inv.patate),S.inv.patate>=8&&S.inv.patate<=10);
+  ok('jauge vide',BAR('ripe:patate')<.15);
+  for(let i=0;i<50;i++)step(.2,true);ok('ça repousse : '+S.ripe.patate.toFixed(1),S.ripe.patate>=7);
+  update();ok('main vers la cuisine',!!$('#hand'));
+  setTab('cuisine');await W(400);ok('Mamie explique la cuisine',!!$('#talk')&&TALK&&TALK.lines===TUT.aprem);for(let i=0;i<9&&$('#talk');i++)talkNext();
+  ok('bouton potager/cuisine',!!$('.pseg')&&$('.pseg .on').textContent.includes('Cuisine'));
+  const st=$('[data-cook="frites"]');const p0=S.inv.patate;for(let i=0;i<8;i++)cookTap('frites',st,{clientX:200,clientY:400});
+  ok('frites cuisinées en tapotant : '+S.inv.frites,S.inv.frites>=2&&S.inv.patate<p0);
+  S.inv.patate=0;S.cook.frites=null;cookTap('frites',st,{});ok('il manque des patates',S.cook.frites==null);
+  S.inv.patate=40;endPhase();ok('puis le service',S.next==='soir');for(let i=0;i<9&&$('#talk');i++)talkNext();
+  ok('service lancé',S.phase==='soir');
+  // jour suivant : l'équipe fait la production
+  S.phase='pause';S.next='matin';S.day=4;S.tutOff=true;S.carte=['frites'];S.inv.patate=0;S.inv.frites=0;const h0=S.today.harvest;teamPlay('matin');
+  ok('équipe : récolte '+Math.round(S.today.harvest-h0)+' et plats '+S.inv.frites,S.today.harvest>h0&&S.inv.frites>0&&S.next==='soir');
+  S.lvl=9;ok('déblocage niveau 9',LVU.find(u=>u.l===9).k==='coup'&&unl('coup'));
+  localStorage.setItem(KEY,JSON.stringify(Object.assign(fresh(),{day:5,seen:true,phase:'aprem',next:null})));const L=load();ok('ancienne partie en après-midi chargée',!!L);localStorage.removeItem(KEY);
+}catch(e){log.push('ERR '+e.message+' @ '+(e.stack||'').split('\n')[1]);}
+setTimeout(()=>{document.title=log.join(' | ');},50);},500);})();
+</script>
+<script>window.LOG=[];const _cs=closeSheet;closeSheet=function(){LOG.push('close@'+Math.round(performance.now())+' '+(new Error().stack.split('\n')[2]||'').trim().slice(0,60));return _cs.apply(this,arguments);};
+setTimeout(()=>{document.title=LOG.join(' | ')+' || len='+$('#sheet').innerHTML.length;},2500);</script>

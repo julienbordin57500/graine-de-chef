@@ -14,4 +14,9 @@ js=''.join(P(os.path.basename(f)) for f in sorted(glob.glob(D+'/v9*.js')))
 i=s.index('</style>');s=s[:i]+css+s[i:]
 rep('/* ================= Temps qui passe ================= */',js+'\n/* ================= Temps qui passe ================= */')
 open(D+'/../../index.html','w').write(s)
-print('index.html construit',len(s))
+import hashlib
+R=D+'/../..'
+sons=sorted(os.listdir(R+'/sons')) if os.path.isdir(R+'/sons') else []
+sw=P('sw-modele.js').replace('__VERSION__',hashlib.md5(s.encode()).hexdigest()[:8]).replace('__SONS__',''.join(",'sons/%s'"%f for f in sons if f.endswith(('.mp3','.m4a'))))
+open(R+'/sw.js','w').write(sw)
+print('index.html construit',len(s),'· sw.js avec',len(sons),'sons')

@@ -1,5 +1,12 @@
 # Historique de Graine de Chef
 
+
+## v9 — nuit du 05 au 06/12/2026
+Demandé par Julien : vraie appli plein écran qui marche sans réseau, sauvegarde par code, réglages et carnet de Mamie, option
+« Enchaîner », vrais bruitages et musique lofi libres de droits, récolte et cuisine dans le même moment (fin des mini-jeux),
+récolte rééquilibrée (les légumes repoussent). Suite prévue : service plein écran avec le passe, demandes des habitants, déco de la salle,
+concours du dimanche, animaux, météo, carte du village.
+
 ## 05/12/2026 — v8 : décors vivants, domaine visible, salles par palier, scènes et nouveaux dessins
 - Demande de Julien : « améliore l'esthétique, que ce soit très joli, que ça donne envie de voir », puis « améliorer les graphismes ».
   Il a choisi les 5 propositions puis les 4 familles de dessins ; mise en ligne validée sur images.
