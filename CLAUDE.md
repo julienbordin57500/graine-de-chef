@@ -75,4 +75,5 @@ Chercher avec `grep`, ne pas tout relire (le fichier est long).
 
 ## Revenir en arrière
 - Commit 1 = v1 (look « appli ») ; commit 2 = v2 (ferme douillette, sans la journée en trois temps) ;
+  `a592b9c` = v4 (avant le nouveau look v4.1).
   `6545a1c` = v3 sans musique (file de clients à servir, tapoter pour cuisiner), juste avant la v4.

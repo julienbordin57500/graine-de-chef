@@ -1,5 +1,14 @@
 # Historique de Graine de Chef
 
+## 05/12/2026 — v4.1 : le nouveau look (clients, salle, cuisine)
+- Demande de Julien : pousser l'esthétique et les détails pendant qu'il teste.
+- Clients : 6 coiffures, oreilles, sourcils, lunettes, boucles d'oreilles, 3 hauts (t-shirt, chemise, gilet), barbe.
+- Salle : nappes à carreaux, bougie, couverts, chaises, mains des clients (fourchette qui monte quand ils mangent),
+  porte « OUVERT », paillasson, portemanteau, rideaux, lambris, guirlande sous le store, ardoise « Ce soir ».
+- Passe : assiettes avec un liseré, cloche de service.
+- Cuisine : commis avec bras et foulard, goutte de sueur quand ça va vite, étagère de bocaux, ustensiles,
+  hotte, four allumé, flammes à deux couleurs, rail à bons, pile d'assiettes.
+
 ## 05/12/2026 — v4 : tableau du matin, cuisine en scène, service à table, négociation au curseur
 - Demandes de Julien : avoir le temps de réfléchir à ses investissements, mettre en scène la cuisine et la salle,
   rendre la mise en place plus ludique que tapoter, et ne plus « appuyer bêtement sur Servir ».

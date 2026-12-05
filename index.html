@@ -342,6 +342,9 @@ body[data-phase=soir] #tint{background:#1F2257;opacity:.45}
 .st.over .ovb{display:flex;animation:shake .22s ease-in-out infinite alternate}
 .st.over{border-color:#E5483B}
 .knife{transform-box:fill-box;transform-origin:100% 50%}
+.sweat{display:none}
+.st.boost .sweat{display:block;transform-box:fill-box;animation:swt .7s ease-in infinite}
+@keyframes swt{0%{transform:translateY(-2px);opacity:0}25%{opacity:1}100%{transform:translateY(8px);opacity:0}}
 .flame{transform-box:fill-box;transform-origin:50% 100%}
 .pan-in,.ck-body,.stk2{transform-box:fill-box;transform-origin:50% 100%}
 .stm{opacity:0}
@@ -440,8 +443,19 @@ body[data-phase=soir] #tint{background:#1F2257;opacity:.45}
 @keyframes munch{from{transform:translateY(0)}to{transform:translateY(2px) scale(1.03,.97)}}
 .pass{margin-top:12px;background:#C9D3D8;border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);padding:8px 10px 12px}
 .pass-t{font:15px var(--fT);color:#fff;margin:0 0 8px 2px}
+.chr{position:absolute;z-index:0;width:52px;height:44px;margin:-46px 0 0 -26px;pointer-events:none}.chr svg{width:100%;height:100%;display:block}
+.chr.off{opacity:.3}
+.hands{position:absolute;left:0;top:0;width:92px;height:50px;overflow:visible;pointer-events:none}
+.fk{animation:eatfk .8s ease-in-out infinite alternate}
+@keyframes eatfk{0%,25%{transform:none}100%{transform:translate(-17px,-19px)}}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick .3s ease-in-out infinite alternate}
+.tbl.off .cdl{display:none}
+.pass-h{display:flex;align-items:center;gap:8px;margin:0 0 8px 2px}
+.pass-h .pass-t{margin:0}
+.pass-s{flex:1;font:600 12px/1.15 var(--f);color:var(--ink);opacity:.7}
+.bell{width:30px;height:30px;flex:none}.bell svg{width:100%;height:100%}
 .toks{display:flex;flex-wrap:wrap;gap:10px}
-.tok{position:relative;width:62px;height:62px;padding:7px;background:#fff;border:3px solid var(--ink);border-radius:50%;box-shadow:0 4px 0 var(--ink);touch-action:none;cursor:grab;transition:transform .12s}
+.tok{position:relative;width:62px;height:62px;padding:9px;background:#fff;border:3px solid var(--ink);border-radius:50%;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 7px #DDE3E7,0 4px 0 var(--ink);touch-action:none;cursor:grab;transition:transform .12s}
 .tok svg{width:100%;height:100%;pointer-events:none}
 .tok b{position:absolute;right:-7px;bottom:-6px;min-width:26px;padding:0 5px;font:14px var(--fT);text-align:center;background:#FFD25E;border:2px solid var(--ink);border-radius:999px}
 .tok.empty{opacity:.45}
@@ -708,17 +722,30 @@ function moodFace(x,y,m){
     (m==='out'?`<ellipse cx="${x}" cy="${y+4.6}" rx="2.2" ry="1.6" fill="${O}"/>`:`<path d="M${x-2.6} ${y+5.2}q2.6-2.4 5.2 0" fill="none" stroke="${O}" stroke-width="1.4" stroke-linecap="round"/>`)+`</g>`;
 }
 function custSVG(seed,type,mood){
-  const r=rng(seed),p=a=>a[r()*a.length|0],sk=p(SKIN),hr=p(HAIR),sh=p(SHIRT),hat=p(SHIRT);
-  let top=`<path d="M8 25C8 10 36 10 36 25C30 18 14 18 8 25Z" fill="${hr}" ${OL}/>`,extra='',body=sh;
-  if(SEASON==='hiver'){top=`<path d="M8 23C8 8 36 8 36 23Z" fill="${hat}" ${OL}/><rect x="6.5" y="19" width="31" height="7" rx="3.5" fill="#fff" ${OL}/><circle cx="22" cy="7.5" r="4.5" fill="#fff" ${OL}/>`;extra=`<path d="M12 40c4 3 16 3 20 0v5c-4 3-16 3-20 0z" fill="${hat}" ${OL}/>`;}
+  const r=rng(seed),p=a=>a[r()*a.length|0],sk=p(SKIN),hr=p(HAIR),sh=p(SHIRT),hat=p(SHIRT),hs=r()*6|0,tp=r()*3|0,gl=r()<.18,er=r()<.16;
+  let back='',top='',extra='',body=sh,neck='',brow=hr==='#E8DCC8'?'#9C8F7C':hr;
+  if(hs===0)top=`<path d="M8 25C8 10 36 10 36 25C33 20 28 18.5 24 19.5L21 16.5L19.5 19.5C14 19.5 10 22 8 25Z" fill="${hr}" ${OL}/>`;
+  else if(hs===1)top=`<circle cx="22" cy="10.5" r="5.5" fill="${hr}" ${OL}/><path d="M8 26C8 10 36 10 36 26C32 19 12 19 8 26Z" fill="${hr}" ${OL}/>`;
+  else if(hs===2){back=`<path d="M7.5 27C6 12 38 12 36.5 27L38 44C33 47 28 45 28 42H16C16 45 11 47 6 44Z" fill="${hr}" ${OL}/>`;top=`<path d="M8.5 26C8 11 36 11 35.5 26C31 22 26 18.5 22 17C18 19.5 13 22 8.5 26Z" fill="${hr}" ${OL}/>`;}
+  else if(hs===3){const C=[[10,22,5],[13.5,15.5,5.5],[22,12,6.5],[30.5,15.5,5.5],[34,22,5]];top=C.map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${hr}" ${OL}/>`).join('')+C.map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q-1.3}" fill="${hr}"/>`).join('');}
+  else if(hs===4)top=`<path d="M7.6 29C6.5 22 9 18.5 11.5 18.8L12.4 26.5ZM36.4 29C37.5 22 35 18.5 32.5 18.8L31.6 26.5Z" fill="${hr}" ${OL}/><path d="M10 31C11 45 33 45 34 31C31 36.5 13 36.5 10 31Z" fill="${hr}" ${OL}/>`;
+  else top=`<path d="M8 26C6 12 20 8 30 11C36 13 38.5 20 36 26C33 19 26 17 20 19C15 20 11 22 8 26Z" fill="${hr}" ${OL}/>`;
+  if(tp===0)neck=`<path d="M16.5 42.2Q22 46.5 27.5 42.2" fill="none" stroke="${O}" stroke-width="2" stroke-linecap="round"/>`;
+  else if(tp===1)neck=`<path d="M15.5 42L22 46.5L18 50.5ZM28.5 42L22 46.5L26 50.5Z" fill="#fff" ${OL}/><circle cx="22" cy="53.5" r="1.2" fill="${O}"/><circle cx="22" cy="59" r="1.2" fill="${O}"/>`;
+  else neck=`<path d="M16 42.4Q22 46 28 42.4L26 64H18Z" fill="#FFF6E6" ${OL}/>`;
+  if(SEASON==='hiver'){top=`<path d="M8 23C8 8 36 8 36 23Z" fill="${hat}" ${OL}/><rect x="6.5" y="19" width="31" height="7" rx="3.5" fill="#fff" ${OL}/><circle cx="22" cy="7.5" r="4.5" fill="#fff" ${OL}/>`;extra=`<path d="M12 40c4 3 16 3 20 0v5c-4 3-16 3-20 0z" fill="${hat}" ${OL}/>`;brow='';}
   if(type==='marchand')top=`<path d="M8 22C9 9 35 9 36 22Z" fill="${sh}" ${OL}/><path d="M33 21H43" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`;
-  if(type==='critique'){body='#2E2219';top=`<path d="M6 18C10 8 34 8 38 18C30 14 14 14 6 18Z" fill="#2E2219" ${OL}/><circle cx="22" cy="9" r="2" fill="#2E2219"/>`;extra=`<g fill="none" stroke="${O}" stroke-width="2"><circle cx="18.5" cy="28" r="3.6"/><circle cx="25.5" cy="28" r="3.6"/></g>`;}
+  if(type==='critique'){body='#2E2219';neck=`<path d="M15.5 42L22 46.5L18 50.5ZM28.5 42L22 46.5L26 50.5Z" fill="#fff" ${OL}/>`;top=`<path d="M6 18C10 8 34 8 38 18C30 14 14 14 6 18Z" fill="#2E2219" ${OL}/><circle cx="22" cy="9" r="2" fill="#2E2219"/>`;extra=`<g fill="none" stroke="${O}" stroke-width="2"><circle cx="18.5" cy="28" r="3.6"/><circle cx="25.5" cy="28" r="3.6"/></g>`;}
   if(type==='riche')extra+=`<path d="M15 42L22 45L15 48ZM29 42L22 45L29 48Z" fill="#F7B32F" ${OL}/>`;
-  if(type==='noel'){body='#D93A2F';top=`<path d="M8 22C8 6 30 4 39 13L34 22Z" fill="#D93A2F" ${OL}/><rect x="6" y="19" width="32" height="7" rx="3.5" fill="#fff" ${OL}/><circle cx="39" cy="12" r="4" fill="#fff" ${OL}/>`;extra=`<path d="M11 31C11 47 33 47 33 31C29 37 15 37 11 31Z" fill="#fff" ${OL}/>`;}
+  if(type==='noel'){body='#D93A2F';neck='';top=`<path d="M8 22C8 6 30 4 39 13L34 22Z" fill="#D93A2F" ${OL}/><rect x="6" y="19" width="32" height="7" rx="3.5" fill="#fff" ${OL}/><circle cx="39" cy="12" r="4" fill="#fff" ${OL}/>`;extra=`<path d="M11 31C11 47 33 47 33 31C29 37 15 37 11 31Z" fill="#fff" ${OL}/>`;brow='';}
   if(type==='or'){body='#F7B32F';top=`<path d="M10 19L11 7L17 12L22 5L27 12L33 7L34 19Z" fill="#FFD25E" ${OL}/>`;extra=`<path d="M15 42L22 45L15 48ZM29 42L22 45L29 48Z" fill="#FFF6E6" ${OL}/>`;}
   if(type==='marche'){top=`<path d="M7 27C5 9 39 9 37 27C33 19 11 19 7 27Z" fill="${hat}" ${OL}/><circle cx="36" cy="25" r="3" fill="${hat}" ${OL}/>`;extra=`<path d="M13 47h18v17H13z" fill="#FFF6E6" ${OL}/>`;}
-  return `<svg viewBox="0 0 44 64" aria-hidden="true"><path d="M7 64C7 47 13 41 22 41C31 41 37 47 37 64Z" fill="${body}" ${OL}/><circle cx="22" cy="27" r="14" fill="${sk}" ${OL}/>${top}${mood&&mood!=='ok'?moodFace(22,28,mood):face(22,28,.7)}${extra}</svg>`;
+  const ears=`<circle cx="8.6" cy="28.5" r="3.2" fill="${sk}" ${OL}/><circle cx="35.4" cy="28.5" r="3.2" fill="${sk}" ${OL}/>`+(er?`<circle cx="8.2" cy="33.3" r="1.7" fill="#F7B32F" stroke="${O}" stroke-width="1.2"/><circle cx="35.8" cy="33.3" r="1.7" fill="#F7B32F" stroke="${O}" stroke-width="1.2"/>`:'');
+  const calm=!mood||mood==='ok',brows=calm&&brow?`<path d="M16.3 23.7q1.9-1.3 3.8 0M23.9 23.7q1.9-1.3 3.8 0" fill="none" stroke="${brow}" stroke-width="1.5" stroke-linecap="round"/>`:'';
+  const glass=gl&&type!=='critique'?`<g fill="none" stroke="${O}" stroke-width="1.6" stroke-linecap="round"><circle cx="18.2" cy="28" r="3.3"/><circle cx="25.8" cy="28" r="3.3"/><path d="M21.5 27.4h1M14.9 27.4H10.6M29.1 27.4h4.3"/></g>`:'';
+  return `<svg viewBox="0 0 44 64" aria-hidden="true">${back}<path d="M7 64C7 47 13 41 22 41C31 41 37 47 37 64Z" fill="${body}" ${OL}/><path d="M12.6 53L13.6 64M31.4 53L30.4 64" stroke="${O}" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>${neck}${ears}<circle cx="22" cy="27" r="14" fill="${sk}" ${OL}/>${brows}${top}${calm?face(22,28,.7):moodFace(22,28,mood)}${glass}${extra}</svg>`;
 }
+const skinOf=seed=>{const r=rng(seed);return SKIN[r()*SKIN.length|0];};
 
 /* Petits éléments de décor */
 const cloud=(x,y,k)=>`<g class="drift" style="animation-delay:-${(x%9)*3}s"><g transform="translate(${x} ${y}) scale(${k})" fill="#fff"><circle cx="0" cy="0" r="14"/><circle cx="20" cy="-10" r="20"/><circle cx="44" cy="0" r="13"/><rect x="0" y="0" width="44" height="14" rx="7"/></g></g>`;
@@ -1251,20 +1278,49 @@ function vMachines(){
 function chips(id){return '<div class="chips">'+Object.entries(REC[id].need).map(([k,q])=>`<span class="chip" title="${nameOf(k)}">${art(k)}<span>${q}</span></span>`).join('')+'</div>';}
 /* La cuisine en scène : un poste par recette, avec son commis */
 function chefSVG(x,y,sk){
-  return `<g class="ck-body"><path d="M${x-22} ${y+40}C${x-22} ${y+8} ${x-14} ${y} ${x} ${y}S${x+22} ${y+8} ${x+22} ${y+40}Z" fill="#fff" ${OL}/><circle cx="${x-5}" cy="${y+10}" r="1.6" fill="${O}"/><circle cx="${x+5}" cy="${y+10}" r="1.6" fill="${O}"/>`+
-  `<circle cx="${x}" cy="${y-12}" r="13" fill="${sk}" ${OL}/>${face(x,y-11,.62)}`+
-  `<path d="M${x-12} ${y-21}C${x-20} ${y-21} ${x-19} ${y-33} ${x-11} ${y-32}C${x-9} ${y-41} ${x+9} ${y-41} ${x+11} ${y-32}C${x+19} ${y-33} ${x+20} ${y-21} ${x+12} ${y-21}Z" fill="#fff" ${OL}/><rect x="${x-12}" y="${y-24}" width="24" height="6" rx="2" fill="#fff" ${OL}/></g>`;
+  return `<g class="ck-body"><path d="M${x-22} ${y+40}C${x-22} ${y+8} ${x-14} ${y} ${x} ${y}S${x+22} ${y+8} ${x+22} ${y+40}Z" fill="#fff" ${OL}/>`+
+  `<path d="M${x-7.5} ${y+.5}L${x} ${y+8.5}L${x+7.5} ${y+.5}Z" fill="#E5483B" ${OL}/><circle cx="${x-5.5}" cy="${y+12}" r="1.5" fill="${O}"/><circle cx="${x+5.5}" cy="${y+12}" r="1.5" fill="${O}"/><circle cx="${x-5.5}" cy="${y+19}" r="1.5" fill="${O}"/><circle cx="${x+5.5}" cy="${y+19}" r="1.5" fill="${O}"/>`+
+  `<circle cx="${x-12.6}" cy="${y-11}" r="3" fill="${sk}" ${OL}/><circle cx="${x+12.6}" cy="${y-11}" r="3" fill="${sk}" ${OL}/><circle cx="${x}" cy="${y-12}" r="13" fill="${sk}" ${OL}/>${face(x,y-11,.62)}`+
+  `<path d="M${x-12} ${y-21}C${x-20} ${y-21} ${x-19} ${y-33} ${x-11} ${y-32}C${x-9} ${y-41} ${x+9} ${y-41} ${x+11} ${y-32}C${x+19} ${y-33} ${x+20} ${y-21} ${x+12} ${y-21}Z" fill="#fff" ${OL}/><rect x="${x-12}" y="${y-24}" width="24" height="6" rx="2" fill="#fff" ${OL}/>`+
+  `<path class="sweat" d="M${x+15} ${y-22}q-3 4.2 0 6 3-1.8 0-6z" fill="#8ED1F2" stroke="${O}" stroke-width="1.3"/></g>`;
 }
 const chefIcon=id=>`<svg viewBox="0 0 64 64" aria-hidden="true">${chefSVG(32,50,SKIN[hsh(id)%4])}</svg>`;
+const HND2=(x,y,sk)=>`<circle cx="${x}" cy="${y}" r="3.9" fill="${sk}" stroke="${O}" stroke-width="2"/>`;
+const THIN=`stroke="${O}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"`;
+const armSVG=(a,b,c,d,sk,h=true)=>`<path d="M${a} ${b}L${c} ${d}" stroke="${O}" stroke-width="9" stroke-linecap="round"/><path d="M${a} ${b}L${c} ${d}" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>${h?HND2(c,d,sk):''}`;
+const shelfSVG=(x,y)=>`<rect x="${x}" y="${y}" width="34" height="3.5" rx="1" fill="#8A5634" ${THIN}/><rect x="${x+3}" y="${y-12}" width="9" height="12" rx="2" fill="#E5483B" ${THIN}/><rect x="${x+2.5}" y="${y-14.5}" width="10" height="3" rx="1" fill="${O}"/>`+
+  `<rect x="${x+15}" y="${y-10}" width="8" height="10" rx="2" fill="#7CC152" ${THIN}/><rect x="${x+14.5}" y="${y-12.5}" width="9" height="3" rx="1" fill="${O}"/><path d="M${x+26} ${y}V${y-7}Q${x+29.5} ${y-11.5} ${x+33} ${y-7}V${y}Z" fill="#F7B32F" ${THIN}/>`;
+const railSVG=(x,y)=>`<path d="M${x} ${y}H${x+40}" stroke="${O}" stroke-width="2.5" stroke-linecap="round"/>`+
+  `<path d="M${x+7} ${y}V${y+15}" fill="none" ${THIN}/><path d="M${x+3.2} ${y+15}a3.8 3.8 0 0 0 7.6 0z" fill="#C9D3D8" ${THIN}/>`+
+  `<path d="M${x+20} ${y}V${y+12}" fill="none" ${THIN}/><rect x="${x+16.5}" y="${y+12}" width="7" height="9" rx="1.5" fill="#C9D3D8" ${THIN}/>`+
+  `<path d="M${x+33} ${y}V${y+21}" fill="none" ${THIN}/><ellipse cx="${x+33}" cy="${y+14}" rx="3.6" ry="7" fill="none" ${THIN}/>`;
 function cookSVG(id,cl){
-  const g=MGT[id]||'cuire',ks=Object.keys(REC[id].need),k0=ks.find(k=>ITEMS[k])||ks[0];
+  const g=MGT[id]||'cuire',ks=Object.keys(REC[id].need),k0=ks.find(k=>ITEMS[k])||ks[0],sk=SKIN[hsh(id)%4];
   let s=`<svg viewBox="0 0 160 92" preserveAspectRatio="xMidYMax meet" aria-hidden="true">`;
-  s+=cl?chefSVG(80,48,SKIN[hsh(id)%4]):`<g opacity=".45"><path d="M80 10v8" stroke="${O}" stroke-width="2.5" stroke-linecap="round"/><path d="M70 18h20l5 34H65z" fill="#fff" ${OL}/><path d="M72 34h16" stroke="${O}" stroke-width="2"/></g>`;
-  s+=`<rect x="-4" y="64" width="168" height="32" fill="#C9D3D8" ${OL}/><path d="M0 72H160" stroke="${O}" stroke-opacity=".2" stroke-width="2"/>`;
-  if(g==='couper')s+=`<rect x="30" y="56" width="84" height="10" rx="3" fill="#D9A066" ${OL}/>${nestArt(k0,40,30,30)}${nestArt(k0,72,42,16)}<g class="knife"><path d="M90 55h34v-10h-26q-8 0-8 10z" fill="#E6ECEF" ${OL}/><rect x="124" y="46" width="22" height="8" rx="3" fill="#8A5634" ${OL}/></g>`;
-  else if(g==='cuire')s+=[64,80,96].map(x=>`<path class="flame" d="M${x-6} 64q-3-7 2-11 0 4 3 4 0-5 4-8 1 6 3 7 2-2 1-5 5 5 1 13z" fill="#F7B32F" ${OL}/>`).join('')+
-    `<path d="M50 47h60l-5 16H55z" fill="#4A4A55" ${OL}/><path d="M110 51h22" stroke="${O}" stroke-width="5" stroke-linecap="round"/><g class="pan-in">${nestArt(id,66,22,28)}</g><circle class="stm" cx="68" cy="22" r="4" fill="#fff" ${OL}/><circle class="stm s2" cx="94" cy="18" r="3.5" fill="#fff" ${OL}/>`;
-  else s+=`<ellipse cx="78" cy="62" rx="34" ry="6" fill="#fff" ${OL}/><g class="stk2">${ks.slice(0,3).map((k,i)=>nestArt(k,64,38-i*11,28)).join('')}</g><g class="done-d">${nestArt(id,116,36,28)}</g>`;
+  const chef=cl?chefSVG(80,48,sk):`<g opacity=".45"><path d="M80 10v8" stroke="${O}" stroke-width="2.5" stroke-linecap="round"/><path d="M70 18h20l5 34H65z" fill="#fff" ${OL}/><path d="M72 34h16" stroke="${O}" stroke-width="2"/></g>`;
+  const counter=`<rect x="-4" y="64" width="168" height="32" fill="#C9D3D8" ${OL}/><path d="M0 70H160" stroke="${O}" stroke-opacity=".2" stroke-width="2"/>`;
+  if(g==='couper'){
+    s+=railSVG(116,6)+shelfSVG(6,42)+chef+counter+`<rect x="32" y="56" width="86" height="10" rx="3" fill="#D9A066" ${OL}/><path d="M38 61.5H112" stroke="${O}" stroke-opacity=".18" stroke-width="1.5"/>`+
+      nestArt(k0,26,30,28)+nestArt(k0,61,47,12)+nestArt(k0,71,49,10)+
+      (cl?armSVG(66,58,53,50,sk)+armSVG(94,58,107,52,sk,false):'')+
+      `<g class="knife"><path d="M76 55h28v-9h-20q-8 0-8 9z" fill="#E6ECEF" ${OL}/><rect x="104" y="47" width="17" height="7" rx="3" fill="#8A5634" ${OL}/>${cl?HND2(109,50.5,sk):''}</g>`;
+  }else if(g==='cuire'){
+    s+=`<path d="M112 0H162V9L152 21H122L112 9Z" fill="#C9D3D8" ${OL}/><path d="M124 15H150" stroke="${O}" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>`+shelfSVG(6,42)+chef+counter+
+      `<rect x="58" y="72" width="44" height="18" rx="3" fill="#2E2E36" ${OL}/><rect x="64" y="77" width="32" height="9" rx="2" fill="#F08A12"/><path d="M66 74.5H94" stroke="#E6ECEF" stroke-width="2" stroke-linecap="round"/>`+
+      [20,32,128,140].map(x=>`<circle cx="${x}" cy="78" r="3.6" fill="#2E2E36" stroke="${O}" stroke-width="1.6"/>`).join('')+
+      `<rect x="56" y="61" width="48" height="4" rx="2" fill="#2E2E36"/>`+
+      [66,80,94].map(x=>`<g class="flame"><path d="M${x-6} 63q-3-7 2-11 0 4 3 4 0-5 4-8 1 6 3 7 2-2 1-5 5 5 1 13z" fill="#F08A12" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><path d="M${x-2.5} 63q-1-4 1.5-6 .5 2.5 2 2.5 1.5 1.5 0 3.5z" fill="#FFD25E"/></g>`).join('')+
+      `<path d="M50 40h60l-5 14H55z" fill="#4A4A55" ${OL}/><path d="M55 43.5H105" stroke="#6B6B78" stroke-width="2"/><path d="M110 44h22" stroke="${O}" stroke-width="7" stroke-linecap="round"/><path d="M115 44h15" stroke="#8A5634" stroke-width="3" stroke-linecap="round"/>`+
+      `<g class="pan-in">${nestArt(id,66,14,28)}</g><circle class="stm" cx="68" cy="16" r="4" fill="#fff" ${OL}/><circle class="stm s2" cx="94" cy="12" r="3.5" fill="#fff" ${OL}/>`+
+      (cl?`<path d="M50 37L66 45" stroke="${O}" stroke-width="6" stroke-linecap="round"/><path d="M50 37L66 45" stroke="#8A5634" stroke-width="2.6" stroke-linecap="round"/>`+armSVG(66,58,51,38,sk)+armSVG(94,58,121,45,sk):'');
+  }else{
+    s+=`<path d="M112 7H158" stroke="${O}" stroke-width="2.5" stroke-linecap="round"/><path d="M116 8h13v17l-2.2-1.6-2.2 1.6-2.2-1.6-2.2 1.6-2.2-1.6-2 1.6z" fill="#fff" ${THIN}/><path d="M118.5 13h8M118.5 17h5.5" stroke="${O}" stroke-opacity=".45" stroke-width="1.3"/>`+
+      `<g transform="rotate(7 141 8)"><path d="M134 8h14v19l-2.3-1.6-2.3 1.6-2.3-1.6-2.3 1.6-2.3-1.6-2.5 1.6z" fill="#FFF6E6" ${THIN}/><path d="M136.5 13h9M136.5 17h6M136.5 21h7.5" stroke="${O}" stroke-opacity=".45" stroke-width="1.3"/></g>`+
+      shelfSVG(6,40)+chef+counter+[62,57.5,53].map(y=>`<ellipse cx="24" cy="${y}" rx="14" ry="4" fill="#fff" ${THIN}/>`).join('')+
+      `<ellipse cx="78" cy="62" rx="34" ry="6" fill="#fff" ${OL}/><ellipse cx="78" cy="61.5" rx="25" ry="3.6" fill="none" stroke="#DDE3E7" stroke-width="2"/><g class="stk2">${ks.slice(0,3).map((k,i)=>nestArt(k,64,38-i*11,28)).join('')}</g>`+
+      `<ellipse cx="130" cy="63" rx="17" ry="4.5" fill="#fff" ${THIN}/><g class="done-d">${nestArt(id,116,36,28)}</g>`+
+      (cl?armSVG(65,58,47,61,sk)+armSVG(95,58,110,61,sk):'');
+  }
   return s+'</svg>';
 }
 function station(id){
@@ -1312,30 +1368,55 @@ function palierCard(){
 /* La salle du soir, vue d'en haut : tables, porte, passe */
 const SEATP=[[38,41],[78,41],[38,64],[78,64],[38,87],[78,87]],DOORP=[[10,33],[10,52]],ENTRY=[10,21];
 function hallBG(){
-  const P=SCN[S.palier],win='#3A4677',w=SEASON==='hiver';
-  let s=`<svg class="hb" viewBox="0 0 390 430" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect width="390" height="430" fill="${P.floor}"/>`;
+  const P=SCN[S.palier],win='#3A4677',w=SEASON==='hiver',ff='font-family="Lilita One,ui-rounded,sans-serif"';
+  const gp=(id,o)=>`<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#FFF6E6"/><rect width="4" height="8" fill="${P.trim}" opacity="${o}"/><rect width="8" height="4" fill="${P.trim}" opacity="${o}"/></pattern>`;
+  let s=`<svg class="hb" viewBox="0 0 390 430" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs>${gp('ging',.5)}${gp('gingL',.18)}</defs><rect width="390" height="430" fill="${P.floor}"/>`;
+  for(let y=92,k=0;y<430;y+=30,k++)if(k%2)s+=`<rect y="${y}" width="390" height="30" fill="${O}" opacity=".05"/>`;
   for(let y=122,k=0;y<430;y+=30,k++){s+=`<path d="M0 ${y}H390" stroke="${O}" stroke-opacity=".12" stroke-width="2"/>`;for(let x=(k%2)*60+30;x<390;x+=120)s+=`<path d="M${x} ${y-28}V${y}" stroke="${O}" stroke-opacity=".1" stroke-width="2"/>`;}
   if(S.deco>=6)s+=`<rect x="120" y="140" width="250" height="270" rx="24" fill="${P.trim}" opacity=".22"/>`;
-  s+=`<rect width="390" height="92" fill="${P.wall}"/><rect y="86" width="390" height="8" fill="${P.trim}" ${OL}/>`;
+  s+=`<rect width="390" height="92" fill="${P.wall}"/><rect y="62" width="390" height="26" fill="${O}" opacity=".08"/>`;
+  for(let x=4;x<390;x+=42)s+=`<rect x="${x}" y="67" width="34" height="15" rx="2" fill="none" stroke="${O}" stroke-opacity=".16" stroke-width="2"/>`;
+  s+=`<rect y="86" width="390" height="8" fill="${P.trim}" ${OL}/>`;
   for(let i=0;i<14;i++){const x=i*30-15;s+=`<path d="M${x} 0H${x+30}V14A15 9 0 0 1 ${x} 14Z" fill="${i%2?'#FFF6E6':P.trim}"/>`;}
   s+=`<path d="M-15 14${Array.from({length:14},(_,i)=>`A15 9 0 0 0 ${i*30+15} 14`).join('')}" fill="none" stroke="${O}" stroke-width="2.5"/>`;
-  s+=`<path d="M16 94V46C16 35 24 28 38 28C52 28 60 35 60 46V94Z" fill="${P.door}" ${OL}/><rect x="25" y="42" width="26" height="22" rx="6" fill="${win}" ${OL}/><circle cx="53" cy="72" r="2.5" fill="${O}"/>`;
-  s+=`<rect x="80" y="30" width="96" height="48" rx="8" fill="${win}" ${OL}/><circle cx="158" cy="44" r="6" fill="#FFF1C2"/><circle cx="96" cy="42" r="1.5" fill="#fff"/><circle cx="112" cy="52" r="1.2" fill="#fff"/><path d="M128 30V78M80 54H176" stroke="${O}" stroke-width="2.5"/>`;
-  if(w)s+=`<path d="M82 70Q104 63 126 69T174 66V76H82Z" fill="#fff"/>`;
-  if(S.deco>=1)['#E5483B','#F7B32F','#D9418C','#F7B32F','#E5483B'].forEach((c,i)=>s+=`<circle cx="${92+i*18}" cy="80" r="5" fill="${c}" ${OL}/>`);
-  s+=`<rect x="192" y="32" width="146" height="30" rx="9" fill="#2E2219" ${OL}/><text x="265" y="53" text-anchor="middle" font-family="Lilita One,ui-rounded,sans-serif" font-size="16" fill="#FFF6E6">${PAL[S.palier].n}</text>`;
+  /* Porte, pancarte, paillasson */
+  s+=`<path d="M16 94V46C16 35 24 28 38 28C52 28 60 35 60 46V94Z" fill="${P.door}" ${OL}/><rect x="25" y="40" width="26" height="20" rx="6" fill="${win}" ${OL}/><circle cx="53" cy="78" r="2.5" fill="${O}"/>`+
+    `<path d="M30 66L38 61.5L46 66" fill="none" stroke="${O}" stroke-width="1.2"/><rect x="25" y="66" width="26" height="10" rx="2" fill="#FFF6E6" stroke="${O}" stroke-width="1.6"/><text x="38" y="73.6" text-anchor="middle" ${ff} font-size="6.6" fill="#3A7A2C">OUVERT</text>`+
+    `<rect x="17" y="96" width="42" height="9" rx="2" fill="#A63D2F" ${OL}/><path d="M23 100.5H53" stroke="#FFF6E6" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  /* Portemanteau */
+  s+=`<circle cx="70" cy="33" r="2.2" fill="${O}"/><path d="M70 34L64 40V63Q70 65 76 63V40Z" fill="#5B6BD6" ${OL}/><path d="M70 34L67 46M70 34L73 46" stroke="${O}" stroke-width="1.5" stroke-linecap="round"/>`;
+  /* Fenêtre et rideaux */
+  s+=`<rect x="86" y="30" width="84" height="48" rx="8" fill="${win}" ${OL}/><circle cx="150" cy="43" r="6" fill="#FFF1C2"/><circle cx="100" cy="41" r="1.5" fill="#fff"/><circle cx="114" cy="52" r="1.2" fill="#fff"/><circle cx="142" cy="62" r="1.1" fill="#fff"/><path d="M128 30V78M86 54H170" stroke="${O}" stroke-width="2.5"/>`;
+  if(w)s+=`<path d="M88 70Q108 63 128 69T168 66V76H88Z" fill="#fff"/>`;
+  s+=`<path d="M81 28H94Q89 52 92 80H82Q84 52 81 28ZM175 28H162Q167 52 164 80H174Q172 52 175 28Z" fill="${P.trim}" ${OL}/><path d="M78 27H178" stroke="${O}" stroke-width="3" stroke-linecap="round"/><circle cx="78" cy="27" r="3" fill="${O}"/><circle cx="178" cy="27" r="3" fill="${O}"/>`;
+  if(S.deco>=1)['#E5483B','#F7B32F','#D9418C','#F7B32F','#E5483B'].forEach((c,i)=>s+=`<circle cx="${96+i*16}" cy="80" r="5" fill="${c}" ${OL}/>`);
+  /* Enseigne et logo */
+  s+=`<rect x="192" y="32" width="146" height="30" rx="9" fill="#2E2219" ${OL}/><text x="265" y="53" text-anchor="middle" ${ff} font-size="16" fill="#FFF6E6">${PAL[S.palier].n}</text>`;
   if(w)s+=SNOWT(194,32,142);
   s+=`<svg x="344" y="28" width="40" height="40" viewBox="0 0 64 64">${LOGO}</svg>`;
+  /* Guirlande sous le store */
+  s+=`<path d="M-4 21${[0,1,2,3].map(i=>`Q${i*98+49} 35 ${i*98+98} 21`).join('')}" fill="none" stroke="${O}" stroke-width="1.5"/>`;
+  for(let i=0;i<4;i++)[.2,.5,.8].forEach((t,j)=>{const x=i*98+98*t,y=21+28*t*(1-t);s+=`<rect x="${x-1.6}" y="${y-.5}" width="3.2" height="2.6" fill="${O}"/><circle cx="${x}" cy="${y+4.4}" r="3.1" fill="${(i+j)%2?'#F08A12':'#FFD25E'}" stroke="${O}" stroke-width="1.3"/>`;});
+  /* Ardoise du soir */
+  s+=`<g transform="translate(12 236)"><path d="M8 4L1 84M52 4L59 84" stroke="${O}" stroke-width="7" stroke-linecap="round"/><path d="M8 4L1 84M52 4L59 84" stroke="#8A5634" stroke-width="3.5" stroke-linecap="round"/>`+
+    `<rect x="2" y="0" width="56" height="62" rx="4" fill="#2F3A34" stroke="${O}" stroke-width="7"/><rect x="2" y="0" width="56" height="62" rx="4" fill="none" stroke="#8A5634" stroke-width="3.5"/>`+
+    `<text x="30" y="16" text-anchor="middle" ${ff} font-size="10" fill="#FFF6E6">Ce soir</text><path d="M14 21H46" stroke="#FFF6E6" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="2 2"/>`+
+    S.carte.slice(0,3).map((d,i,a)=>nestArt(d,30-a.length*8.5+i*17,26,17)).join('')+`<path d="M12 52Q20 49 28 52T46 51" fill="none" stroke="#FFF6E6" stroke-opacity=".4" stroke-width="1.2" stroke-linecap="round"/></g>`;
   s+=NOEL?pine(372,424,.62,true):`<path d="M360 426L362 410H382L384 426Z" fill="#C9653A" ${OL}/><path d="M372 410C356 400 360 382 372 388C384 380 388 398 372 410Z" fill="#4E9F3D" ${OL}/>`;
   return s+'</svg>';
 }
-const tableSVG=()=>`<svg viewBox="0 0 92 50" aria-hidden="true"><ellipse cx="46" cy="45" rx="34" ry="4.5" fill="#000" opacity=".13"/><path d="M5 16v14q10 8 20 2 10 7 21 0 11 7 21 0 10 6 20-2V16z" fill="${SCN[S.palier].trim}" ${OL}/><ellipse cx="46" cy="16" rx="41" ry="11" fill="#FFF6E6" ${OL}/></svg>`;
+const tableSVG=()=>`<svg viewBox="0 0 92 50" aria-hidden="true"><ellipse cx="46" cy="45" rx="34" ry="4.5" fill="#000" opacity=".13"/><path d="M5 16v14q10 8 20 2 10 7 21 0 11 7 21 0 10 6 20-2V16z" fill="url(#ging)" ${OL}/><ellipse cx="46" cy="16" rx="41" ry="11" fill="url(#gingL)" ${OL}/>`+
+  `<ellipse cx="46" cy="15.5" rx="15" ry="6" fill="#fff" stroke="${O}" stroke-opacity=".35" stroke-width="1.5"/><path d="M26.5 11.5l-1.2 8M65.5 11.5l1.2 8" stroke="#8A97A0" stroke-width="1.8" stroke-linecap="round"/>`+
+  `<g class="cdl"><rect x="75" y="10" width="4.6" height="8" rx="1" fill="#FFF6E6" stroke="${O}" stroke-width="1.5"/><path class="fl" d="M77.3 9.6c-2.4-2.2-1.2-5 0-7 1.2 2 2.4 4.8 0 7z" fill="#F7B32F" stroke="${O}" stroke-width="1.2"/></g></svg>`;
+const chairSVG=()=>`<svg viewBox="0 0 52 44" aria-hidden="true"><path d="M6 44V10Q6 2 14 2H38Q46 2 46 10V44" fill="#8A5634" ${OL}/><rect x="11" y="7" width="30" height="22" rx="5" fill="${SCN[S.palier].trim}" ${OL}/><path d="M18 12V24M26 12V24M34 12V24" stroke="${O}" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/></svg>`;
+const HND=(x,y,sk)=>`<ellipse cx="${x}" cy="${y}" rx="4.8" ry="3.6" fill="${sk}" ${OL}/>`;
+const handsSVG=(sk,eat)=>HND(21,12,sk)+(eat?`<g class="fk"><path d="M71 12V1.5M68.6 1.5V5Q71 7.2 73.4 5V1.5" fill="none" stroke="#8A97A0" stroke-width="1.8" stroke-linecap="round"/>${HND(71,12,sk)}</g>`:HND(71,12,sk));
 function vSalle(){
   const focus=S.phase==='soir';let h='';
   if(focus){
     h+=`<div class="svc"><span class="o2" data-u="cpm"></span><span class="chipx" data-u="combo"></span><span class="chipx rush" data-u="rush"></span></div>`;
-    h+=`<div class="hall go">${hallBG()}`+SEATP.map(([x,y],i)=>`<div class="tbl${i<nSeats()?'':' off'}" data-seat="${i}" style="left:${x}%;top:${y}%">${tableSVG()}<div class="plate"></div><button class="coins" data-coin="${i}" aria-label="Ramasser les pièces"></button></div>`).join('')+`</div>`;
-    h+=`<div class="pass"><div class="pass-t o2">Le passe : glisse un plat jusqu'à sa table</div><div class="toks">`+S.carte.map(d=>`<div class="tok" data-dish="${d}" role="button" aria-label="${REC[d].n}">${art(d)}<b data-u="tok:${d}"></b></div>`).join('')+`</div></div>`;
+    h+=`<div class="hall go">${hallBG()}`+SEATP.map(([x,y],i)=>`<div class="chr${i<nSeats()?'':' off'}" style="left:${x}%;top:${y}%">${chairSVG()}</div>`).join('')+SEATP.map(([x,y],i)=>`<div class="tbl${i<nSeats()?'':' off'}" data-seat="${i}" style="left:${x}%;top:${y}%">${tableSVG()}<div class="plate"></div><svg class="hands" viewBox="0 0 92 50" aria-hidden="true"></svg><button class="coins" data-coin="${i}" aria-label="Ramasser les pièces"></button></div>`).join('')+`</div>`;
+    h+=`<div class="pass"><div class="pass-h"><span class="pass-t o2">Le passe</span><span class="pass-s">${S.stats.days<5?'Glisse un plat jusqu\'à sa table':'Plats chauds, prêts à servir'}</span><span class="bell">${ik('cloche')}</span></div><div class="toks">`+S.carte.map(d=>`<div class="tok" data-dish="${d}" role="button" aria-label="${REC[d].n}">${art(d)}<b data-u="tok:${d}"></b></div>`).join('')+`</div></div>`;
     h+=`<div style="margin-top:14px">${orderCard()}</div>`;
   }else{
     h+=title(PAL[S.palier].n,`<p class="cpm o2" data-u="cpm"></p>`)+goalBar();
@@ -1419,6 +1500,9 @@ function hallSync(goneId,instant){
   for(let s=0;s<6;s++){const t=h.querySelector(`.tbl[data-seat="${s}"]`);if(!t)continue;
     const eat=S.queue.find(c=>c.seat===s&&c.st==='eat'),pl=t.querySelector('.plate'),key=eat?eat.d:'';
     if(pl._k!==key){pl._k=key;pl.innerHTML=eat?art(eat.d):'';if(eat&&!instant)pl.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:240,easing:'cubic-bezier(.2,.9,.3,1.3)'});}
+    const sc=S.queue.find(c=>c.seat===s&&(c.st==='sit'||c.st==='eat')),hk=sc?sc.id+':'+sc.st:'',hd=t.querySelector('.hands');
+    if(hd&&hd._k!==hk){const was=(hd._k||'').split(':')[0];hd._k=hk;clearTimeout(hd._t);const f=()=>{hd.innerHTML=sc?handsSVG(skinOf(sc.seed),sc.st==='eat'):'';};
+      if(sc&&!instant&&was!==String(sc.id))hd._t=setTimeout(f,700);else f();}
     const k=S.coins.find(k=>k.seat===s),cb=t.querySelector('.coins'),ck=k?k.amount:0;
     if(cb._k!==ck){cb._k=ck;cb.classList.toggle('on',!!k);cb.innerHTML=k?`${ik('coin')}<b>${eur(k.amount)}</b>`:'';
       if(k&&!instant)cb.animate([{transform:'translateY(-20px) scale(.5)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1.4)'});}
