@@ -31,6 +31,14 @@ le chrono ne part qu'au bouton. Elle rappelle aussi le résultat du moment d'ava
   Les trois récupérés ouvrent le **coffre du chef** (+50 % et +3 de réputation). Oubliés : encaissés au marché suivant.
 - **Cadeau du jour** (`sheetGift`, vrais jours d'affilée, 7 cases, le 7e = gros lot) à l'ouverture du jeu.
 - **Négociation supprimée** le 05/12 (Julien : « ça sert à rien »). Plus de client négociateur.
+- **Progression (v6)** : **niveau de chef** (bouton rond en haut à droite, à la place de la roue ; `gainXP`, `xpNeed`) :
+  récolte 0,25 par tape, mini-jeu 2 / 5 / 8, client servi 3 (5 si « Éclair »), corbeau 4, défi 15, commande 20 ;
+  chaque niveau donne une prime, tous les 5 niveaux +5 de réputation. Les réglages sont dans la fenêtre du chef.
+  **Carnet de recettes** (`S.mast`, `MST` = 20, 60, 150, 400, 1000 plats) : jusqu'à 5 étoiles par plat, +10 % de prix chacune.
+  **Machines** ×2 aux niveaux 10, 25, 50 et 100 (`machMult`).
+- **Matin (v6)** : **corbeaux** (`crowSpawn`, 2,8 s pour le chasser, sinon il vole ≈ 10 tapes de récolte) ;
+  **panier** (40 tapes rapides = récolte folle 6 s, tapes ×3). **Après-midi** : série de « Parfait » = jusqu'à +3 plats.
+  **Soir** : 35 % des pièces ont une tasse de café, +50 % si on les touche avant qu'elles soient ramassées seules.
 - Machines et commis travaillent toute la journée, et aussi sans le joueur.
 - Absence de plus de 2 min : l'équipe tient le resto (ventes à 15 % du rythme, 8 h maxi), puis une nouvelle journée commence.
 - **Produits de saison** (récolte à la main seulement, pas de machine) : hiver châtaigne (marrons chauds, bûche),
@@ -60,10 +68,10 @@ le chrono ne part qu'au bouton. Elle rappelle aussi le résultat du moment d'ava
 Le script est découpé par des titres `/* ===== … ===== */`, dans cet ordre :
 Données du jeu (ITEMS, MACH, REC, PAL, UPG, PH) · Dessins (ART, saisons SZ, icônes IK, clients custSVG, décors bg*, sceneSVG)
 · État · Règles (step, tableau du matin : rollDay / orderTake / orderDeliver ; journée : startPhase / endPhase /
-  morningStep / kitchenStep / serviceStep ; salle : arrive / seatCust / serveSit / collect ; défis : DEFT / rollDefis / defCheck ; cadeau : giftClaim)
+  morningStep / kitchenStep / serviceStep ; salle : arrive / seatCust / serveSit / collect ; défis : DEFT / rollDefis / defCheck ; cadeau : giftClaim ; progression : gainXP / addMast / machMult ; corbeaux : crowSpawn)
 · Format · Objectif du moment · Écrans (vPotager, vMachines, vCuisine avec station / cookSVG, vSalle avec hallBG)
 · Affichage (dont la salle du soir : hallSync, hallTap) · Mini-jeux (mgOpen, MGF)
-· Fenêtres (pancartes SIGN / showSign, sheetPlan, sheetDefis, sheetGift, bilan sheetPhaseEnd) · Actions
+· Fenêtres (pancartes SIGN / showSign, sheetPlan, sheetDefis, sheetGift, sheetChef, bilan sheetPhaseEnd) · Actions
 · Musique lofi · Temps qui passe · Démarrage.
 Chercher avec `grep`, ne pas tout relire (le fichier est long).
 
@@ -79,6 +87,7 @@ Chercher avec `grep`, ne pas tout relire (le fichier est long).
 
 ## Revenir en arrière
 - Commit 1 = v1 (look « appli ») ; commit 2 = v2 (ferme douillette, sans la journée en trois temps) ;
+  `e22d234` = v5 (juste avant la v6 : niveau de chef, étoiles de recettes, corbeaux, panier, café).
   `f665f2c` = v4.1 (nouveau look, juste avant la v5 : marché, pancartes, défis, coup de feu).
   `a592b9c` = v4 (avant le nouveau look v4.1).
   `6545a1c` = v3 sans musique (file de clients à servir, tapoter pour cuisiner), juste avant la v4.

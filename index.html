@@ -521,11 +521,29 @@ body[data-phase=soir] #tint{background:#1F2257;opacity:.45}
 body.rush .fv i{background:#E5483B}
 body.rush .hall{border-color:#E5483B;box-shadow:0 5px 0 #E5483B}
 .pass .tok{width:52px;height:52px;padding:8px;cursor:default;touch-action:auto}
+
+/* ===== v6 : niveau de chef, étoiles de recettes, corbeaux, panier, café ===== */
+.lvb svg{width:40px;height:40px}
+.lvbig{width:96px;height:96px}
+.st-art{position:relative}
+.mst{position:absolute;left:6px;bottom:4px;display:flex;gap:1px;padding:2px 5px;background:var(--ink);border-radius:999px;pointer-events:none}
+.mst i{display:block;width:10px;height:10px;background:#F7B32F;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.mst i.off{background:#6B5A4A}
+.mst.in{position:static;display:inline-flex;margin:4px 0 2px;padding:3px 6px}.mst.in i{width:13px;height:13px}
+.crw{position:absolute;right:0;top:-6px;width:48px;height:48px;z-index:4;pointer-events:none}
+.crw svg{width:100%;height:100%}
+.crw:not(.fly){animation:hop .3s ease-in-out infinite alternate}
+.fever.bk{margin:4px 0 8px}
+body.frenzy .bk .fv i{background:#F7B32F}
+body.frenzy .plot .crop{animation-duration:.35s}
+.coins .cafe{display:block;width:22px;height:22px;margin-left:2px}
+.mg-r .pfs{font:16px var(--fT);font-style:normal;color:#FFE07A;margin-top:2px}
+.ds.mm{color:#9A6704;font-weight:700}
 </style>
 </head>
 <body data-tab="potager">
 <div id="bg"></div><div id="tint"></div>
-<div id="app"><header class="hud"><div class="cap" id="capM" aria-label="Argent"><span data-u="money"></span></div><div class="cap" id="capR" aria-label="Réputation"><span data-u="rep"></span></div><div class="cap" id="starCap" aria-label="Étoiles" hidden><span data-u="stars"></span></div><button class="defb" data-act="defis" id="defBtn" aria-label="Défis du jour" hidden><i class="dot"></i></button><button class="gearb" data-act="settings" aria-label="Réglages" id="setBtn"></button></header><div id="phase"></div><main id="screen"></main><nav class="tabs" id="nav"></nav></div>
+<div id="app"><header class="hud"><div class="cap" id="capM" aria-label="Argent"><span data-u="money"></span></div><div class="cap" id="capR" aria-label="Réputation"><span data-u="rep"></span></div><div class="cap" id="starCap" aria-label="Étoiles" hidden><span data-u="stars"></span></div><button class="defb" data-act="defis" id="defBtn" aria-label="Défis du jour" hidden><i class="dot"></i></button><button class="gearb lvb" data-act="chef" aria-label="Niveau de chef" id="setBtn"></button></header><div id="phase"></div><main id="screen"></main><nav class="tabs" id="nav"></nav></div>
 <div id="offer"></div><div id="mg"></div>
 <div id="veil" data-act="close"></div>
 <div id="sheet" role="dialog" aria-modal="true"></div>
@@ -749,6 +767,8 @@ Object.assign(IK,{
 Object.assign(IK,{
   trophy:`<path d="M20 17h-8c0 10 5 14 10 14M44 17h8c0 10-5 14-10 14" fill="none" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/><path d="M19 10h26v14c0 10-6 17-13 17s-13-7-13-17z" fill="#F7B32F" ${OL3}/><path d="M28 40h8v9h-8z" fill="#E09A1F" ${OL3}/><rect x="18" y="49" width="28" height="8" rx="2" fill="#8A5634" ${OL3}/><path d="M32 17l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z" fill="#FFF6E6"/>`,
   chest:`<rect x="8" y="28" width="48" height="27" rx="4" fill="#C98B4E" ${OL3}/><path d="M8 31C8 15 56 15 56 31Z" fill="#A86C35" ${OL3}/><path d="M19 20V55M45 20V55" stroke="#F7B32F" stroke-width="5"/><path d="M8 33H56" stroke="${O}" stroke-width="3"/><rect x="27" y="29" width="10" height="13" rx="2" fill="#FFD25E" ${OL3}/>`,
+  crow:`<path d="M8 40C12 27 24 20 37 22L49 17L45 26C52 30 54 38 50 46C44 54 25 56 15 50Z" fill="#2E2E36" ${OL3}/><path d="M17 42C25 36 35 36 42 42" fill="none" stroke="#5A5A66" stroke-width="3" stroke-linecap="round"/><path d="M48 23L61 27L48 31Z" fill="#F08A12" ${OL3}/><circle cx="41" cy="27" r="3.6" fill="#fff"/><circle cx="42" cy="27" r="1.7" fill="#2E2219"/><path d="M27 54V60M34 54V60" stroke="#F08A12" stroke-width="3" stroke-linecap="round"/>`,
+  cafe:`<path d="M46 31C57 31 57 46 45 45" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round"/><path d="M13 27H47V41C47 50 40 56 30 56S13 50 13 41Z" fill="#fff" ${OL3}/><path d="M17 31H43" stroke="#8A5634" stroke-width="5"/><path d="M24 20q-3-5 0-10M34 20q-3-5 0-10" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`,
   gift:`<rect x="10" y="27" width="44" height="29" rx="4" fill="#E5483B" ${OL3}/><rect x="7" y="19" width="50" height="11" rx="3" fill="#F25F52" ${OL3}/><path d="M32 19V56" stroke="#F7B32F" stroke-width="7"/><path d="M32 19C25 6 13 9 19 19ZM32 19C39 6 51 9 45 19Z" fill="#F7B32F" ${OL3}/>`
 });
 const ik=k=>`<svg viewBox="0 0 64 64" aria-hidden="true">${IK[k]}</svg>`;
@@ -890,10 +910,10 @@ function sceneSVG(){
 /* ================= État ================= */
 const KEY='graine-de-chef-v1';
 const DAYSEC=180;
-const newToday=rep=>({gold:0,stars:0,bonus:0,harvest:0,market:0,cooked:0,served:0,money:0,dish:0,tips:0,lost:0,burnt:0,best:0,perfect:0,order:0,orderFail:false,rep0:rep||0});
+const newToday=rep=>({crows:0,cafe:0,gold:0,stars:0,bonus:0,harvest:0,market:0,cooked:0,served:0,money:0,dish:0,tips:0,lost:0,burnt:0,best:0,perfect:0,order:0,orderFail:false,rep0:rep||0});
 function fresh(){
   const inv={},prices={};[...RAW,...DISHES].forEach(k=>inv[k]=0);DISHES.forEach(k=>prices[k]=1);
-  return {v:5,defis:[],defAll:false,gift:{last:'',streak:0},money:0,rep:0,palier:0,stars:0,inv,prices,unlockedItems:{patate:true},unlockedRecipes:{frites:true},
+  return {v:5,xp:0,lvl:1,mast:{},defis:[],defAll:false,gift:{last:'',streak:0},money:0,rep:0,palier:0,stars:0,inv,prices,unlockedItems:{patate:true},unlockedRecipes:{frites:true},
     machines:{},commis:{},cook:{},boost:{},carte:['frites'],tools:0,tables:0,deco:0,vitrine:0,serveur:0,
     day:1,phase:'pause',next:'matin',pt:0,queue:[],coins:[],qNo:1,offer:null,combo:0,rush:0,svT:0,acc:0,
     ev:null,orders:[],order:null,deal:null,yday:{dish:0,served:0,harvest:0,cooked:0},today:newToday(0),
@@ -941,7 +961,7 @@ const nSeats=()=>Math.min(6,3+Math.floor(S.tables/2));
 const interval=()=>Math.max(.4,6/(1+.3*S.tables+S.rep/150)/PAL[S.palier].mult);
 const svcBase=t=>Math.max(.6,1.8/(1+.3*t+S.rep/150)/PAL[S.palier].mult*(evIs('pluie')?1.25:1)/(evIs('soleil')?1.3:1));
 const svcInterval=()=>svcBase(S.tables);
-const fairOf=d=>REC[d].v*starMult()*(1+.06*S.deco)*(evIs('fete')&&S.ev.x===d?1.5:1);
+const fairOf=d=>REC[d].v*starMult()*(1+.06*S.deco)*(evIs('fete')&&S.ev.x===d?1.5:1)*mastMult(d);
 const priceOf=d=>Math.max(1,Math.round(fairOf(d)*S.prices[d]));
 const machBase=id=>MACH[id].cost*Math.pow(1.15,S.machines[id]||0)*(evIs('soldes')?.75:1);
 const machCost=id=>Math.round(machBase(id)*dm('mach:'+id));
@@ -963,7 +983,7 @@ let EV={offer:4,gold:10,goldN:0,over:12,goldC:30},goldVeg=null,overEv=null,lastC
 
 function step(dt,live,auto){
   const sm=starMult();
-  for(const id of RAW){const l=S.machines[id]||0;if(l&&MACH[id]&&S.unlockedItems[id])S.inv[id]+=MACH[id].rate*l*sm*dt;}
+  for(const id of RAW){const l=S.machines[id]||0;if(l&&MACH[id]&&S.unlockedItems[id])S.inv[id]+=MACH[id].rate*l*machMult(l)*sm*dt;}
   for(const id in S.boost)if(S.boost[id]>0)S.boost[id]=Math.max(0,S.boost[id]-dt);
   for(const id of DISHES){
     if(!S.unlockedRecipes[id]||!inSeason(id))continue;
@@ -977,7 +997,7 @@ function step(dt,live,auto){
 function cookDone(id,live){
   const r=REC[id];let p=S.cook[id],g=0;
   while(p!=null&&p>=r.t&&g++<2000){
-    p-=r.t;S.inv[id]=(S.inv[id]||0)+1;S.stats.cooked++;S.today.cooked++;
+    p-=r.t;S.inv[id]=(S.inv[id]||0)+1;S.stats.cooked++;S.today.cooked++;addMast(id,1);
     if(live&&tab==='cuisine'){const n=performance.now();if(n-lastChime>900){lastChime=n;Snd.chime();}}
     if((S.commis[id]||0)>0&&canCook(id))consume(id);else p=null;
   }
@@ -1013,6 +1033,7 @@ function rollDay(){
 const r5=x=>Math.max(5,Math.round(x/5)*5);
 const DEFT={
   harvest:{ic:'sprout',n:q=>`Récolte ${fmt(q)} produits`,q:()=>r5(Math.max(40,(S.yday.harvest||0)*1.1)),p:()=>S.today.harvest},
+  crows:{ic:'crow',n:q=>`Chasse ${q} corbeaux`,q:()=>2+(Math.random()*2|0),p:()=>S.today.crows||0},
   gold:{ic:'star',n:()=>'Attrape un légume en or',q:()=>1,p:()=>S.today.gold||0},
   perfect:{ic:'knife',n:q=>`Réussis ${q} « Parfait » en cuisine`,q:()=>2+(Math.random()*3|0),p:()=>S.today.perfect},
   cooked:{ic:'pot',n:q=>`Prépare ${fmt(q)} plats`,q:()=>r5(Math.max(15,(S.yday.cooked||0)*1.1)),p:()=>S.today.cooked},
@@ -1026,7 +1047,7 @@ function rollDefis(){
   if(left){credit(left,false);setTimeout(()=>toast(`Défis d'hier récupérés : +${eur(left)}`),900);}
   S.defAll=false;S.defis=[];if(S.day<2)return;
   const pick=a=>a[Math.random()*a.length|0],base=Math.max(40,S.yday.dish||0);
-  const ks=[pick(['harvest','harvest','gold']),pick(['perfect','cooked']),pick(S.orders.length?['served','best','stars','order']:['served','best','stars'])];
+  const ks=[pick(['harvest','harvest','gold','crows']),pick(['perfect','cooked']),pick(S.orders.length?['served','best','stars','order']:['served','best','stars'])];
   S.defis=ks.map(k=>({k,q:DEFT[k].q(),r:Math.max(30,r5(base*U01(.12,.2))),done:false,cl:false}));
 }
 function defCheck(){if(!S.defis||!S.defis.length)return;
@@ -1034,8 +1055,8 @@ function defCheck(){if(!S.defis||!S.defis.length)return;
 const defAllR=()=>r5(S.defis.reduce((s,d)=>s+d.r,0)*.5);
 const coinFx=(el,n)=>{if(!el||!el.isConnected)return;const r=el.getBoundingClientRect();flyText(r.left+r.width/2,r.top,`+${eur(n)}`,'gold');spark(r.left+r.width/2,r.top+r.height/2,12,'gold');};
 const reDef=()=>{if($('#sheet .pboard'))sheetPlan();else sheetDefis();};
-function defClaim(i,el){const d=S.defis[i];if(!d||!d.done||d.cl)return;coinFx(el,d.r);d.cl=true;credit(d.r,false);Snd.buy();save();reDef();}
-function defAllClaim(el){if(S.defAll||!S.defis.length||!S.defis.every(d=>d.cl))return;const b=defAllR();coinFx(el,b);S.defAll=true;credit(b,false);S.rep+=3;Snd.fanfare();save();reDef();toast(`Coffre du chef : +${eur(b)} et +3 de réputation`);}
+function defClaim(i,el){const d=S.defis[i];if(!d||!d.done||d.cl)return;coinFx(el,d.r);d.cl=true;credit(d.r,false);gainXP(15);Snd.buy();save();reDef();}
+function defAllClaim(el){if(S.defAll||!S.defis.length||!S.defis.every(d=>d.cl))return;const b=defAllR();coinFx(el,b);S.defAll=true;credit(b,false);S.rep+=3;gainXP(30);Snd.fanfare();save();reDef();toast(`Coffre du chef : +${eur(b)} et +3 de réputation`);}
 /* Le cadeau du jour (jours réels d'affilée, 7 cases) */
 const dayStr=d=>d.toDateString();
 const giftDue=()=>!DEMO&&S.seen&&S.gift.last!==dayStr(new Date());
@@ -1043,10 +1064,42 @@ const giftNext=()=>S.gift.last===dayStr(new Date(Date.now()-864e5))?S.gift.strea
 const giftVal=n=>{const b=Math.max(50,r5((S.yday.dish||0)*.2));return n===7?b*10:b*n;};
 function giftClaim(el){if(!giftDue())return;const n=giftNext(),v=giftVal(n);coinFx(el,v);S.gift={last:dayStr(new Date()),streak:n};credit(v,false);if(n===7)S.rep+=5;Snd.fanfare();save();closeSheet();
   setTimeout(()=>{if(S.phase==='plan')sheetPlan();else if(S.phase==='pause')showSign(S.next||'plan');},400);}
+/* Progression : niveau de chef, étoiles de recettes, paliers de machines */
+const xpNeed=l=>Math.round(50*Math.pow(1.3,l-1));
+const MST=[0,20,60,150,400,1000];
+const mStars=d=>{const n=(S.mast&&S.mast[d])||0;let k=0;while(k<5&&n>=MST[k+1])k++;return k;};
+const mastMult=d=>1+.1*mStars(d);
+const MMS=[10,25,50,100];
+const machMult=l=>Math.pow(2,MMS.filter(x=>l>=x).length);
+const machNext=l=>MMS.find(x=>l<x);
+const mstHTML=(id,c='')=>`<span class="mst${c}">${[0,1,2,3,4].map(i=>`<i${i<mStars(id)?'':' class="off"'}></i>`).join('')}</span>`;
+function gainXP(n){S.xp+=n;let up=0;while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++;up++;}
+  if(!up)return;const r=up*r5(Math.max(50,(S.yday.dish||0)*.25)+15*S.lvl),five=S.lvl%5===0;credit(r,false);if(five)S.rep+=5;Snd.fanfare();
+  toast(`Niveau ${S.lvl} ! +${eur(r)}${five?' et +5 de réputation':''}`);const b=$('#setBtn');
+  if(b){b.innerHTML=lvlSVG();coinFx(b,r);b.animate([{transform:'scale(1)'},{transform:'scale(1.35) rotate(-12deg)'},{transform:'scale(1)'}],{duration:520,easing:'cubic-bezier(.2,.9,.3,1.4)'});}}
+function addMast(d,n){if(!n||!REC[d])return;const k0=mStars(d);S.mast[d]=(S.mast[d]||0)+n;const k=mStars(d);
+  if(k>k0){Snd.fanfare();toast(`${REC[d].n} : ${k} étoile${k>1?'s':''} ! Prix +${k*10}${NB}%`);}}
+const lvlSVG=()=>{const p=Math.min(1,S.xp/xpNeed(S.lvl)),c=2*Math.PI*17;return `<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="#FFE07A" stroke="#EADFCB" stroke-width="5"/><circle cx="22" cy="22" r="17" fill="none" stroke="#5DB443" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(p*c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 22 22)"/><text x="22" y="28.5" text-anchor="middle" font-family="Lilita One,ui-rounded,sans-serif" font-size="${S.lvl>99?13:17}" fill="#2E2219">${S.lvl}</text></svg>`;};
+/* Le matin : corbeaux à chasser, panier qui déclenche la récolte folle */
+let crow=null,bk=0,bkF=0,pfS=0;
+const crowEl=()=>document.querySelector('.plot .crw');
+function crowSpawn(){
+  if(tab!=='potager'||document.hidden)return;
+  const ids=RAW.filter(id=>S.unlockedItems[id]&&inSeason(id)&&S.inv[id]>=3&&!(goldVeg&&goldVeg.id===id));if(!ids.length)return;
+  const id=ids[Math.random()*ids.length|0],el=document.querySelector(`.plot[data-tap="${id}"]`);if(!el)return;
+  crow={id,t:2.8};el.insertAdjacentHTML('beforeend',`<i class="crw">${ik('crow')}</i>`);
+  el.lastElementChild.animate([{transform:'translate(70px,-90px) rotate(20deg)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1.2)'});Snd.pop();
+}
+function crowAway(){const c=crowEl();if(!c)return;c.classList.add('fly');
+  c.animate([{transform:'none',opacity:1},{transform:'translate(90px,-130px) rotate(25deg) scale(.7)',opacity:0}],{duration:450,easing:'ease-in',fill:'forwards'}).onfinish=()=>c.remove();}
+function crowChase(el){const id=crow.id;crow=null;crowAway();const b=Math.round(tapYield(id)*6);S.inv[id]+=b;S.today.harvest+=b;S.stats.harvest+=b;S.today.crows++;gainXP(4);
+  const r=el.getBoundingClientRect();flyText(r.left+r.width/2,r.top+10,`Ouste ! +${fmtN(b)}`,'gold');Snd.sparkle();}
+function crowSteal(){const id=crow.id;crow=null;crowAway();const n=Math.min(Math.floor(S.inv[id]),Math.max(2,Math.round(tapYield(id)*10)));if(n<1)return;
+  S.inv[id]-=n;Snd.no();toast(`Un corbeau a volé ${fmt(n)} ${(n>1?ITEMS[id].pl:ITEMS[id].n).toLowerCase()}`);update();}
 function orderTake(i){if(S.order||!S.orders[i])return;S.order={...S.orders[i]};Snd.buy();renderTop();sheetPlan();}
 function orderDeliver(){
   const o=S.order;if(!o||o.done||(S.inv[o.d]||0)<o.qty)return;
-  S.inv[o.d]-=o.qty;o.done=true;credit(o.reward,false);S.rep+=o.rep;S.today.order=o.reward;
+  S.inv[o.d]-=o.qty;o.done=true;credit(o.reward,false);S.rep+=o.rep;S.today.order=o.reward;gainXP(20);
   Snd.fanfare();closeSheet();renderTop();toast(`Commande livrée : +${eur(o.reward)} et +${o.rep} de réputation`);
   const c=$('#capM').getBoundingClientRect();spark(c.left+c.width/2,c.top+c.height/2,14,'gold');update();
 }
@@ -1058,7 +1111,7 @@ function startPhase(p){
   if(p==='plan'){S.today=newToday(S.rep);rollDay();S.phase='plan';S.next=null;S.pt=0;S.offer=null;
     closeSheet();renderTop();renderPhase();if(tab!=='potager')setTab('potager');else renderTab(true);setTimeout(sheetPlan,320);save();return;}
   S.phase=p;S.pt=PH[p].t;S.next=null;S.acc=0;S.combo=0;S.svT=0;
-  EV={offer:4,gold:U01(7,12),goldN:0,over:U01(9,14),goldC:U01(18,40)};goldVeg=null;overEv=null;
+  EV={offer:4,gold:U01(7,12),goldN:0,over:U01(9,14),goldC:U01(18,40),crow:U01(4,7)};goldVeg=null;overEv=null;crow=null;bk=0;bkF=0;pfS=0;
   closeSheet();renderPhase();
   if(tab!==PH[p].tab)setTab(PH[p].tab);else renderTab(true);
   hideSign();Snd.fanfare();save();
@@ -1066,14 +1119,14 @@ function startPhase(p){
 function endPhase(){
   const p=S.phase;if(p==='pause'||p==='plan')return;
   if(MG)mgClose();
-  if(p==='matin'){S.offer=null;goldVeg=null;}
+  if(p==='matin'){S.offer=null;goldVeg=null;crow=null;bk=0;bkF=0;}
   if(p==='aprem')overEv=null;
   if(p==='soir'){
     for(const k of S.coins){credit(k.amount,false,true);S.today.dish+=k.amount;}S.coins=[];
     for(const c of S.queue){if(c.st==='eat'){credit(c.pay,false,true);S.today.dish+=c.pay;}else S.inv[c.d]+=1;}S.queue=[];
     S.rush=0;S.acc=0;S.stats.days++;
     const T=S.today,tot=T.served+T.lost,ra=tot?T.served/tot:0;T.stars=!tot?0:ra>=.9?3:ra>=.7?2:ra>=.4?1:0;
-    T.bonus=Math.round(T.dish*.1*T.stars);if(T.bonus)credit(T.bonus,false);
+    T.bonus=Math.round(T.dish*.1*T.stars);if(T.bonus)credit(T.bonus,false);gainXP(T.stars*5);
     if(S.order&&!S.order.done){S.rep=Math.max(0,S.rep-2);S.today.orderFail=true;}
     S.yday={dish:T.dish,served:T.served,harvest:T.harvest,cooked:T.cooked};S.day++;defCheck();
   }
@@ -1097,6 +1150,8 @@ function phaseStep(dt){
 
 /* Le matin : la marchande du marché et les légumes en or */
 function morningStep(dt){
+  if(bkF>0)bkF=Math.max(0,bkF-dt);else if(bk>0)bk=Math.max(0,bk-dt*3);
+  if(crow){crow.t-=dt;if(crow.t<=0)crowSteal();}else if((EV.crow-=dt)<=0){EV.crow=U01(6,10);crowSpawn();}
   if(S.offer){S.offer.t-=dt;if(S.offer.t<=0)offerEnd('Partie');}
   else if((EV.offer-=dt)<=0)EV.offer=newOffer()?U01(9,14):3;
   if(goldVeg){goldVeg.t-=dt;if(goldVeg.t<=0)goldVeg=null;}
@@ -1142,10 +1197,12 @@ function saveOver(id){
   update();
 }
 function mgReward(id,res){
-  const big=REC[id].t>=8,n=res==='parfait'?(big?3:4):res==='ok'?(big?2:3):1;let made=0;
-  for(let i=0;i<n;i++){if(!canCook(id))break;consume(id);made++;}
+  const big=REC[id].t>=8;let n=res==='parfait'?(big?3:4):res==='ok'?(big?2:3):1;
+  if(res==='parfait'){pfS++;n+=Math.min(3,pfS-1);}else pfS=0;
+  let made=0;for(let i=0;i<n;i++){if(!canCook(id))break;consume(id);made++;}
   S.inv[id]+=made;S.stats.cooked+=made;S.today.cooked+=made;if(res==='parfait')S.today.perfect++;
   if((S.commis[id]||0)>0&&res!=='rate')S.boost[id]=12;
+  addMast(id,made);gainXP(res==='parfait'?8:res==='ok'?5:2);
   return made;
 }
 
@@ -1189,7 +1246,7 @@ function seatCust(c,s){c.seat=s;c.st='sit';c.t=c.max=PAT[c.k];hallSync();}
 function served(c,pay,tip,rep,lab=''){
   S.combo++;S.today.best=Math.max(S.today.best,S.combo);S.stats.best=Math.max(S.stats.best,S.combo);
   c.st='eat';c.e=1.6;c.pay=pay+tip;S.today.served++;S.today.tips+=tip;S.rep+=rep;
-  hallSync();hallFx(c,`+${eur(pay+tip)}${lab}`);Snd.ding();
+  hallSync();hallFx(c,`+${eur(pay+tip)}${lab}`);Snd.ding();gainXP(lab===' Éclair !'?5:3);
   if(S.combo%8===0){S.rush=Math.max(S.rush,8);Snd.fanfare();toast('Coup de feu ! Tout rapporte double pendant 8 s');}
 }
 function serveSit(c,fly){
@@ -1201,11 +1258,11 @@ function serveSit(c,fly){
   if(fly){const tk=document.querySelector(`.tok[data-dish="${c.d}"]`),ce=custEl(c);if(tk&&ce)flyDish(c.d,tk,ce);}
   served(c,pay,tip,rep,sp===2?' Éclair !':sp===1?' Rapide':'');
 }
-function finishEat(c){qDrop(c);S.coins.push({seat:c.seat,amount:c.pay,t:3.5});hallSync(c.id);}
+function finishEat(c){qDrop(c);S.coins.push({seat:c.seat,amount:c.pay,t:3.5,cafe:Math.random()<.35});hallSync(c.id);}
 function collect(k,auto){
-  S.coins=S.coins.filter(x=>x!==k);credit(k.amount,true,true);S.today.dish+=k.amount;
+  S.coins=S.coins.filter(x=>x!==k);const cf=k.cafe&&!auto?Math.max(1,Math.round(k.amount*.5)):0,tot=k.amount+cf;credit(tot,true,true);S.today.dish+=tot;if(cf)S.today.cafe++;
   const b=document.querySelector(`.coins[data-coin="${k.seat}"]`);
-  if(b){const r=b.getBoundingClientRect();if(!auto){flyText(r.left+r.width/2,r.top,`+${eur(k.amount)}`,'gold');spark(r.left+r.width/2,r.top+r.height/2,6,'gold');}}
+  if(b){const r=b.getBoundingClientRect();if(!auto){flyText(r.left+r.width/2,r.top,`+${eur(tot)}${cf?' Café !':''}`,'gold');spark(r.left+r.width/2,r.top+r.height/2,cf?10:6,'gold');}}
   hallSync();
 }
 function leave(c){qDrop(c);S.inv[c.d]+=1;if(c.st==='sit'){S.rep=Math.max(0,S.rep-.5);S.combo=0;S.today.lost++;}hallLeave(c.id,'Trop long !');hallSync();}
@@ -1278,7 +1335,7 @@ function buy(act,cost,label,max){
 function perDay(k){
   const i=k.indexOf(':'),a=k.slice(0,i),b=k.slice(i+1),base=Math.max(S.yday.dish,60);
   if(a==='mach'){const used=S.carte.some(id=>Object.keys(REC[id].need).some(k=>k===b||(REC[k]&&REC[k].need[b])));
-    return MACH[b].rate*starMult()*DAYSEC*ITEMS[b].v*.8*(used?1:.25)*(S.inv[b]>150?.4:1);}
+    const ml=S.machines[b]||0;return MACH[b].rate*((ml+1)*machMult(ml+1)-ml*machMult(ml))*starMult()*DAYSEC*ITEMS[b].v*.8*(used?1:.25)*(S.inv[b]>150?.4:1);}
   if(a==='commis'){const l=S.commis[b]||0,sp=l<1?0:1+.25*(l-1),sp2=1+.25*l,r=REC[b];
     const c=Object.entries(r.need).reduce((s,[x,q])=>s+q*(ITEMS[x]?ITEMS[x].v:REC[x].v*.6),0);
     return Math.max(0,(sp2-sp)*DAYSEC/r.t*.5*(r.v*starMult()-c));}
@@ -1298,9 +1355,10 @@ const shopPill=()=>pill('Les achats se font au marché, le matin, avant de lance
 function vPotager(){
   const focus=S.phase==='matin',shop=shopOpen();
   let h=focus?'':title('Le potager')+goalBar()+pill(S.phase==='plan'?'C\'est le marché : ouvre des parcelles et améliore tes outils, puis touche « Lancer ».':S.phase==='pause'&&S.next==='matin'?'On récolte le matin : lance la journée avec « C\'est parti ».':'La récolte est finie pour aujourd\'hui. Tes machines, elles, continuent de travailler.');
+  if(focus)h+=`<div class="fever bk"><span class="o2">Panier</span><div class="fv"><i data-bar="basket"></i></div></div>`;
   h+=`<div class="field${focus?' go':''}">`;let i=0;
   for(const id of RAW){const it=ITEMS[id];if(!inSeason(id))continue;
-    if(S.unlockedItems[id])h+=`<div class="plot" data-tap="${id}" style="--sd:-${(i++*.9).toFixed(1)}s">${plotSVG(id,false)}${it.s?szb():''}<span class="gb o2">${ik('star')}En or</span></div>`;
+    if(S.unlockedItems[id])h+=`<div class="plot" data-tap="${id}" style="--sd:-${(i++*.9).toFixed(1)}s">${plotSVG(id,false)}${it.s?szb():''}<span class="gb o2">${ik('star')}En or</span>${crow&&crow.id===id?`<i class="crw">${ik('crow')}</i>`:''}</div>`;
     else if(it.p<=S.palier&&shop)h+=`<button class="plot lock" data-act="buyItem:${id}" data-can="buyItem:${id}" aria-label="Ouvrir la parcelle : ${it.pl}">${plotSVG(id,true)}${it.s?szb():''}</button>`;
   }
   h+='</div>';
@@ -1312,7 +1370,7 @@ function vMachines(){
   const shop=shopOpen();let h=title('Les machines')+goalBar()+(shop?'':shopPill())+(evIs('soldes')&&shop?pill('Foire aux machines : tout est à −25 % aujourd\'hui.'):'')+'<div class="list">';
   for(const id of RAW){if(!MACH[id]||!S.unlockedItems[id])continue;const m=MACH[id],l=S.machines[id]||0,rate=m.rate*starMult(),u=v=>(v<2?ITEMS[id].n:ITEMS[id].pl).toLowerCase();
     h+=`<div class="card"><div class="row"><div class="med${l?' run':''}">${ik(MIC[id])}</div><div class="grow"><div class="nm">${m.n}${l?`<span class="lv">niv. ${l}</span>`:''}</div>`+
-    `<div class="ds">${art(id)}${l?`<b>${fmtN(rate*l)}</b> ${u(rate*l)} / seconde`:`${fmtN(rate)} ${u(rate)} / seconde`}</div>${shop?`<div class="ds roi">${roiTxt('mach:'+id,machCost(id))}</div>`:''}</div>${shop?buy('mach:'+id,machCost(id),l?'Améliorer':'Acheter'):''}</div></div>`;}
+    `<div class="ds">${art(id)}${l?`<b>${fmtN(rate*l*machMult(l))}</b> ${u(rate*l*machMult(l))} / seconde`:`${fmtN(rate)} ${u(rate)} / seconde`}</div>${machNext(l)?`<div class="ds mm">Niveau ${machNext(l)} : vitesse ×2</div>`:''}${shop?`<div class="ds roi">${roiTxt('mach:'+id,machCost(id))}</div>`:''}</div>${shop?buy('mach:'+id,machCost(id),l?'Améliorer':'Acheter'):''}</div></div>`;}
   h+='</div>';
   if(RAW.some(id=>MACH[id]&&!S.unlockedItems[id]))h+=`<p class="note c pill">Ouvre de nouvelles parcelles au potager pour avoir d'autres machines.</p>`;
   if(RAW.some(id=>ITEMS[id].s&&inSeason(id)))h+=`<p class="note c pill">Les produits de saison se récoltent à la main, au potager.</p>`;
@@ -1370,7 +1428,7 @@ function station(id){
   const r=REC[id],cl=S.commis[id]||0,g=MGT[id]||'cuire';
   return `<div class="st" role="button" tabindex="0" aria-label="${r.n} : aider en cuisine" data-act="mg:${id}" data-card="${id}" data-busy="${id}" data-boost="${id}">`+
     `<div class="st-h"><span class="st-n">${r.n}</span><span class="st-q" data-u="inv:${id}"></span></div>`+
-    `<div class="st-art">${cookSVG(id,cl)}</div><div class="st-bar"><i data-bar="cook:${id}"></i></div>`+
+    `<div class="st-art">${cookSVG(id,cl)}${mstHTML(id)}</div><div class="st-bar"><i data-bar="cook:${id}"></i></div>`+
     `<div class="st-f">${Object.keys(r.need).map(k=>`<span class="cm" data-ko="${id}:${k}" title="${nameOf(k)}">${art(k)}<b data-u="inv:${k}"></b></span>`).join('')}<span class="st-g">${ik(MGI[g])}</span></div>`+
     (cl?`<span class="st-lv">${cl>1?`Commis niv. ${cl}`:'Commis'}</span>`:'')+(r.s?szb():'')+`<span class="st-x2">×2</span>`+
     `<button class="ovb" data-act="saveOver:${id}" aria-label="Ça déborde : touche vite">${ik('fire')}<span class="o2">Vite !</span></button></div>`;
@@ -1548,7 +1606,7 @@ function hallSync(goneId,instant){
     if(hd&&hd._k!==hk){const was=(hd._k||'').split(':')[0];hd._k=hk;clearTimeout(hd._t);const f=()=>{hd.innerHTML=sc?handsSVG(skinOf(sc.seed),sc.st==='eat'):'';};
       if(sc&&!instant&&was!==String(sc.id))hd._t=setTimeout(f,700);else f();}
     const k=S.coins.find(k=>k.seat===s),cb=t.querySelector('.coins'),ck=k?k.amount:0;
-    if(cb._k!==ck){cb._k=ck;cb.classList.toggle('on',!!k);cb.innerHTML=k?`${ik('coin')}<b>${eur(k.amount)}</b>`:'';
+    if(cb._k!==ck){cb._k=ck;cb.classList.toggle('on',!!k);cb.innerHTML=k?`${ik('coin')}<b>${eur(k.amount)}</b>${k.cafe?`<span class="cafe">${ik('cafe')}</span>`:''}`:'';
       if(k&&!instant)cb.animate([{transform:'translateY(-20px) scale(.5)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1.4)'});}
   }
   cacheRefs();update();
@@ -1640,6 +1698,7 @@ function CAN(k){const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.slice(i+1
 function BAR(k){const[a,b]=k.split(':');
   if(a==='cook'){const p=S.cook[b];return p==null?0:Math.min(1,p/REC[b].t);}
   if(a==='q'){const c=qFind(+b);return c?Math.max(0,c.t/c.max):0;}
+  if(a==='basket')return bkF>0?bkF/6:bk/40;
   if(a==='fever')return S.rush>0?Math.min(1,S.rush/8):(S.combo%8)/8;
   if(a==='offer')return S.offer?Math.max(0,S.offer.t/S.offer.max):0;
   if(a==='phase')return PH[S.phase]&&PH[S.phase].t?Math.min(1,1-S.pt/PH[S.phase].t):0;
@@ -1648,11 +1707,13 @@ function BAR(k){const[a,b]=k.split(':');
   if(a==='palm')return nx?Math.min(1,S.money/nx.cost):1;
   if(a==='palr')return nx?Math.min(1,S.rep/nx.rep):1;
   return 0;}
-let lastMoney=null,lastSec=-1,bumpT=0,rushOn=null;const defBtn=document.getElementById('defBtn');
+let lastMoney=null,lastSec=-1,bumpT=0,rushOn=null,fzOn=null,lvlK='';const defBtn=document.getElementById('defBtn');
 function update(){
   defCheck();
   const rd=S.defis.some(d=>d.done&&!d.cl)||(!S.defAll&&S.defis.length>0&&S.defis.every(d=>d.cl));if(defBtn._r!==rd){defBtn._r=rd;defBtn.classList.toggle('ready',rd);}
   if(defBtn.hidden!==!S.defis.length)defBtn.hidden=!S.defis.length;
+  const lk=S.lvl+':'+Math.floor(S.xp/xpNeed(S.lvl)*24);if(lk!==lvlK){lvlK=lk;$('#setBtn').innerHTML=lvlSVG();}
+  const fz=bkF>0&&S.phase==='matin';if(fz!==fzOn){fzOn=fz;document.body.classList.toggle('frenzy',fz);}
   const ro=S.rush>0&&S.phase==='soir';if(ro!==rushOn){rushOn=ro;document.body.classList.toggle('rush',ro);}
   for(const e of refs.u){let v=U(e.dataset.u);if(Array.isArray(v)){e.style.color=v[1];v=v[0];}if(e._v!==v){e._v=v;e.textContent=v;}}
   for(const e of refs.c){const ok=CAN(e.dataset.can);if(e._ok!==ok){e._ok=ok;e.disabled=!ok;}}
@@ -1700,7 +1761,9 @@ function harvest(id,el,e){
     const n=Date.now();if(n-restT>2500){restT=n;toast(S.phase==='plan'?'Touche « Lancer » pour commencer la journée.':S.phase==='pause'&&S.next==='matin'?'On récolte le matin : touche « C\'est parti »':'On récolte le matin. Tes machines, elles, travaillent toute la journée.');}
     return;}
   const g=!!goldVeg&&goldVeg.id===id;if(g){goldVeg=null;S.today.gold=(S.today.gold||0)+1;}
-  const a=tapYield(id)*(g?20:1);S.inv[id]+=a;S.stats.harvest+=a;S.today.harvest+=a;Snd.pop();if(g){Snd.sparkle();toast('Récolte en or !');}
+  if(crow&&crow.id===id)crowChase(el);
+  let a=tapYield(id)*(g?20:1);if(bkF>0)a*=3;else if(++bk>=40){bk=0;bkF=6;Snd.fanfare();toast('Récolte folle ! Chaque tape compte triple pendant 6 s');}
+  S.inv[id]+=a;S.stats.harvest+=a;S.today.harvest+=a;Snd.pop();gainXP(.25);if(g){Snd.sparkle();toast('Récolte en or !');}
   const c=el.querySelector('.crop');if(c)c.animate([{transform:'scale(1)'},{transform:'scale(1.14,.84)'},{transform:'scale(.94,1.1)'},{transform:'scale(1)'}],{duration:300,easing:'ease-out'});
   const rc=el.getBoundingClientRect(),f=document.createElement('div');f.className='float o2'+(g?' gold':'');f.textContent=(g?'En or ! +':'+')+fmtN(a);
   f.style.left=(e.clientX-rc.left)+'px';f.style.top=(e.clientY-rc.top)+'px';el.appendChild(f);
@@ -1742,7 +1805,7 @@ function mgLoop(){
 function mgEnd(res){
   if(!MG||MG.done)return;MG.done=true;cancelAnimationFrame(MG.raf);
   const id=MG.id,made=mgReward(id,res),c=$('#mg .mgc');
-  c.insertAdjacentHTML('beforeend',`<div class="mg-r r-${res}"><b class="o2">${{parfait:'Parfait !',ok:'Bien joué',rate:'Raté…'}[res]}</b><span class="o2">+${made} ${REC[id].n.toLowerCase()}</span></div>`);
+  c.insertAdjacentHTML('beforeend',`<div class="mg-r r-${res}"><b class="o2">${{parfait:'Parfait !',ok:'Bien joué',rate:'Raté…'}[res]}</b><span class="o2">+${made} ${REC[id].n.toLowerCase()}</span>${res==='parfait'&&pfS>1?`<i class="o2 pfs">Série de « Parfait » ×${pfS}</i>`:''}</div>`);
   c.lastElementChild.animate([{transform:'scale(1.8) rotate(-8deg)',opacity:0},{transform:'scale(1) rotate(-4deg)',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1.3)',fill:'forwards'});
   if(res==='parfait'){Snd.fanfare();const r=c.getBoundingClientRect();spark(r.left+r.width/2,r.top+r.height/2,18,'gold');}else if(res==='ok')Snd.chime();else Snd.no();
   update();
@@ -1846,9 +1909,9 @@ const refreshPlan=()=>{if(S.phase==='plan'&&$('#sheet').classList.contains('on')
 /* Les pancartes : une à chaque début de phase, avec ce qu'il faut faire */
 const SIGN={
   plan:{k:'Avant d\'ouvrir',ic:'shop',c:'#A5E07F',t:'Le marché',b:'Ouvrir le marché',l:[['coin','C\'est le moment des achats : parcelles, machines, commis, recettes, salle.'],['trophy','Découvre tes 3 défis du jour et choisis une commande du village.'],['clock','Pas de chrono : prends ton temps.']]},
-  matin:{k:'Matin · 40 s',ic:'sun',c:'#FFE07A',t:'La récolte',b:'C\'est parti',l:[['sprout','Tapote les légumes pour les récolter.'],['star','Un légume brille ? Attrape-le vite : il vaut 20 fois plus.'],['shop','La marchande passe : vends-lui ton surplus.']]},
-  aprem:{k:'Après-midi · 60 s',ic:'pot',c:'#FFC46B',t:'La mise en place',b:'En cuisine',l:[['knife','Touche un poste et réussis le mini-jeu : les plats sortent tout de suite.'],['star','« Parfait » donne plus de plats, et ton commis va deux fois plus vite.'],['fire','Une casserole déborde ? Touche-la vite.']]},
-  soir:{k:'Soir · 60 s',ic:'moon',c:'#B9C2F2',t:'Le coup de feu',b:'Ouvrir le resto',l:[['cloche','Touche un client assis pour le servir.'],['coin','Servi vite : gros pourboire. Ramasse les pièces sur les tables.'],['fire','Enchaîne 8 clients : coup de feu, tout rapporte double.']]}
+  matin:{k:'Matin · 40 s',ic:'sun',c:'#FFE07A',t:'La récolte',b:'C\'est parti',l:[['sprout','Tapote vite : panier plein = récolte folle, chaque tape compte triple.'],['crow','Un corbeau se pose ? Chasse-le avant qu\'il vole ta récolte.'],['star','Un légume brille ? Attrape-le : il vaut 20 fois plus.']]},
+  aprem:{k:'Après-midi · 60 s',ic:'pot',c:'#FFC46B',t:'La mise en place',b:'En cuisine',l:[['knife','Touche un poste et réussis le mini-jeu : les plats sortent tout de suite.'],['star','Enchaîne les « Parfait » : chaque série donne des plats en plus.'],['fire','Une casserole déborde ? Touche-la vite.']]},
+  soir:{k:'Soir · 60 s',ic:'moon',c:'#B9C2F2',t:'Le coup de feu',b:'Ouvrir le resto',l:[['cloche','Touche un client assis pour le servir. Servi vite : gros pourboire.'],['cafe','Une tasse sur les pièces ? Touche-les vite : le café rapporte en plus.'],['fire','Enchaîne 8 clients : coup de feu, tout rapporte double.']]}
 };
 function showSign(p,note){
   const s=SIGN[p];if(!s)return;hideSign(true);closeSheet();
@@ -1883,6 +1946,14 @@ function sheetPhaseEnd(p){
     const st=T.stars||0,sd=S.defis.filter(d=>d.done&&!d.cl).length;[1,2,3].forEach(i=>{if(i<=st)setTimeout(()=>Snd.pop(),250+i*250);});
     openSheet(`<div class="center"><h2>Fin du jour ${S.day-1}</h2><div class="rstars">${[1,2,3].map(i=>`<i class="rs${i<=st?' on':''}" style="animation-delay:${(.25+i*.25).toFixed(2)}s">${ik('star')}</i>`).join('')}</div><p class="sub">${STXT[st]}</p></div><div class="recap">${row('Clients servis',fmt(T.served))}${T.lost?row('Clients repartis',fmt(T.lost)):''}${row('Meilleure série','×'+T.best)}${T.tips?row('Pourboires',eur(T.tips)):''}${T.bonus?row(`Bonus ${st} étoile${st>1?'s':''}`,eur(T.bonus)):''}${T.order?row('Commande livrée',eur(T.order)):''}${T.orderFail?row('Commande pas livrée','−2 réputation'):''}${row('Réputation',(dr>=0?'+':'−')+fmtN(Math.abs(dr)))}${row('Gagné aujourd\'hui',eur(T.money),'big')}</div>${sd?`<p class="note c" style="margin-top:12px">${sd} défi${sd>1?'s':''} à récupérer : touche la coupe en haut.</p>`:''}<button class="btn wide" data-act="start">Le marché du jour ${S.day}</button>`);}
 }
+function sheetChef(){
+  const need=xpNeed(S.lvl),ids=DISHES.filter(id=>S.unlockedRecipes[id]);
+  openSheet(`<div class="center"><div class="bigic lvbig">${lvlSVG()}</div><h2>Chef niveau ${S.lvl}</h2><p class="sub">Récoltes, plats et clients te font gagner de l'expérience. Chaque niveau donne une prime, et tous les 5 niveaux +5 de réputation.</p></div>`+
+    `<div class="need" style="margin-top:12px"><span>Niv. ${S.lvl+1}</span><div class="bar"><i style="transform:scaleX(${Math.min(1,S.xp/need).toFixed(3)})"></i></div><b>${fmt(S.xp)} / ${fmt(need)}</b></div>`+
+    `<h3>Le carnet de recettes</h3><p class="note" style="margin:-4px 0 10px">Plus tu cuisines un plat, plus il gagne d'étoiles : +10${NB}% sur son prix par étoile.</p><div class="list">`+
+    ids.map(id=>{const n=S.mast[id]||0,k=mStars(id),nx=MST[k+1];return `<div class="card"><div class="row"><div class="med">${art(id)}</div><div class="grow"><div class="nm">${REC[id].n}</div>${mstHTML(id,' in')}<div class="ds">${nx?`${fmt(n)} / ${fmt(nx)} plats pour la prochaine étoile`:'Recette maîtrisée'}${k?` · prix +${k*10}${NB}%`:''}</div></div></div></div>`;}).join('')+`</div>`+
+    `<button class="btn alt wide" data-act="settings">Réglages</button><button class="btn wide" data-act="close">Fermer</button>`);
+}
 function sheetSettings(){openSheet(`<h2>Réglages</h2><div class="card" style="margin-top:16px"><div class="row"><div class="grow"><div class="nm">Bruitages</div><div class="ds">Récoltes, ventes, cuisine</div></div><button class="switch${S.sound?' on':''}" data-act="sound" aria-pressed="${S.sound}" aria-label="Bruitages"></button></div></div>`+
   `<h3>Ta partie</h3><div class="card"><div class="ds">Saison : <b>${Z.n.replace(/^l'|^le /,'')}</b> (elle suit le calendrier)</div><div class="ds">Journées terminées : <b>${fmt(S.stats.days||0)}</b></div><div class="ds">Plats vendus : <b>${fmt(S.stats.sold)}</b></div><div class="ds">Meilleure série : <b>×${S.stats.best||0}</b></div><div class="ds">Gagné en tout : <b>${eur(S.stats.earnAll)}</b></div><div class="ds">Étoiles : <b>${S.stars}</b></div></div>`+
   `<button class="btn alt wide" data-act="reset">Recommencer à zéro</button><button class="btn wide" data-act="close">Fermer</button>`);}
@@ -1913,6 +1984,7 @@ function act(k,el){
     case'start':if(S.phase==='pause')showSign(S.next||'plan');else if(S.phase==='plan')sheetPlan();else closeSheet();break;
     case'go':hideSign();if(S.phase==='pause')startPhase(S.next||'plan');else if(S.phase==='plan')sheetPlan();break;
     case'defis':sheetDefis();break;
+    case'chef':sheetChef();break;
     case'defc':defClaim(+b,el);break;
     case'defall':defAllClaim(el);break;
     case'giftOk':giftClaim(el);break;
@@ -1924,7 +1996,7 @@ function act(k,el){
     case'order':orderTake(+b);break;
     case'deliver':orderDeliver();break;
     case'buyItem':if(pay(itemCost(b))){S.unlockedItems[b]=true;toast(`Nouvelle parcelle : ${ITEMS[b].pl.toLowerCase()}`);bought(k);}break;
-    case'mach':if(pay(machCost(b))){S.machines[b]=(S.machines[b]||0)+1;bought(k);}break;
+    case'mach':if(pay(machCost(b))){S.machines[b]=(S.machines[b]||0)+1;const ml=S.machines[b];bought(k);if(MMS.includes(ml)){Snd.fanfare();setTimeout(()=>toast(`${MACH[b].n} niv. ${ml} : deux fois plus rapide !`),350);}}break;
     case'commis':if((S.commis[b]||0)<10&&pay(commisCost(b))){S.commis[b]=(S.commis[b]||0)+1;bought(k);}break;
     case'rec':if(recOk(b)&&pay(recCost(b))){S.unlockedRecipes[b]=true;toast(`Nouvelle recette : ${REC[b].n}`);bought(k);}break;
     case'up':if(S[b]<UPG[b].max&&pay(upgCost(b))){S[b]++;bought(k);}break;
@@ -2046,7 +2118,7 @@ function catchUp(sec){
   if(MG)mgClose();
   for(const c of S.queue){if(c.st==='eat'){credit(c.pay,false,true);S.today.dish+=c.pay;}else S.inv[c.d]+=1;}S.queue=[];
   for(const k of S.coins){credit(k.amount,false,true);S.today.dish+=k.amount;}S.coins=[];
-  S.offer=null;goldVeg=null;overEv=null;
+  S.offer=null;goldVeg=null;overEv=null;crow=null;
   const auto=sec>120,capped=sec>8*3600,total=Math.min(sec,8*3600),m0=S.money,s0=S.stats.sold,st=Math.max(1,total/4000);
   let left=total;while(left>0){const d=Math.min(st,left);step(d,false,auto);left-=d;}
   if(auto&&S.phase!=='plan'&&!(S.phase==='pause'&&(S.next==='plan'||S.next==='matin'))){S.day++;S.phase='pause';S.next='plan';S.pt=0;S.rush=0;S.order=null;}
@@ -2060,7 +2132,7 @@ function tick(){
 }
 
 /* ================= Démarrage ================= */
-$('#capM').insertAdjacentHTML('afterbegin',ik('coin'));$('#capR').insertAdjacentHTML('afterbegin',ik('heart'));$('#starCap').insertAdjacentHTML('afterbegin',ik('star'));$('#setBtn').innerHTML=ik('gear');$('#defBtn').insertAdjacentHTML('afterbegin',ik('trophy'));
+$('#capM').insertAdjacentHTML('afterbegin',ik('coin'));$('#capR').insertAdjacentHTML('afterbegin',ik('heart'));$('#starCap').insertAdjacentHTML('afterbegin',ik('star'));$('#setBtn').innerHTML=lvlSVG();$('#defBtn').insertAdjacentHTML('afterbegin',ik('trophy'));
 document.body.style.background=Z.sky;document.querySelector('meta[name=theme-color]').content=Z.sky;
 document.body.dataset.tab=tab;
 document.addEventListener('pointerdown',e=>{

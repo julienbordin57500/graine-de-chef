@@ -1,5 +1,14 @@
 # Historique de Graine de Chef
 
+## 05/12/2026 — v6 : niveau de chef, étoiles de recettes, corbeaux, panier, café
+- Demande de Julien : continuer le jeu avec des mécaniques qui ont fait leurs preuves dans les grands jeux mobiles,
+  pour que chaque moment de la journée ait son intérêt et qu'on ait envie d'aller plus loin. Il a validé la mise en ligne.
+- Niveau de chef avec primes ; carnet de recettes (5 étoiles par plat, +10 % de prix chacune) ;
+  machines deux fois plus rapides aux niveaux 10, 25, 50, 100.
+- Matin : corbeaux à chasser, panier qui déclenche la récolte folle (×3). Nouveau défi « Chasse N corbeaux ».
+- Après-midi : série de « Parfait » qui donne des plats en plus. Soir : café sur les pièces (+50 % si on les touche vite).
+- Pas encore rééquilibré au joueur automatique : surveiller si l'argent monte trop vite.
+
 ## 05/12/2026 — v5 : marché du matin, pancartes, défis, coup de feu du soir
 - Demandes de Julien : bien distinguer les 3 moments avec une belle pancarte et son explication ; les achats seulement
   en début de journée (pas pendant la production) ; les nouvelles recettes aussi ; des défis pour gagner plus ;
