@@ -1,5 +1,19 @@
 # Historique de Graine de Chef
 
+## 05/12/2026 — v4 : tableau du matin, cuisine en scène, service à table, négociation au curseur
+- Demandes de Julien : avoir le temps de réfléchir à ses investissements, mettre en scène la cuisine et la salle,
+  rendre la mise en place plus ludique que tapoter, et ne plus « appuyer bêtement sur Servir ».
+  Il a choisi les 4 propositions recommandées.
+- **Tableau du matin** (sans chrono) : évènement du jour, 3 commandes du village (en choisir une, −2 de réputation si
+  pas livrée), affaire du jour à −30 %, 3 « bons placements » avec ce qu'ils rapportent par jour.
+- **Cuisine en scène** : un poste par recette, avec son commis animé ; mini-jeux couper / cuire / assembler.
+  Le « tapoter pour accélérer » est supprimé.
+- **Service à table** : salle vue d'en haut, clients qui s'assoient, plats à glisser depuis le passe, pièces à ramasser.
+  Tables : 3 au départ, jusqu'à 6.
+- **Négociation au curseur** : visage du client qui réagit, 3 essais (client négociateur et marchande du marché).
+- Testé : toutes les étapes dans le navigateur, cas limites, 12 journées simulées (Bistrot vers le jour 5,
+  Brasserie vers le jour 13). Sauvegarde passée en `v:4` : une partie en plein service rend les plats en stock.
+
 ## 05/12/2026 — musique retirée
 - Grésillement jugé horrible par Julien : la musique fabriquée en direct est coupée, en attendant sa playlist lofi.
 
