@@ -1,5 +1,5 @@
 STATUT : EN COURS
-DERNIÈRE ACTIVITÉ : 2026-12-06 00:49 (session en cours, ne pas lancer de 2e session avant 25 min sans activité)
+DERNIÈRE ACTIVITÉ : 2026-12-06 00:52 (session en cours, ne pas lancer de 2e session avant 25 min sans activité)
 
 > **Session de 3 h 45 : si la dernière activité ci-dessus date de moins de 25 minutes, la session du soir travaille encore. Arrête-toi sans rien toucher.**
 
@@ -56,7 +56,7 @@ Note de reprise. Une session programmée à 3 h 45 la lit et continue le travail
 - [x] E. Décoration de la salle
 - [x] F. Concours du dimanche
 - [ ] G. Animaux (léger)
-- [ ] H. Météo
+- [x] H. Météo
 - [ ] I. Carte du village
 
 ## Où j'en suis
@@ -66,6 +66,7 @@ Note de reprise. Une session programmée à 3 h 45 la lit et continue le travail
 - 00 h 40 : K fini et publié (service plein écran, le passe, sous-onglets Service / Carte / Aménager, clients pressés et indécis, bug des rectangles = dessins sans masque ; plus d'XP par récolte et par plat). Test : `WS=390,844 outils/tests/e2e.sh "t9k=1&demo=1" inject-v9.txt 9000`. Suite : D.
 - 00 h 46 : D + E finis et publiés : « Ma salle » (nom du resto sur les enseignes, nappes, murs, 14 objets avec petit bonus, dont 8 cadeaux de villageois) et demandes des villageois (histoire, délai 3 jours, cadeau unique). Vrai bug des rectangles trouvé : `.k-noel` / `.k-riche` mettaient un fond aux clients dans la salle. Test : `WS=390,844 e2e.sh "t9e=1&demo=1" inject-v9.txt 9000`. Suite : F (concours du dimanche) puis H (météo).
 - 00 h 49 : F fini et publié : concours du dimanche (vrai calendrier, `?dimanche=1` pour tester), 3 juges au service, 4 étoiles max chacun, médailles or 10 / argent 7 / bronze 4, accrochées au mur et listées dans la salle. Test : `WS=390,844 e2e.sh "t9f=1&demo=1&dimanche=1" inject-v9.txt 12000`. Suite : H (météo).
+- 00 h 52 : H fini et publié : météo du jour selon la saison (soleil, nuages, pluie, orage, brouillard, neige), au tableau du matin, calque animé derrière l'interface, son de pluie, tonnerre. Test : `WS=390,844 e2e.sh "t9h=1&demo=1" inject-v9.txt 9000`. Suite : I (carte du village) puis G.
 
 ## Comment travailler
 - Lire `CLAUDE.md` (repères dans `index.html`, chercher avec `grep`, ne pas tout relire).

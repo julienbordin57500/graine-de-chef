@@ -73,3 +73,6 @@ rep('font-size="19" fill="#FFF6E6">${PAL[S.palier].n}</text>','font-size="19" fi
 # --- v9 bloc F : concours du dimanche ---
 rep("look:{},own:{},req:null,","look:{},own:{},req:null,cnt:{last:'',on:null,med:{}},")
 rep("  if(v<0&&k==='normal'&&unl('defis')){","  if(JUDGE){k='juge';v=-1;JUDGE=0;}else if(v<0&&k==='normal'&&unl('defis')){")
+# --- v9 bloc H : météo ---
+rep("cnt:{last:'',on:null,med:{}},","cnt:{last:'',on:null,med:{}},wx:'soleil',")
+rep("'Rien de spécial au village aujourd\\'hui.'}</div></div></div>`;","'Rien de spécial au village aujourd\\'hui.'}</div></div></div>`+wxCard();")

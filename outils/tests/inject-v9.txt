@@ -3,6 +3,7 @@
 <script>
 (function(){const q=new URLSearchParams(location.search);let T=q.get('test');if(!T||!/^v9/.test(T))return;
 setTimeout(()=>{hideTalk(true);hideSign(true);closeSheet();
+  if(T==='v9-wx'){S.wx=q.get('wx')||'pluie';wxSync();setTimeout(()=>{hideSign(true);hideTalk(true);closeSheet();if(q.get('sheet'))setTimeout(sheetPlan,350);setTab('potager');},300);}
   if(T==='v9-jres'){S.cnt={last:'',on:{n:3,done:2,pts:7,list:[4,3]},med:{argent:1}};setTimeout(()=>{hideSign(true);hideTalk(true);S.cnt.on.done=3;S.cnt.on.pts=11;S.cnt.on.list=[4,3,4];judgeEnd();},300);}
   if(T==='v9-deco'||T==='v9-svcd'||T==='v9-req'){S.own={bougie:1,plante:1,ampoules:1,bouquet:1};S.look={nappe:'bleu',mur:'sauge',nom:'Chez Julien',centre:'bouquet',coin:'plante',plafond:'ampoules'};S.vil={0:9,1:4,3:2,6:16,7:5};S.lvl=12;
     if(T==='v9-req'){S.phase='plan';S.carte=['frites','pain'];S.unlockedRecipes.pain=true;S.inv.pain=3;S.req={v:7,d:'pain',q:6,until:S.day+1,reward:156};setTab('salle');setTimeout(()=>{hideSign(true);closeSheet();hideTalk(true);renderTab();update();},300);}
@@ -128,6 +129,20 @@ try{
   S.phase='plan';renderTab();ok('médaille dans la salle',!!$('.card.meds'));
   ok('médaille au mur',decoLayer().includes('302'));
   S.cnt.last='';S.phase='pause';S.next='soir';startPhase('soir');await W(100);closeSheet();hideSign(true);S.cnt.on.n=3;S.cnt.on.done=1;S.cnt.on.list=[3];S.cnt.on.pts=3;endPhase();ok('fin du service : concours compté',!S.cnt.on&&S.cnt.last===dayKey());
+}catch(e){log.push('ERR '+e.message+' @ '+(e.stack||'').split('\n')[1]);}
+setTimeout(()=>{document.title=log.join(' | ');},50);},500);})();
+(function(){if(!/t9h=1/.test(location.search))return;setTimeout(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const log=[];const ok=(n,c)=>log.push((c?'OK ':'FAIL ')+n);addEventListener('error',e=>log.push('WERR '+e.message));
+try{
+  S=fresh();BONC=null;S.seen=true;S.tutOff=true;S.day=1;ok('nouvelle partie au soleil',S.wx==='soleil');
+  S.day=5;const seen={};for(let i=0;i<300;i++){wxRoll();seen[S.wx]=1;}ok('météos tirées : '+Object.keys(seen).join(','),Object.keys(seen).length>=4);
+  S.wx='nuages';const r0=RIPE.rate(),s0=bon('svc'),t0=bon('tip');
+  S.wx='pluie';ok('pluie : repousse plus vite',Math.abs(RIPE.rate()/r0-1.35)<1e-9&&bon('svc')<s0);
+  S.wx='orage';ok('orage : pourboires',Math.abs(bon('tip')/t0-1.3)<1e-9);
+  S.wx='brouillard';S.phase='matin';let cr=0;const old=Snd.crow;Snd.crow=()=>cr++;crowSpawn();ok('brouillard : pas de corbeau',cr===0&&!crow);Snd.crow=old;
+  wxSync();ok('calque météo',$('#wx').className==='wx-brouillard');
+  S.wx='pluie';ok('son de pluie dehors',weatherAmb()==='pluie');
+  S.phase='plan';S.day=5;closeSheet();sheetPlan();await W(50);ok('météo au tableau du matin',!!$('#sheet .wxc')&&$('#sheet').textContent.includes('Météo : pluie'));
+  closeSheet();S.phase='pause';S.next='plan';S.day=6;startPhase('plan');await W(400);ok('nouveau jour : météo tirée',!!WX[S.wx]);
 }catch(e){log.push('ERR '+e.message+' @ '+(e.stack||'').split('\n')[1]);}
 setTimeout(()=>{document.title=log.join(' | ');},50);},500);})();
 </script>
