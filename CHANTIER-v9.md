@@ -25,9 +25,29 @@ Note de reprise. Une session programmée à 3 h 45 la lit et continue le travail
 9. **Météo** : pluie (parapluies, flaques, plus de soupes), grand soleil (terrasse pleine), orage, brouillard.
 10. **Carte du village** vue d'en haut, animée, on touche un lieu pour y aller.
 
+
+## Nouvelles demandes de Julien (00 h 30) — PRIORITAIRES, juste après A et B
+« Les menus avec les recettes, c'est hyper redondant. » Il faut que la prod soit divertissante :
+- **J. Récolte + cuisine dans le même moment** (plus long). Les recettes : pas de tâche obligatoire, juste lancer la prod,
+  on peut accélérer en tapotant. On choisit : récolter ou produire. Les mini-jeux peuvent partir.
+  Idée retenue : la journée = marché → « la production » (≈ 75 s : potager et cuisine ouverts en même temps, les commis cuisinent seuls,
+  une tape sur un poste accélère) → service du soir. Le moment « après-midi » disparaît.
+- **Récolte beaucoup trop forte** : plus de 200 patates le jour 1 en tapotant vite. Rééquilibrer. Idée retenue : chaque parcelle a
+  un nombre de légumes mûrs qui repoussent avec le temps (on ne peut pas tout vider en spammant).
+- **K. Service du soir en plein écran** : la salle prend tout l'écran, sans descendre pour régler la carte et les prix.
+  Sous-onglets (en haut ou en bas, à choisir au mieux) pour la carte et les prix.
+- **Un petit twist pour le service** : « juste tapoter les clients et ramasser les pourboires, c'est nul ». Idée retenue : le passe :
+  les plats prêts sont sur le comptoir en bas, chaque client montre son plat dans une bulle ; on touche le bon plat puis le bon client
+  (erreur = client mécontent), séries, clients pressés, groupes, critique.
+- **Bug** : parfois des clients ont des silhouettes / rectangles autour d'eux, derrière eux. Piste : l'ombre des dessins par masque
+  (`shdG`, masques `sm-…`) qui ne s'applique pas dans Safari sur les éléments animés → carré sombre. Corriger (enlever le masque
+  dans les clients et les bulles, ou partout).
+
 ## Ordre de travail (une publication sur `main` après chaque bloc testé)
 - [ ] A. Vraie appli (manifest.webmanifest, sw.js, icônes 192/512) + sauvegarde par code (Réglages)
 - [ ] B. Vrais bruitages (dossier `sons/`) + musique lofi (dossier `musique/`), crédits dans le carnet
+- [ ] J. Récolte + cuisine ensemble, récolte rééquilibrée
+- [ ] K. Service plein écran + le passe + bug des rectangles
 - [ ] C. Réglages complets + carnet de Mamie + option « Enchaîner »
 - [ ] D. Demandes des habitants
 - [ ] E. Décoration de la salle
