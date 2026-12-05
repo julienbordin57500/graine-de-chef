@@ -1,0 +1,7 @@
+/* ===== v9 : carte du village ===== */
+.vmap{display:block;width:100%;height:auto;margin:12px 0;border:3px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink)}
+.vmh{cursor:pointer}
+.vmh.unk{opacity:.8}
+.card.vmi .vl-h svg{width:16px;height:15px}
+.vmd{margin-top:8px;padding-top:8px;border-top:2px dashed rgba(46,34,25,.2)}
+.btn.vmb{margin:0 0 12px}

@@ -1,5 +1,5 @@
 STATUT : EN COURS
-DERNIÈRE ACTIVITÉ : 2026-12-06 00:52 (session en cours, ne pas lancer de 2e session avant 25 min sans activité)
+DERNIÈRE ACTIVITÉ : 2026-12-06 00:54 (session en cours, ne pas lancer de 2e session avant 25 min sans activité)
 
 > **Session de 3 h 45 : si la dernière activité ci-dessus date de moins de 25 minutes, la session du soir travaille encore. Arrête-toi sans rien toucher.**
 
@@ -57,7 +57,7 @@ Note de reprise. Une session programmée à 3 h 45 la lit et continue le travail
 - [x] F. Concours du dimanche
 - [ ] G. Animaux (léger)
 - [x] H. Météo
-- [ ] I. Carte du village
+- [x] I. Carte du village
 
 ## Où j'en suis
 (mis à jour à chaque étape)
@@ -67,6 +67,7 @@ Note de reprise. Une session programmée à 3 h 45 la lit et continue le travail
 - 00 h 46 : D + E finis et publiés : « Ma salle » (nom du resto sur les enseignes, nappes, murs, 14 objets avec petit bonus, dont 8 cadeaux de villageois) et demandes des villageois (histoire, délai 3 jours, cadeau unique). Vrai bug des rectangles trouvé : `.k-noel` / `.k-riche` mettaient un fond aux clients dans la salle. Test : `WS=390,844 e2e.sh "t9e=1&demo=1" inject-v9.txt 9000`. Suite : F (concours du dimanche) puis H (météo).
 - 00 h 49 : F fini et publié : concours du dimanche (vrai calendrier, `?dimanche=1` pour tester), 3 juges au service, 4 étoiles max chacun, médailles or 10 / argent 7 / bronze 4, accrochées au mur et listées dans la salle. Test : `WS=390,844 e2e.sh "t9f=1&demo=1&dimanche=1" inject-v9.txt 12000`. Suite : H (météo).
 - 00 h 52 : H fini et publié : météo du jour selon la saison (soleil, nuages, pluie, orage, brouillard, neige), au tableau du matin, calque animé derrière l'interface, son de pluie, tonnerre. Test : `WS=390,844 e2e.sh "t9h=1&demo=1" inject-v9.txt 9000`. Suite : I (carte du village) puis G.
+- 00 h 54 : I fini et publié : carte du village (Domaine → « Voir la carte du village »), 8 maisons, fiche de l'habitant, point rose = demande, météo du jour en coin. Test : `WS=390,844 e2e.sh "t9i=1&demo=1" inject-v9.txt 6000`. Suite : G (animaux légers).
 
 ## Comment travailler
 - Lire `CLAUDE.md` (repères dans `index.html`, chercher avec `grep`, ne pas tout relire).
