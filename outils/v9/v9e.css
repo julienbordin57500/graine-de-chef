@@ -1,0 +1,26 @@
+/* ===== v9 : Ma salle et demandes ===== */
+.hdc{pointer-events:none}
+.hcoin{position:absolute;left:1%;bottom:1%;width:17%;max-width:74px;aspect-ratio:1;z-index:1;pointer-events:none}
+.hcoin svg,.cpc svg,.dic svg{width:100%;height:100%;display:block}
+.cpc{position:absolute;left:3px;top:-15px;width:24px;height:24px;pointer-events:none}
+.hall.dprev{height:190px;margin:12px 0 4px;pointer-events:none}
+.dsw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dsw button{display:flex;align-items:center;gap:8px;padding:6px 8px;background:#fff;border:2.5px solid var(--ink);border-radius:14px;font:15px var(--fT);color:var(--ink);min-height:44px}
+.dsw button i{flex:none;width:26px;height:26px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center}
+.dsw button i svg{width:16px;height:16px}
+.dsw button.on{background:#C7EDAE;box-shadow:0 3px 0 var(--ink);transform:translateY(-2px)}
+.dname{display:flex;gap:8px}
+.dname input{flex:1;min-width:0;height:48px;padding:0 14px;border:3px solid var(--ink);border-radius:14px;background:#fff;font:18px var(--fT);color:var(--ink);outline:0}
+.dname .btn{min-height:48px}
+.dic{flex:none;width:52px;height:52px;padding:4px;border-radius:14px;background:#FBEED6;border:2.5px solid var(--ink)}
+.card.dsel{background:#E7F6DC}
+.card.dlock .dic{opacity:.45}
+.dgift{display:flex;align-items:center;gap:4px;font:14px var(--fT);color:#D9418C;white-space:nowrap}
+.dgift svg{width:22px;height:22px}
+.dbtn{margin:12px 0}
+.card.req{margin:0 0 14px;background:#FFF6E6}
+.rq-pic{flex:none;width:52px;height:64px;margin:-6px 0 -4px}
+.rq-pic svg{width:100%;height:100%}
+.rq-b{margin-top:10px;padding-top:10px;border-top:2px dashed rgba(46,34,25,.25)}
+.rq-b .dish{flex:none;width:44px;height:44px}
+.rq-b .dish svg{width:100%;height:100%}

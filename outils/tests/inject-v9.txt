@@ -1,8 +1,12 @@
 <style>*,*::before,*::after{transition:none!important}</style>
 <script>try{for(const k in Snd)if(typeof Snd[k]==="function")Snd[k]=()=>{};}catch(e){}</script>
 <script>
-(function(){const q=new URLSearchParams(location.search),T=q.get('test');if(!T||!/^v9/.test(T))return;
+(function(){const q=new URLSearchParams(location.search);let T=q.get('test');if(!T||!/^v9/.test(T))return;
 setTimeout(()=>{hideTalk(true);hideSign(true);closeSheet();
+  if(T==='v9-deco'||T==='v9-svcd'||T==='v9-req'){S.own={bougie:1,plante:1,ampoules:1,bouquet:1};S.look={nappe:'bleu',mur:'sauge',nom:'Chez Julien',centre:'bouquet',coin:'plante',plafond:'ampoules'};S.vil={0:9,1:4,3:2,6:16,7:5};S.lvl=12;
+    if(T==='v9-req'){S.phase='plan';S.carte=['frites','pain'];S.unlockedRecipes.pain=true;S.inv.pain=3;S.req={v:7,d:'pain',q:6,until:S.day+1,reward:156};setTab('salle');setTimeout(()=>{hideSign(true);closeSheet();hideTalk(true);renderTab();update();},300);}
+    else if(T==='v9-deco'){setTimeout(()=>{hideSign(true);hideTalk(true);sheetDeco();},300);}
+    else T='v9-svc';}
   if(T==='v9-svc'||T==='v9-carte'){S.seen=true;S.tutOff=true;S.lvl=12;S.day=6;S.palier=1;S.stats.sold=20;S.tables=5;S.carte=['frites','pain','omelette'];S.carte.forEach(d=>{S.inv[d]=24;S.unlockedRecipes[d]=true;S.prices[d]=.8;});S.phase='pause';S.next='soir';startPhase('soir');setTab('salle');
     setTimeout(()=>{hideSign(true);closeSheet();hideTalk(true);for(let i=0;i<14&&S.queue.filter(c=>c.st==='sit').length<4;i++){arrive();step(.02,true);}const q=S.queue.filter(c=>c.st==='sit');if(q[1])q[1].k='presse';if(q[2])q[2].k='indecis';S.combo=4;
       if(T==='v9-carte'){salleSub='carte';renderTab();}else{renderTab();PASS.d=q[0]?q[0].d:'frites';}hallSync();update();},300);}
@@ -86,6 +90,27 @@ try{
   const c2=S.queue.find(x=>x.st==='sit');if(c2){c2.k='indecis';c2.ch=0;c2.t=c2.max-3;const d0=c2.d;serviceStep(.01);ok('indécis change d\'avis',c2.ch===1&&c2.d!==d0);}else ok('indécis (pas de client)',false);
   S.carte=['frites'];renderTab();await W(50);const c3=S.queue.find(x=>x.st==='sit');if(c3){c3.d='frites';hallSync();const r3=custEl(c3).getBoundingClientRect();const s0=S.today.served;hallTap({clientX:r3.left+r3.width/2,clientY:r3.top+r3.height/2});ok('un seul plat : on touche le client',S.today.served>s0);}
   S.phase='plan';renderPhase();renderTab();ok('hors service : barre revenue',!document.body.classList.contains('svcfull'));
+}catch(e){log.push('ERR '+e.message+' @ '+(e.stack||'').split('\n')[1]);}
+setTimeout(()=>{document.title=log.join(' | ');},50);},500);})();
+(function(){if(!/t9e=1/.test(location.search))return;setTimeout(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const log=[];const ok=(n,c)=>log.push((c?'OK ':'FAIL ')+n);addEventListener('error',e=>log.push('WERR '+e.message));
+try{
+  S=fresh();BONC=null;S.seen=true;S.tutOff=true;S.lvl=12;S.day=6;S.palier=1;S.money=5000;S.vil={7:5,2:3};S.phase='plan';closeSheet();hideSign(true);tab='salle';renderAll();
+  ok('nouvelle partie : déco vide',S.look&&S.own&&S.req===null);
+  const t0=bon('tip');ACT9.deco();ok('fenêtre Ma salle',!!$('#sheet .dprev'));
+  ACT9.dbuy('ampoules');ok('achat guirlande',S.own.ampoules&&S.look.plafond==='ampoules'&&S.money===3500);
+  ok('bonus pourboires '+bon('tip').toFixed(2),Math.abs(bon('tip')/t0-1.05)<1e-9);
+  ACT9.dbuy('bouquet');ok('cadeau pas à vendre',!S.own.bouquet);
+  ACT9.duse('ampoules');ok('ranger',S.look.plafond===''&&Math.abs(bon('tip')-t0)<1e-9);ACT9.duse('ampoules');
+  ACT9.dlook('nappe:vert');ok('nappe verte',S.look.nappe==='vert'&&tableSVG().includes('url(#ging)'));
+  $('#dnom').value='  Chez <b>Jean</b>  ';ACT9.dnom();ok('nom échappé',S.look.nom==='Chez <b>Jean</b>'&&hallBG().includes('Chez &lt;b&gt;Jean&lt;/b&gt;'));
+  closeSheet();await W(350);
+  let n=0;while(!S.req&&n++<60)reqRoll();ok('une demande arrive',!!S.req&&(S.req.v===7||S.req.v===2));
+  setTab('salle');renderTab();ok('carte de demande',!!$('.card.req'));
+  const r=S.req,m0=S.money;S.inv[r.d]=r.q+1;update();ok('bouton donner actif',!$('[data-act="reqGive"]').disabled);
+  ACT9.reqGive();ok('livrée : argent et cadeau',S.money===m0+r.reward&&S.own[GIFT[r.v]]&&S.req===null&&S.inv[r.d]===1);
+  ok('fenêtre merci',!!$('#sheet [data-act^="dgiftUse"]'));ACT9.dgiftUse(GIFT[r.v]);ok('cadeau posé',S.look[DECO[GIFT[r.v]].s]===GIFT[r.v]);
+  S.req={v:2,d:'frites',q:5,until:S.day-1,reward:10};reqRoll();ok('demande expirée',!S.req||S.req.until>=S.day);
+  const sv=JSON.stringify(S);ok('sauvegarde',JSON.parse(sv).look.nom==='Chez <b>Jean</b>');
 }catch(e){log.push('ERR '+e.message+' @ '+(e.stack||'').split('\n')[1]);}
 setTimeout(()=>{document.title=log.join(' | ');},50);},500);})();
 </script>

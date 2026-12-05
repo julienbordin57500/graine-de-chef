@@ -10,8 +10,8 @@ function boardHTML(){let h=`<div class="board"><div class="bt">La carte<small>${
   if(!S.carte.length)h+=`<p class="bs" style="text-align:center;margin:12px 0">Ta carte est vide : les clients repartent sans rien.</p>`;
   if(S.carte.length<slots())h+=`<button class="addb" data-act="carteAdd" data-can="add">${li('plus')}Ajouter un plat</button>`;
   return h+`</div>`;}
-function hallHTML(){return `<div class="hall go">${hallBG()}`+SEATP.map(([x,y],i)=>`<div class="chr${i<nSeats()?'':' off'}" style="left:${x}%;top:${y}%">${chairSVG()}</div>`).join('')+
-  SEATP.map(([x,y],i)=>`<div class="tbl${i<nSeats()?'':' off'}" data-seat="${i}" style="left:${x}%;top:${y}%">${tableSVG()}<div class="plate"></div><svg class="hands" viewBox="0 0 92 50" aria-hidden="true"></svg><button class="coins" data-coin="${i}" aria-label="Ramasser les pièces"></button></div>`).join('')+`</div>`;}
+function hallHTML(){return `<div class="hall go">${hallBG()}${decoLayer()}`+SEATP.map(([x,y],i)=>`<div class="chr${i<nSeats()?'':' off'}" style="left:${x}%;top:${y}%">${chairSVG()}</div>`).join('')+
+  SEATP.map(([x,y],i)=>`<div class="tbl${i<nSeats()?'':' off'}" data-seat="${i}" style="left:${x}%;top:${y}%">${tableSVG()}${centreArt()}<div class="plate"></div><svg class="hands" viewBox="0 0 92 50" aria-hidden="true"></svg><button class="coins" data-coin="${i}" aria-label="Ramasser les pièces"></button></div>`).join('')+`</div>`;}
 function passHTML(){const ds=S.carte;if(ds.length===1)PASS.d=ds[0];if(PASS.d&&!ds.includes(PASS.d))PASS.d=null;
   return `<div class="pass2"><div class="p2h"><span class="p2t o2">Le passe</span><span class="p2s">${ds.length>1?'Touche un plat, puis le client qui le veut':'Touche un client assis pour le servir'}</span></div><div class="p2k">`+
     ds.map(d=>`<button class="tok2${PASS.d===d?' sel':''}" data-act="pick:${d}" data-dish="${d}" aria-label="${REC[d].n}">${artF(d)}<b data-u="tok:${d}"></b></button>`).join('')+`</div></div>`;}
@@ -21,7 +21,7 @@ function salleView(){const svc=S.phase==='soir';if(salleSub==='amen'&&!shopOpen(
   if(svc){if(S.night){const N=NIGHTS[S.night.k];h+=`<div class="nban" style="--nc:${N.c}">${ik(N.ic)}<span data-u="night"></span></div>`;}
     h+=`<div class="svc2"><span class="o2" data-u="cpm"></span><span class="chipx" data-u="combo"></span><span class="chipx rush" data-u="rush"></span><div class="fv"><i data-bar="fever"></i></div></div>`;
     return h+hallHTML()+passHTML();}
-  return h+title(PAL[S.palier].n,`<p class="cpm o2" data-u="cpm"></p>`)+goalBar()+`<div class="frame"><div class="scene">${sceneSVG()}</div></div>`+
+  return h+title(restoName(S.palier),`<p class="cpm o2" data-u="cpm"></p>`)+goalBar()+`<div class="frame"><div class="scene">${sceneSVG()}</div></div>`+
     pill(S.carte.length?'Les clients arrivent pendant le service du soir. La carte et les prix se règlent dans « La carte ».':'Ajoute au moins un plat à ta carte, dans « La carte ».')+orderCard()+(shopOpen()?'':shopPill());}
 VIEWS.salle=salleView;
 function svcSync(){document.body.classList.toggle('svcfull',S.phase==='soir'&&tab==='salle'&&salleSub==='salle');}

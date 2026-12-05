@@ -22,3 +22,5 @@ body.svcfull .hall{flex:1;height:auto;min-height:260px;margin-top:6px}
 .cust.pick .bub{background:#FFE07A;transform:scale(1.15)}
 .cust.pick .cs{transform:translateY(-4px)}
 body.svcfull .nban{margin-bottom:6px}
+/* Bug des rectangles : le fond coloré des fiches « Généreux » et « Paie triple » s'appliquait aussi aux clients dans la salle */
+.cust.k-noel,.cust.k-riche{background:none}

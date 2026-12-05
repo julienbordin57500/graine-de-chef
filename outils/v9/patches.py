@@ -59,3 +59,14 @@ rep("    if(price>max){S.rep=Math.max(0,S.rep-.2);visitor('Trop cher',k);return;
 rep(".cust.mad .cs{filter:saturate(.5)}",".cust.mad .cs{opacity:.82}")
 # --- v9 : la récolte est plus rare, chaque tape rapporte plus d'expérience ---
 rep("S.today.harvest+=a;Snd.pop();gainXP(.25);","S.today.harvest+=a;Snd.pop();gainXP(.6);")
+# --- v9 blocs D + E : Ma salle (nom, nappes, murs, objets) et demandes des villageois ---
+rep("pwa:0,ripe:{},","pwa:0,ripe:{},look:{},own:{},req:null,")
+rep("return BONC[k]||1;};","return (BONC[k]||1)*decoB(k);};")
+rep("gc=p===0?'#E5483B':P.trim","gc=lookN()||(p===0?'#E5483B':P.trim)")
+rep("const g=c&&p<2,sk=g?'url(#ging)'","const g=(c&&p<2)||!!lookN(),sk=g?'url(#ging)'")
+rep("if(p===0&&!c)s+=`<path d=\"M46 24v18\"","if(p===0&&!c&&!lookN())s+=`<path d=\"M46 24v18\"")
+rep('height="92" fill="${P.wall}"','height="92" fill="${lookW()||P.wall}"')
+rep('font-size="12" fill="#FFF6E6">${PAL[p].n}</text>','font-size="12" fill="#FFF6E6">${restoName(p)}</text>')
+rep("fill=\"${p===3?'#F2D27A':'#FFF6E6'}\">${PAL[p].n}</text>","fill=\"${p===3?'#F2D27A':'#FFF6E6'}\">${restoName(p)}</text>")
+rep('font-size="17" fill="#FFF6E6">${PAL[S.palier].n}</text>','font-size="17" fill="#FFF6E6">${restoName(S.palier)}</text>')
+rep('font-size="19" fill="#FFF6E6">${PAL[S.palier].n}</text>','font-size="19" fill="#FFF6E6">${restoName(S.palier)}</text>')

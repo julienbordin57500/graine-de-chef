@@ -741,6 +741,34 @@ body.svcfull .hall{flex:1;height:auto;min-height:260px;margin-top:6px}
 .cust.pick .bub{background:#FFE07A;transform:scale(1.15)}
 .cust.pick .cs{transform:translateY(-4px)}
 body.svcfull .nban{margin-bottom:6px}
+/* Bug des rectangles : le fond coloré des fiches « Généreux » et « Paie triple » s'appliquait aussi aux clients dans la salle */
+.cust.k-noel,.cust.k-riche{background:none}
+/* ===== v9 : Ma salle et demandes ===== */
+.hdc{pointer-events:none}
+.hcoin{position:absolute;left:1%;bottom:1%;width:17%;max-width:74px;aspect-ratio:1;z-index:1;pointer-events:none}
+.hcoin svg,.cpc svg,.dic svg{width:100%;height:100%;display:block}
+.cpc{position:absolute;left:3px;top:-15px;width:24px;height:24px;pointer-events:none}
+.hall.dprev{height:190px;margin:12px 0 4px;pointer-events:none}
+.dsw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dsw button{display:flex;align-items:center;gap:8px;padding:6px 8px;background:#fff;border:2.5px solid var(--ink);border-radius:14px;font:15px var(--fT);color:var(--ink);min-height:44px}
+.dsw button i{flex:none;width:26px;height:26px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center}
+.dsw button i svg{width:16px;height:16px}
+.dsw button.on{background:#C7EDAE;box-shadow:0 3px 0 var(--ink);transform:translateY(-2px)}
+.dname{display:flex;gap:8px}
+.dname input{flex:1;min-width:0;height:48px;padding:0 14px;border:3px solid var(--ink);border-radius:14px;background:#fff;font:18px var(--fT);color:var(--ink);outline:0}
+.dname .btn{min-height:48px}
+.dic{flex:none;width:52px;height:52px;padding:4px;border-radius:14px;background:#FBEED6;border:2.5px solid var(--ink)}
+.card.dsel{background:#E7F6DC}
+.card.dlock .dic{opacity:.45}
+.dgift{display:flex;align-items:center;gap:4px;font:14px var(--fT);color:#D9418C;white-space:nowrap}
+.dgift svg{width:22px;height:22px}
+.dbtn{margin:12px 0}
+.card.req{margin:0 0 14px;background:#FFF6E6}
+.rq-pic{flex:none;width:52px;height:64px;margin:-6px 0 -4px}
+.rq-pic svg{width:100%;height:100%}
+.rq-b{margin-top:10px;padding-top:10px;border-top:2px dashed rgba(46,34,25,.25)}
+.rq-b .dish{flex:none;width:44px;height:44px}
+.rq-b .dish svg{width:100%;height:100%}
 </style>
 </head>
 <body data-tab="potager">
@@ -1254,7 +1282,7 @@ function sceneSVG(){
   for(let i=0;i<14;i++){const c=i%2?'#FFF6E6':P.trim,x=i*30-15;s+=`<path d="M${x} 0H${x+30}V24A15 12 0 0 1 ${x} 24Z" fill="${c}"/>`;}
   s+=`<path d="M-15 24${Array.from({length:14},(_,i)=>`A15 12 0 0 0 ${i*30+15} 24`).join('')}" fill="none" stroke="${O}" stroke-width="2.5"/>`;
   if(S.deco>=4)[96,374].forEach(x=>s+=`<path d="M${x} 30V44" stroke="${O}" stroke-width="2"/><path d="M${x-10} 54Q${x} 38 ${x+10} 54Z" fill="${P.trim}" ${OL}/>`);
-  s+=`<rect x="120" y="40" width="150" height="32" rx="10" fill="#2E2219" ${OL}/><text x="195" y="62" text-anchor="middle" font-family="Lilita One,ui-rounded,sans-serif" font-size="17" fill="#FFF6E6">${PAL[S.palier].n}</text>`;
+  s+=`<rect x="120" y="40" width="150" height="32" rx="10" fill="#2E2219" ${OL}/><text x="195" y="62" text-anchor="middle" font-family="Lilita One,ui-rounded,sans-serif" font-size="17" fill="#FFF6E6">${restoName(S.palier)}</text>`;
   if(w)s+=SNOWT(122,40,146);
   if(S.palier===3)[106,284].forEach(x=>s+=`<path transform="translate(${x-12} 44) scale(.375)" d="M32 6l7.6 15.4 17 2.5-12.3 12 2.9 16.9L32 44.8 16.8 52.8l2.9-16.9L7.4 23.9l17-2.5z" fill="#F7B32F" stroke="${O}" stroke-width="5"/>`);
   const plant=x=>`<path d="M${x-9} 160L${x-7} 146H${x+7}L${x+9} 160Z" fill="#C9653A" ${OL}/><path d="M${x} 146C${x-14} 138 ${x-10} 122 ${x} 128C${x+10} 120 ${x+14} 136 ${x} 146Z" fill="#4E9F3D" ${OL}/>`;
@@ -1278,7 +1306,7 @@ function fresh(){
     machines:{},commis:{},cook:{},boost:{},carte:['frites'],tools:0,tables:0,deco:0,vitrine:0,serveur:0,
     day:1,phase:'pause',next:'matin',pt:0,queue:[],coins:[],qNo:1,offer:null,combo:0,rush:0,svT:0,acc:0,
     ev:null,orders:[],order:null,deal:null,yday:{dish:0,served:0,harvest:0,cooked:0},today:newToday(0),
-    stats:{harvest:0,cooked:0,sold:0,earnRun:0,earnAll:0,customers:0,prest:0,best:0,days:0},music:false,sound:true,seen:false,opt:{mus:6,sfx:8,amb:5,fast:false,scn:true,calm:false,big:false},pwa:0,ripe:{},last:Date.now()};
+    stats:{harvest:0,cooked:0,sold:0,earnRun:0,earnAll:0,customers:0,prest:0,best:0,days:0},music:false,sound:true,seen:false,opt:{mus:6,sfx:8,amb:5,fast:false,scn:true,calm:false,big:false},pwa:0,ripe:{},look:{},own:{},req:null,last:Date.now()};
 }
 function load(){
   const d=fresh();
@@ -1389,7 +1417,7 @@ const RENO=[
 const BONT={harv:'Récolte',mach:'Machines',price:'Prix des plats',pat:'Patience des clients',tip:'Pourboires',svc:'Clients du soir',cook:'Vitesse des commis'};
 const bonTxt=x=>`${BONT[x.b]} +${Math.round(x.v*100)}${NB}%`;
 let BONC=null;
-const bon=k=>{if(!BONC){BONC={};RENO.forEach((c,i)=>c.it.forEach((x,j)=>{if(S.reno[i+'-'+j])BONC[x.b]=(BONC[x.b]||1)*(1+x.v);}));}return BONC[k]||1;};
+const bon=k=>{if(!BONC){BONC={};RENO.forEach((c,i)=>c.it.forEach((x,j)=>{if(S.reno[i+'-'+j])BONC[x.b]=(BONC[x.b]||1)*(1+x.v);}));}return (BONC[k]||1)*decoB(k);};
 const chapDone=i=>RENO[i].it.every((x,j)=>S.reno[i+'-'+j]);
 const curChap=()=>{let i=0;while(i<RENO.length&&chapDone(i))i++;return i;};
 const chapOpen=i=>i<RENO.length&&S.lvl>=RENO[i].lv&&(i===0||chapDone(i-1));
@@ -1946,7 +1974,7 @@ function palierCard(){
 /* La salle du soir, vue d'en haut : tables, porte, passe */
 const SEATP=[[38,41],[78,41],[38,64],[78,64],[38,87],[78,87]],DOORP=[[10,33],[10,52]],ENTRY=[10,21];
 function hallBG(){
-  const p=S.palier,P=SCN[p],win='#3A4677',w=SEASON==='hiver',ff='font-family="Lilita One,ui-rounded,sans-serif"',gc=p===0?'#E5483B':P.trim;
+  const p=S.palier,P=SCN[p],win='#3A4677',w=SEASON==='hiver',ff='font-family="Lilita One,ui-rounded,sans-serif"',gc=lookN()||(p===0?'#E5483B':P.trim);
   const gp=(id,o)=>`<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#FFF6E6"/><rect width="4" height="8" fill="${gc}" opacity="${o}"/><rect width="8" height="4" fill="${gc}" opacity="${o}"/></pattern>`;
   let s=`<svg class="hb" viewBox="0 0 390 430" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs>${gp('ging',.5)}${gp('gingL',.18)}</defs>`;
   /* Sol : pavés de terrasse pour le food truck, parquet ailleurs (poncé ou usé selon le domaine) */
@@ -1966,11 +1994,11 @@ function hallBG(){
     s+=`<g transform="translate(156 6)"><path d="M6 22Q6 4 24 4H208Q224 4 224 22V90H6Z" fill="${P.trim}" ${OL3}/><rect x="6" y="68" width="218" height="10" fill="#FFF6E6"/><path d="M6 68H224M6 78H224" stroke="${O}" stroke-width="2"/>`+
       `<rect x="38" y="26" width="146" height="36" rx="4" fill="#FFE07A" ${OL}/><path d="M46 34h26M46 42h20" stroke="#C98A10" stroke-width="3" stroke-linecap="round"/><rect x="118" y="32" width="20" height="18" rx="3" fill="#C9D2D8" ${OL}/><path d="M114 32h28" stroke="${O}" stroke-width="3" stroke-linecap="round"/><circle cx="160" cy="40" r="7" fill="#F6C9A0" ${OL}/><path d="M152 36q8-12 16 0z" fill="#fff" ${OL}/>`+
       `<path d="M30 26H192L200 12H22Z" fill="#FFF6E6" ${OL}/>`+[0,1,2,3,4,5,6,7,8].map(i=>i%2?'':`<path d="M${30+i*18} 26L${22+i*19.8} 12H${41.8+i*19.8}L${48+i*18} 26Z" fill="${P.trim}"/>`).join('')+`<path d="M30 26H192L200 12H22Z" fill="none" ${OL}/>`+
-      `<rect x="30" y="60" width="162" height="7" rx="2" fill="#B97A3F" ${OL}/><rect x="56" y="-4" width="118" height="17" rx="5" fill="#2E2219" ${OL}/><text x="115" y="9" text-anchor="middle" ${ff} font-size="12" fill="#FFF6E6">${PAL[p].n}</text>`+
+      `<rect x="30" y="60" width="162" height="7" rx="2" fill="#B97A3F" ${OL}/><rect x="56" y="-4" width="118" height="17" rx="5" fill="#2E2219" ${OL}/><text x="115" y="9" text-anchor="middle" ${ff} font-size="12" fill="#FFF6E6">${restoName(p)}</text>`+
       (rn('1-3')?`<text x="115" y="76.5" text-anchor="middle" ${ff} font-size="8.5" fill="${O}">Chez Odette</text>`:'')+`<svg x="190" y="28" width="30" height="30" viewBox="0 0 64 64">${LOGO}</svg><circle cx="44" cy="90" r="9" fill="#2E2219" ${OL}/><circle cx="186" cy="90" r="9" fill="#2E2219" ${OL}/></g>`;
     s+=`<g transform="translate(24 40)"><path d="M6 54L14 6H34L42 54" fill="none" stroke="${O}" stroke-width="6" stroke-linecap="round"/><path d="M6 54L14 6H34L42 54" fill="none" stroke="#8A5634" stroke-width="3" stroke-linecap="round"/><rect x="11" y="10" width="26" height="22" rx="3" fill="#2F3A34" ${OL}/><text x="24" y="24.5" text-anchor="middle" ${ff} font-size="6.4" fill="#7FD06A">OUVERT</text></g>`;
   }else{
-    s+=`<rect width="390" height="92" fill="${P.wall}"/>`;
+    s+=`<rect width="390" height="92" fill="${lookW()||P.wall}"/>`;
     if(p===1){s+=`<rect y="62" width="390" height="26" fill="${O}" opacity=".08"/>`;for(let x=4;x<390;x+=42)s+=`<rect x="${x}" y="67" width="34" height="15" rx="2" fill="none" stroke="${O}" stroke-opacity=".16" stroke-width="2"/>`;}
     else{s+=`<rect y="58" width="390" height="30" fill="${p===2?'#7A4A2A':'#232B3D'}"/>`;for(let x=6;x<390;x+=48)s+=`<rect x="${x}" y="63" width="40" height="20" rx="2" fill="none" stroke="${p===2?'#5A3420':'#C9A04A'}" stroke-width="2"/>`;}
     s+=`<rect y="86" width="390" height="8" fill="${P.trim}" ${OL}/>`;
@@ -1989,7 +2017,7 @@ function hallBG(){
     s+=`<path d="M81 28H94Q89 52 92 80H82Q84 52 81 28ZM175 28H162Q167 52 164 80H174Q172 52 175 28Z" fill="${P.trim}" ${OL}/><path d="M78 27H178" stroke="${O}" stroke-width="3" stroke-linecap="round"/><circle cx="78" cy="27" r="3" fill="${O}"/><circle cx="178" cy="27" r="3" fill="${O}"/>`;
     if(S.deco>=1&&p===1)['#E5483B','#F7B32F','#D9418C','#F7B32F','#E5483B'].forEach((c,i)=>s+=`<circle cx="${96+i*16}" cy="80" r="5" fill="${c}" ${OL}/>`);
     /* Enseigne et logo */
-    s+=`<rect x="192" y="32" width="146" height="30" rx="9" fill="${p===3?'#232B3D':'#2E2219'}" ${OL}/>`+(p===3?`<rect x="196" y="36" width="138" height="22" rx="6" fill="none" stroke="#C9A04A" stroke-width="1.5"/>`:'')+`<text x="265" y="53" text-anchor="middle" ${ff} font-size="16" fill="${p===3?'#F2D27A':'#FFF6E6'}">${PAL[p].n}</text>`;
+    s+=`<rect x="192" y="32" width="146" height="30" rx="9" fill="${p===3?'#232B3D':'#2E2219'}" ${OL}/>`+(p===3?`<rect x="196" y="36" width="138" height="22" rx="6" fill="none" stroke="#C9A04A" stroke-width="1.5"/>`:'')+`<text x="265" y="53" text-anchor="middle" ${ff} font-size="16" fill="${p===3?'#F2D27A':'#FFF6E6'}">${restoName(p)}</text>`;
     if(w)s+=SNOWT(194,32,142);
     if(rn('1-3'))s+=`<path d="M238 62v6M292 62v6" stroke="${O}" stroke-width="1.5"/><rect x="226" y="67" width="78" height="17" rx="4" fill="#8A5634" ${OL}/><text x="265" y="79.5" text-anchor="middle" ${ff} font-size="10" fill="#FFF6E6">Chez Odette</text>`;
     s+=`<svg x="344" y="28" width="40" height="40" viewBox="0 0 64 64">${LOGO}</svg>`;
@@ -2015,8 +2043,8 @@ function hallBG(){
 }
 /* Tables et chaises : une allure par palier, nappes à carreaux après la rénovation */
 const tableSVG=()=>{const p=S.palier,c=rn('1-2'),P=SCN[p];let s=`<svg viewBox="0 0 92 50" aria-hidden="true"><ellipse cx="46" cy="45" rx="34" ry="4.5" fill="#000" opacity=".13"/>`;
-  if(p===0&&!c)s+=`<path d="M46 24v18" stroke="${O}" stroke-width="6"/><path d="M46 24v18" stroke="#8A5634" stroke-width="3"/><ellipse cx="46" cy="19" rx="41" ry="11" fill="#B97A3F" ${OL}/><ellipse cx="46" cy="16" rx="41" ry="11" fill="#D9A066" ${OL}/><path d="M17 10Q46 5 75 10M8 16H84M17 22Q46 27 75 22" stroke="#B97A3F" stroke-width="1.5" fill="none"/>`;
-  else{const g=c&&p<2,sk=g?'url(#ging)':p===3?'#FFFFFF':'#FFF6E6',tp=g?'url(#gingL)':'#FFFDF8';
+  if(p===0&&!c&&!lookN())s+=`<path d="M46 24v18" stroke="${O}" stroke-width="6"/><path d="M46 24v18" stroke="#8A5634" stroke-width="3"/><ellipse cx="46" cy="19" rx="41" ry="11" fill="#B97A3F" ${OL}/><ellipse cx="46" cy="16" rx="41" ry="11" fill="#D9A066" ${OL}/><path d="M17 10Q46 5 75 10M8 16H84M17 22Q46 27 75 22" stroke="#B97A3F" stroke-width="1.5" fill="none"/>`;
+  else{const g=(c&&p<2)||!!lookN(),sk=g?'url(#ging)':p===3?'#FFFFFF':'#FFF6E6',tp=g?'url(#gingL)':'#FFFDF8';
     s+=`<path d="M5 16v14q10 8 20 2 10 7 21 0 11 7 21 0 10 6 20-2V16z" fill="${sk}" ${OL}/><ellipse cx="46" cy="16" rx="41" ry="11" fill="${tp}" ${OL}/>`+(p>=2?`<path d="M5.5 24q10 8 20 2 10 7 21 0 11 7 21 0 10 6 20-2" fill="none" stroke="${p===3?'#C9A04A':P.trim}" stroke-width="2"/>`:'');}
   s+=`<ellipse cx="46" cy="15.5" rx="15" ry="6" fill="#fff" stroke="${O}" stroke-opacity=".35" stroke-width="1.5"/><path d="M26.5 11.5l-1.2 8M65.5 11.5l1.2 8" stroke="#8A97A0" stroke-width="1.8" stroke-linecap="round"/>`;
   if(p===3)s+=`<path d="M15 14V6" stroke="#4E9F3D" stroke-width="1.6"/><path d="M12.5 15h5l-.8-4h-3.4z" fill="#CFE8F5" stroke="${O}" stroke-width="1.2"/><circle cx="15" cy="5" r="2.6" fill="#E5483B" stroke="${O}" stroke-width="1.2"/>`;
@@ -2312,7 +2340,7 @@ const SCENES={
     `<rect x="-6" y="520" width="402" height="330" fill="${P.wall}" ${OL3}/><rect x="-6" y="520" width="402" height="16" fill="${P.trim}" ${OL3}/>`+
     `<path d="M-6 552Q60 590 130 556Q195 590 260 556Q330 590 396 552" fill="none" stroke="${O}" stroke-width="2"/>`+[[22,566],[64,578],[106,566],[150,568],[195,575],[240,568],[284,566],[326,578],[368,566]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#8E8676" ${OL}/><circle class="s-lp" cx="${x}" cy="${y}" r="9" fill="#FFD25E" ${OL}/>`).join('')+
     `<rect x="24" y="620" width="96" height="84" rx="10" fill="#3A4677" ${OL3}/><rect class="s-win" x="27" y="623" width="90" height="78" rx="8" fill="#FFD25E"/><path d="M72 620v84M24 662h96" stroke="${O}" stroke-width="3"/><rect x="270" y="620" width="96" height="84" rx="10" fill="#3A4677" ${OL3}/><rect class="s-win" x="273" y="623" width="90" height="78" rx="8" fill="#FFD25E"/><path d="M318 620v84M270 662h96" stroke="${O}" stroke-width="3"/>`+
-    `<path d="M146 860V676Q146 640 195 640Q244 640 244 676V860Z" fill="${P.door}" ${OL3}/><circle cx="230" cy="760" r="4" fill="${O}"/><rect x="128" y="596" width="134" height="34" rx="9" fill="#2E2219" ${OL}/><text x="195" y="620" text-anchor="middle" font-family="Lilita One,ui-rounded,sans-serif" font-size="19" fill="#FFF6E6">${PAL[S.palier].n}</text>`+
+    `<path d="M146 860V676Q146 640 195 640Q244 640 244 676V860Z" fill="${P.door}" ${OL3}/><circle cx="230" cy="760" r="4" fill="${O}"/><rect x="128" y="596" width="134" height="34" rx="9" fill="#2E2219" ${OL}/><text x="195" y="620" text-anchor="middle" font-family="Lilita One,ui-rounded,sans-serif" font-size="19" fill="#FFF6E6">${restoName(S.palier)}</text>`+
     `<path d="M180 668L195 656L210 668" fill="none" stroke="${O}" stroke-width="2"/><g class="s-f" style="transform-origin:195px 668px"><rect x="163" y="668" width="64" height="26" rx="4" fill="#E5483B" ${OL}/><text x="195" y="687" text-anchor="middle" font-family="Lilita One,ui-rounded,sans-serif" font-size="14" fill="#fff">FERMÉ</text></g><g class="s-o" style="transform-origin:195px 668px"><rect x="163" y="668" width="64" height="26" rx="4" fill="#FFF6E6" ${OL}/><text x="195" y="687" text-anchor="middle" font-family="Lilita One,ui-rounded,sans-serif" font-size="14" fill="#3A7A2C">OUVERT</text></g></svg>`;}
 };
 const NOSCN=/test=e2e/.test(location.search);
@@ -3088,8 +3116,8 @@ function boardHTML(){let h=`<div class="board"><div class="bt">La carte<small>${
   if(!S.carte.length)h+=`<p class="bs" style="text-align:center;margin:12px 0">Ta carte est vide : les clients repartent sans rien.</p>`;
   if(S.carte.length<slots())h+=`<button class="addb" data-act="carteAdd" data-can="add">${li('plus')}Ajouter un plat</button>`;
   return h+`</div>`;}
-function hallHTML(){return `<div class="hall go">${hallBG()}`+SEATP.map(([x,y],i)=>`<div class="chr${i<nSeats()?'':' off'}" style="left:${x}%;top:${y}%">${chairSVG()}</div>`).join('')+
-  SEATP.map(([x,y],i)=>`<div class="tbl${i<nSeats()?'':' off'}" data-seat="${i}" style="left:${x}%;top:${y}%">${tableSVG()}<div class="plate"></div><svg class="hands" viewBox="0 0 92 50" aria-hidden="true"></svg><button class="coins" data-coin="${i}" aria-label="Ramasser les pièces"></button></div>`).join('')+`</div>`;}
+function hallHTML(){return `<div class="hall go">${hallBG()}${decoLayer()}`+SEATP.map(([x,y],i)=>`<div class="chr${i<nSeats()?'':' off'}" style="left:${x}%;top:${y}%">${chairSVG()}</div>`).join('')+
+  SEATP.map(([x,y],i)=>`<div class="tbl${i<nSeats()?'':' off'}" data-seat="${i}" style="left:${x}%;top:${y}%">${tableSVG()}${centreArt()}<div class="plate"></div><svg class="hands" viewBox="0 0 92 50" aria-hidden="true"></svg><button class="coins" data-coin="${i}" aria-label="Ramasser les pièces"></button></div>`).join('')+`</div>`;}
 function passHTML(){const ds=S.carte;if(ds.length===1)PASS.d=ds[0];if(PASS.d&&!ds.includes(PASS.d))PASS.d=null;
   return `<div class="pass2"><div class="p2h"><span class="p2t o2">Le passe</span><span class="p2s">${ds.length>1?'Touche un plat, puis le client qui le veut':'Touche un client assis pour le servir'}</span></div><div class="p2k">`+
     ds.map(d=>`<button class="tok2${PASS.d===d?' sel':''}" data-act="pick:${d}" data-dish="${d}" aria-label="${REC[d].n}">${artF(d)}<b data-u="tok:${d}"></b></button>`).join('')+`</div></div>`;}
@@ -3099,7 +3127,7 @@ function salleView(){const svc=S.phase==='soir';if(salleSub==='amen'&&!shopOpen(
   if(svc){if(S.night){const N=NIGHTS[S.night.k];h+=`<div class="nban" style="--nc:${N.c}">${ik(N.ic)}<span data-u="night"></span></div>`;}
     h+=`<div class="svc2"><span class="o2" data-u="cpm"></span><span class="chipx" data-u="combo"></span><span class="chipx rush" data-u="rush"></span><div class="fv"><i data-bar="fever"></i></div></div>`;
     return h+hallHTML()+passHTML();}
-  return h+title(PAL[S.palier].n,`<p class="cpm o2" data-u="cpm"></p>`)+goalBar()+`<div class="frame"><div class="scene">${sceneSVG()}</div></div>`+
+  return h+title(restoName(S.palier),`<p class="cpm o2" data-u="cpm"></p>`)+goalBar()+`<div class="frame"><div class="scene">${sceneSVG()}</div></div>`+
     pill(S.carte.length?'Les clients arrivent pendant le service du soir. La carte et les prix se règlent dans « La carte ».':'Ajoute au moins un plat à ta carte, dans « La carte ».')+orderCard()+(shopOpen()?'':shopPill());}
 VIEWS.salle=salleView;
 function svcSync(){document.body.classList.toggle('svcfull',S.phase==='soir'&&tab==='salle'&&salleSub==='salle');}
@@ -3133,6 +3161,113 @@ const _serviceStep=serviceStep;serviceStep=function(dt){_serviceStep(dt);
 TUT.soir=['Le soir, les clients arrivent. Chacun montre dans sa bulle le plat qu\'il veut.','Touche le plat au passe, en bas, puis le client qui le veut. Avec un seul plat à la carte, touche juste le client.','Plus tu sers vite, plus le pourboire est gros. Et ramasse les pièces sur les tables !'];
 SIGN.soir={k:'Soir',ic:'moon',c:'#B9C2F2',t:'Le coup de feu',b:'Ouvrir le resto',l:[['cloche','Au passe, touche un plat, puis le client qui le veut. Servi vite : gros pourboire.'],['clock','Les clients pressés paient plus. Les indécis changent d\'avis : regarde bien les bulles.','defis'],['cafe','Une tasse sur les pièces ? Touche-les vite : le café rapporte en plus.','cafe'],['coin','Ramasse vite les pièces laissées sur les tables.','!cafe'],['fire','Enchaîne 8 clients sans erreur : coup de feu, tout rapporte double.']]};
 CARNET[4][2]='Chaque client montre son plat dans une bulle. Au passe, touche le plat, puis le client (ou l\'inverse). Mauvais plat : le client s\'impatiente et ta série repart à zéro. Huit clients d\'affilée lancent un coup de feu. Les clients pressés paient plus, les indécis changent d\'avis une fois.';
+/* ===== v9 : Ma salle (nom, nappes, murs, objets) et les demandes des villageois ===== */
+const NAPPES=[['','D\'origine',''],['rouge','Rouge','#E5483B'],['bleu','Bleu','#3E7CC9'],['vert','Vert','#4E9F3D'],['jaune','Jaune','#F2A516'],['rose','Rose','#D9418C']];
+const PEINT=[['','D\'origine',''],['creme','Crème','#FFF1D6'],['sauge','Sauge','#D5E6C8'],['ciel','Ciel','#D3E6F2'],['brique','Brique','#F2C2A8'],['nuit','Nuit','#3A4870']];
+const lookN=()=>{const n=NAPPES.find(x=>x[0]===(S.look&&S.look.nappe));return n?n[2]:'';};
+const lookW=()=>{const n=PEINT.find(x=>x[0]===(S.look&&S.look.mur));return n?n[2]:'';};
+const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function restoName(p){const n=S.look&&S.look.nom;return n?escH(n):PAL[p].n;}
+/* Les objets : g = cadeau du villageois n° g (on ne peut pas l'acheter) */
+const DECO={
+  bougie:{s:'centre',n:'Bougies',b:'pat',v:.04,c:600},
+  corbeille:{s:'centre',n:'Corbeille de pain',b:'tip',v:.05,c:2500},
+  confiture:{s:'centre',n:'Les confitures de Lucette',b:'pat',v:.1,g:0},
+  ardoise:{s:'centre',n:'L\'ardoise d\'Inès',b:'price',v:.04,g:3},
+  bouquet:{s:'centre',n:'Le bouquet de Rosa',b:'tip',v:.1,g:7},
+  plante:{s:'coin',n:'Plante verte',b:'pat',v:.05,c:900},
+  citron:{s:'coin',n:'Citronnier',b:'tip',v:.07,c:6000},
+  dessin:{s:'coin',n:'Le dessin de Jojo',b:'tip',v:.08,g:4},
+  ficus:{s:'coin',n:'Le ficus de Fatou',b:'pat',v:.1,g:5},
+  bouee:{s:'coin',n:'La bouée de Gégé',b:'price',v:.04,g:6},
+  ampoules:{s:'plafond',n:'Guirlande d\'ampoules',b:'tip',v:.05,c:1500},
+  lampions:{s:'plafond',n:'Lampions',b:'pat',v:.07,c:8000},
+  fanions:{s:'plafond',n:'Les fanions du maire',b:'price',v:.05,g:1},
+  cartes:{s:'plafond',n:'Les cartes postales de Paulo',b:'tip',v:.08,g:2}
+};
+const SLOTN={centre:'Sur les tables',coin:'Dans le coin',plafond:'Au plafond'};
+const GIFT=['confiture','fanions','cartes','ardoise','dessin','ficus','bouee','bouquet'];
+function decoB(k){if(!S||!S.look)return 1;let m=1;for(const s of ['centre','coin','plafond']){const d=DECO[S.look[s]];if(d&&d.b===k&&S.own[S.look[s]])m*=1+d.v;}return m;}
+const OLd=`stroke="${O}" stroke-width="2.5" stroke-linejoin="round"`;
+/* Petits dessins (64 × 64) */
+const DART={
+  bougie:`<ellipse cx="32" cy="54" rx="22" ry="6" fill="#C9D2D8" ${OLd}/><rect x="19" y="26" width="9" height="26" rx="2" fill="#FFF6E6" ${OLd}/><rect x="36" y="18" width="9" height="34" rx="2" fill="#FFF6E6" ${OLd}/><path d="M23.5 14q-5 7 0 10q5-3 0-10z" fill="#F7B32F" stroke="${O}" stroke-width="2"/><path d="M40.5 6q-5 7 0 10q5-3 0-10z" fill="#F7B32F" stroke="${O}" stroke-width="2"/>`,
+  corbeille:`<path d="M12 34h40l-5 20H17z" fill="#C98A4B" ${OLd}/><path d="M14 42h36M16 49h32" stroke="${O}" stroke-width="1.6" opacity=".5"/><ellipse cx="24" cy="31" rx="10" ry="7" fill="#E9B872" ${OLd}/><ellipse cx="40" cy="30" rx="11" ry="8" fill="#D9A05B" ${OLd}/><path d="M36 27l3 4M41 25l3 4" stroke="${O}" stroke-width="1.6"/>`,
+  confiture:`<rect x="10" y="28" width="20" height="26" rx="4" fill="#D9418C" ${OLd}/><path d="M9 28h22l-2-7H11z" fill="#FFF6E6" ${OLd}/><path d="M11 22l20 0" stroke="#E5483B" stroke-width="2" stroke-dasharray="3 3"/><rect x="34" y="32" width="20" height="22" rx="4" fill="#F2A516" ${OLd}/><path d="M33 32h22l-2-6H35z" fill="#FFF6E6" ${OLd}/><rect x="14" y="36" width="12" height="8" rx="2" fill="#FFF6E6"/><rect x="38" y="39" width="12" height="7" rx="2" fill="#FFF6E6"/>`,
+  ardoise:`<path d="M18 58L24 18M46 58L40 18" stroke="${O}" stroke-width="4" stroke-linecap="round"/><path d="M18 58L24 18M46 58L40 18" stroke="#C98A4B" stroke-width="2" stroke-linecap="round"/><rect x="12" y="10" width="40" height="32" rx="4" fill="#2F3A34" ${OLd}/><path d="M19 20h18M19 27h24M19 34h14" stroke="#FFF6E6" stroke-width="2.4" stroke-linecap="round"/>`,
+  bouquet:`<path d="M32 40V22M32 40L22 24M32 40l11-15" stroke="#4E9F3D" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="18" r="7" fill="#D9418C" ${OLd}/><circle cx="20" cy="22" r="6" fill="#F7B32F" ${OLd}/><circle cx="44" cy="22" r="6" fill="#E5483B" ${OLd}/><circle cx="32" cy="18" r="2.4" fill="#FFF6E6"/><path d="M22 38h20l-3 18H25z" fill="#8ED1F2" ${OLd}/>`,
+  plante:`<path d="M32 40C20 34 14 22 18 12C26 18 30 28 32 40C34 28 38 16 46 12C50 22 44 34 32 40Z" fill="#5DB443" ${OLd}/><path d="M32 40C26 30 20 28 10 30C14 38 24 42 32 40ZM32 40C38 30 44 28 54 30C50 38 40 42 32 40Z" fill="#4E9F3D" ${OLd}/><path d="M20 40h24l-4 18H24z" fill="#C9653A" ${OLd}/><path d="M18 40h28" stroke="${O}" stroke-width="2.5" stroke-linecap="round"/>`,
+  citron:`<path d="M32 44V28" stroke="${O}" stroke-width="5" stroke-linecap="round"/><path d="M32 44V28" stroke="#8A5634" stroke-width="2.5"/><circle cx="32" cy="20" r="16" fill="#4E9F3D" ${OLd}/><circle cx="24" cy="18" r="3.6" fill="#F7E15A" stroke="${O}" stroke-width="1.6"/><circle cx="38" cy="14" r="3.6" fill="#F7E15A" stroke="${O}" stroke-width="1.6"/><circle cx="36" cy="26" r="3.6" fill="#F7E15A" stroke="${O}" stroke-width="1.6"/><path d="M20 44h24l-4 16H24z" fill="#E9E1D2" ${OLd}/>`,
+  dessin:`<path d="M16 60L22 12M48 60L42 12M32 12v46" stroke="${O}" stroke-width="4" stroke-linecap="round"/><path d="M16 60L22 12M48 60L42 12" stroke="#C98A4B" stroke-width="2" stroke-linecap="round"/><rect x="11" y="8" width="42" height="34" rx="2" fill="#fff" ${OLd}/><circle cx="43" cy="16" r="4.5" fill="#F7B32F"/><path d="M18 36V26l8-6 8 6v10z" fill="#E5483B" stroke="${O}" stroke-width="1.6"/><path d="M14 38h36" stroke="#5DB443" stroke-width="3"/><path d="M38 36q2-8 4 0" stroke="#3E7CC9" stroke-width="2" fill="none"/>`,
+  ficus:`<path d="M32 46V12" stroke="#8A5634" stroke-width="3"/><g fill="#4E9F3D" ${OLd}><ellipse cx="22" cy="18" rx="8" ry="5" transform="rotate(-30 22 18)"/><ellipse cx="42" cy="14" rx="8" ry="5" transform="rotate(30 42 14)"/><ellipse cx="22" cy="32" rx="8" ry="5" transform="rotate(-20 22 32)"/><ellipse cx="42" cy="28" rx="8" ry="5" transform="rotate(25 42 28)"/><ellipse cx="32" cy="8" rx="5" ry="7"/></g><path d="M20 46h24l-3 14H23z" fill="#3E7CC9" ${OLd}/>`,
+  bouee:`<circle cx="32" cy="30" r="20" fill="#FFF6E6" ${OLd}/><circle cx="32" cy="30" r="9" fill="${O}" opacity=".18" ${OLd}/><path d="M32 10A20 20 0 0 1 52 30H41A9 9 0 0 0 32 21Z M32 50A20 20 0 0 1 12 30H23A9 9 0 0 0 32 39Z" fill="#E5483B" ${OLd}/><path d="M10 54q22 10 44 0" stroke="#C98A4B" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  ampoules:`<path d="M4 18Q32 34 60 18" fill="none" stroke="${O}" stroke-width="2"/>${[14,32,50].map((x,i)=>`<rect x="${x-3}" y="${i===1?24:20}" width="6" height="5" fill="${O}"/><circle cx="${x}" cy="${i===1?34:30}" r="6" fill="#FFE07A" ${OLd}/>`).join('')}`,
+  lampions:`<path d="M4 14Q32 28 60 14" fill="none" stroke="${O}" stroke-width="2"/>${[16,32,48].map((x,i)=>`<ellipse cx="${x}" cy="${i===1?32:28}" rx="8" ry="10" fill="${['#E5483B','#F7B32F','#D9418C'][i]}" ${OLd}/><path d="M${x-5} ${i===1?24:20}h10M${x-5} ${i===1?40:36}h10" stroke="${O}" stroke-width="2"/>`).join('')}`,
+  fanions:`<path d="M2 14Q32 26 62 14" fill="none" stroke="${O}" stroke-width="2"/>${[10,24,40,54].map((x,i)=>`<path d="M${x-6} ${16+(i%3?4:1)}h12l-6 14z" fill="${['#3E7CC9','#FFF6E6','#E5483B','#3E7CC9'][i]}" ${OLd}/>`).join('')}`,
+  cartes:`<path d="M2 14Q32 26 62 14" fill="none" stroke="${O}" stroke-width="2"/>${[12,32,52].map((x,i)=>`<g transform="rotate(${[-8,4,10][i]} ${x} 30)"><rect x="${x-9}" y="${20+(i===1?4:0)}" width="18" height="13" rx="1.5" fill="${['#8ED1F2','#FFE07A','#C7EDAE'][i]}" ${OLd}/><path d="M${x-5} ${25+(i===1?4:0)}h6" stroke="${O}" stroke-width="1.6"/></g>`).join('')}`
+};
+const dIco=id=>`<svg viewBox="0 0 64 64" aria-hidden="true">${DART[id]}</svg>`;
+/* Le décor posé dans la salle : guirlande au plafond (dans le même repère que le fond) et objet dans le coin */
+function decoLayer(){if(!S.look)return '';let h='';const pl=S.own[S.look.plafond]&&S.look.plafond,co=S.own[S.look.coin]&&S.look.coin;
+  if(pl){let g='';for(let i=0;i<4;i++)g+=`<svg x="${i*98-2}" y="88" width="102" height="60" viewBox="0 6 64 37" preserveAspectRatio="none">${DART[pl]}</svg>`;
+    h+=`<svg class="hb hdc" viewBox="0 0 390 430" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${g}</svg>`;}
+  if(co)h+=`<div class="hcoin">${dIco(co)}</div>`;
+  return h;}
+function centreArt(){const c=S.look&&S.own[S.look.centre]&&S.look.centre;return c?`<i class="cpc">${dIco(c)}</i>`:'';}
+/* La fenêtre « Ma salle » */
+let decoPrevT=0;
+function sheetDeco(keep){const sc=keep?$('#sheet').scrollTop:0,p=S.palier;
+  const sw=(L,k)=>`<div class="dsw">${L.map(([id,n,c])=>`<button class="${(S.look[k]||'')===id?'on':''}" data-act="dlook:${k}:${id}" aria-label="${n}"><i style="background:${c||'transparent'}">${c?'':li('x')}</i><span>${n}</span></button>`).join('')}</div>`;
+  let h=`<h2>Ma salle</h2><p class="sub">Donne ton style au resto. Les objets aident aussi un peu.</p>`+
+    `<div class="hall dprev">${hallBG()}${decoLayer()}`+[[30,62],[72,62]].map(([x,y])=>`<div class="tbl" style="left:${x}%;top:${y}%">${tableSVG()}${centreArt()}</div>`).join('')+`</div>`+
+    `<h3>Le nom du resto</h3><div class="dname"><input id="dnom" maxlength="16" value="${escH(S.look.nom||'')}" placeholder="${PAL[p].n}" autocomplete="off" enterkeyhint="done"><button class="btn" data-act="dnom">OK</button></div>`+
+    `<h3>Les nappes</h3>${sw(NAPPES,'nappe')}`+(p>=1?`<h3>Les murs</h3>${sw(PEINT,'mur')}`:'');
+  for(const s of ['centre','coin','plafond']){h+=`<h3>${SLOTN[s]}</h3><div class="list">`;
+    for(const id in DECO){const d=DECO[id];if(d.s!==s)continue;const own=!!S.own[id],on=S.look[s]===id&&own,gift=d.g!=null;
+      const btn=on?`<button class="btn alt" data-act="duse:${id}">Ranger</button>`:own?`<button class="btn" data-act="duse:${id}">Mettre</button>`:gift?`<span class="dgift">${ik('heart')}Cadeau</span>`:`<button class="btn" data-act="dbuy:${id}" data-can="dbuy:${id}">${ik('coin')}<span>${fmt(d.c)}</span></button>`;
+      h+=`<div class="card${on?' dsel':''}${!own&&gift?' dlock':''}"><div class="row"><div class="dic">${dIco(id)}</div><div class="grow"><div class="nm">${d.n}</div><div class="ds">${BONT[d.b]} +${Math.round(d.v*100)}${NB}%${!own&&gift?` · une demande de ${VIL[d.g].n}`:''}</div></div>${btn}</div></div>`;}
+    h+=`</div>`;}
+  openSheet(h);$('#sheet').scrollTop=sc;}
+ACT9.deco=()=>sheetDeco();
+ACT9.dlook=b=>{const [k,id]=b.split(':');S.look[k]=id;Snd.paper();save();sheetDeco(true);if(tab==='salle')renderTab();};
+ACT9.dnom=()=>{const v=($('#dnom').value||'').replace(/\s+/g,' ').trim().slice(0,16);S.look.nom=v;Snd.sign();save();toast(v?`Ton resto s'appelle « ${v} »`:'Le nom d\'origine est revenu');sheetDeco(true);if(tab==='salle')renderTab();};
+ACT9.dbuy=id=>{const d=DECO[id];if(!d||S.own[id]||d.g!=null||S.money<d.c)return;S.money-=d.c;S.own[id]=1;S.look[d.s]=id;BONC=null;Snd.buy();renderTop();save();sheetDeco(true);if(tab==='salle')renderTab();};
+ACT9.duse=id=>{const d=DECO[id];if(!d||!S.own[id])return;S.look[d.s]=S.look[d.s]===id?'':id;BONC=null;Snd.plate(.6);save();sheetDeco(true);if(tab==='salle')renderTab();};
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='dnom'){e.preventDefault();ACT9.dnom();}});
+/* ===== Les demandes des villageois : une histoire, un délai, un cadeau unique pour ta salle ===== */
+const REQT=['Ma petite-fille vient manger dimanche. Tu me prépares {q} {d} ?','C\'est le conseil municipal ce soir. Il me faut {q} {d} pour tout le monde.','Ma tournée est longue cette semaine. {q} {d} pour tenir le coup ?','Sortie scolaire demain ! Il me faudrait {q} {d} pour la classe.','C\'est mon anniversaire ! Je voudrais {q} {d}, s\'il te plaît.','Garde de nuit au cabinet : {q} {d} pour l\'équipe ?','Je pars pêcher à l\'aube. {q} {d} pour le bateau ?','Un mariage à fleurir samedi : {q} {d} pour les fleuristes ?'];
+function reqRoll(){const r=S.req;
+  if(r&&S.day>r.until){const V=VIL[r.v];S.req=null;setTimeout(()=>toast(`${V.n} a fait sans toi cette fois. Une autre demande viendra.`),900);}
+  if(S.req||!unl('vil')||S.day<3||Math.random()>.65)return;
+  const met=VIL.map((v,i)=>i).filter(i=>(S.vil[i]||0)>0);if(!met.length)return;
+  const fresh=met.filter(i=>!S.own[GIFT[i]]),pool=fresh.length?fresh:met,v=pool[Math.random()*pool.length|0];
+  const ok=DISHES.filter(id=>S.unlockedRecipes[id]&&inSeason(id)&&REC[id].p<=S.palier);if(!ok.length)return;
+  const f=vilFav(VIL[v]),d=ok.includes(f)?f:ok[Math.random()*ok.length|0];
+  const q=Math.max(3,Math.round((4+Math.min(S.day,30)*.45)*Math.min(1.5,4/REC[d].t)));
+  S.req={v,d,q,until:S.day+2,reward:Math.round(q*fairOf(d)*2)};}
+function reqCard(){const r=S.req;if(!r)return '';const V=VIL[r.v],g=GIFT[r.v],left=r.until-S.day;
+  const dn=REC[r.d].n.toLowerCase(),txt=REQT[r.v].replace('{q} {d}',`${r.q} portions ${/^[aeéèiouyh]/.test(dn)?'d\'':'de '}${dn}`);
+  return `<div class="card req"><div class="row"><div class="rq-pic">${custSVG(V.seed,'v'+r.v)}</div><div class="grow"><div class="nm">La demande de ${V.n}</div><div class="ds">« ${txt} »</div></div></div>`+
+    `<div class="row rq-b"><div class="dish">${art(r.d)}</div><div class="grow"><div class="nm"><b data-u="req"></b> ${REC[r.d].n}</div><div class="ds">${left<=0?'Dernier jour':`Encore ${left+1} jours`} · ${eur(r.reward)}${S.own[g]?' et une clé':` et ${DECO[g].n.toLowerCase()}`}</div></div><button class="btn" data-act="reqGive" data-can="req">Donner</button></div></div>`;}
+ACT9.reqGive=()=>{const r=S.req;if(!r||(S.inv[r.d]||0)<r.q)return;const V=VIL[r.v],g=GIFT[r.v],had=!!S.own[g];
+  S.inv[r.d]-=r.q;S.money+=r.reward;S.stats.money=(S.stats.money||0)+r.reward;S.vil[r.v]=(S.vil[r.v]||0)+4;S.req=null;gainXP(15);
+  if(had)S.keys++;else S.own[g]=1;Snd.cheer();renderTop();save();renderTab();
+  openSheet(`<div class="cn-top"><div class="cn-pic">${custSVG(V.seed,'v'+r.v)}</div><div><h2>Merci !</h2><p class="sub">${V.n} est ravi${[0,3,5,7].includes(r.v)?'e':''}. Tu gagnes ${eur(r.reward)} et son amitié grandit.</p></div></div>`+
+    (had?`<div class="card"><div class="row"><div class="dic">${ik('key')}</div><div class="grow"><div class="nm">Une clé du domaine</div><div class="ds">Tu as déjà son cadeau : voici une clé.</div></div></div></div><button class="btn wide" data-act="close">Super</button>`:
+    `<div class="card dsel"><div class="row"><div class="dic">${dIco(g)}</div><div class="grow"><div class="nm">${DECO[g].n}</div><div class="ds">Un cadeau pour ta salle · ${BONT[DECO[g].b]} +${Math.round(DECO[g].v*100)}${NB}%</div></div></div></div><button class="btn wide" data-act="dgiftUse:${g}">Le mettre dans la salle</button><button class="btn alt wide" data-act="close">Plus tard</button>`));};
+ACT9.dgiftUse=g=>{S.look[DECO[g].s]=g;BONC=null;save();sheetDeco();if(tab==='salle')renderTab();};
+const _CAN=CAN;CAN=function(k){if(k==='req')return !!S.req&&(S.inv[S.req.d]||0)>=S.req.q;if(k.startsWith('dbuy:')){const d=DECO[k.slice(5)];return !!d&&S.money>=d.c;}return _CAN(k);};
+const _U2=U;U=function(k){if(k==='req')return S.req?`${fmt(Math.min(S.inv[S.req.d]||0,S.req.q))}/${S.req.q}`:'';return _U2(k);};
+const _startPhase2=startPhase;startPhase=function(p){if(p==='plan'){try{reqRoll();}catch(e){}}_startPhase2(p);};
+/* La salle : la demande en haut, le bouton « Ma salle », et le décor dans le service */
+const _salleView=salleView;VIEWS.salle=function(){let h=_salleView();
+  const rc=reqCard(),dk=`<button class="btn alt wide dbtn" data-act="deco">${ik('deco')}Ma salle : nom, nappes, déco</button>`;
+  if(S.phase==='soir'&&salleSub==='salle')return h;
+  if(salleSub==='carte')return h.replace('<div class="board">',rc+'<div class="board">');
+  if(salleSub==='amen')return h.replace('<div class="list">',dk+'<div class="list">');
+  return h.replace('<div class="frame">',rc+'<div class="frame">').replace(/(<div class="frame">[\s\S]*?<\/div><\/div>)/,'$1'+dk);};
+CARNET.push(['deco','Ma salle','Dans la salle, « Ma salle » : choisis le nom de ton resto, la couleur des nappes et des murs. Les objets (sur les tables, dans le coin, au plafond) donnent un petit bonus. Certains sont des cadeaux des villageois.']);
+CARNET.push(['heart','Les demandes','De temps en temps, un villageois te demande des plats, avec un délai. Livre-les depuis la salle : il te remercie avec de l\'argent, de l\'amitié et un objet unique pour ta salle.']);
 
 /* ================= Temps qui passe ================= */
 function catchUp(sec){
