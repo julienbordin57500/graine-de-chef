@@ -1,5 +1,17 @@
 # Historique de Graine de Chef
 
+## 05/12/2026 — v8 : décors vivants, domaine visible, salles par palier, scènes et nouveaux dessins
+- Demande de Julien : « améliore l'esthétique, que ce soit très joli, que ça donne envie de voir », puis « améliorer les graphismes ».
+  Il a choisi les 5 propositions puis les 4 familles de dessins ; mise en ligne validée sur images.
+- Ciel qui suit la journée (aube, jour, nuit étoilée), oiseaux, brume, fenêtres allumées la nuit.
+- L'auberge de Mamie dessinée en bas du potager et en grand dans l'onglet Domaine : chaque rénovation s'y voit.
+  Cuisine et salle montrent aussi leurs rénovations.
+- Quatre salles différentes : food truck, bistrot, brasserie, étoilé.
+- Effets : légume qui saute, pièces qui volent, étoiles sur « Parfait », cœurs sur « Éclair », vapeur.
+- Scènes de 1,5 s avant la récolte, la mise en place et le service (on peut les passer).
+- Dessins : bacs en planches au potager, volume sur légumes et plats, ombres des personnages, machines en petite scène.
+- Testé : tests de bout en bout (tuto, domaine, équipe, habitants, grenier, scènes, effets, décors). Fluidité pas vérifiée sur iPhone.
+
 ## 05/12/2026 — v7.2 : main du tuto, grenier de Mamie, habitants reconnaissables
 - Demande de Julien (points 3 à 5 de mes propositions), mise en ligne validée sur images.
 - Jour 1 : une main montre le geste (parcelle, poste de cuisine, client assis) puis disparaît quand c'est compris.

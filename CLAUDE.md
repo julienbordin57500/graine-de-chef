@@ -6,7 +6,7 @@ Jeu idle / clicker de Julien (pour lui seul pour l'instant), sur iPhone dans Saf
 - Fichiers : `index.html` (tout le jeu : HTML + CSS + JS, aucun outil à installer) et `apple-touch-icon.png` (icône d'écran d'accueil).
 - Détail des versions : `historique.md`.
 
-## Le jeu (v7.2, 05/12/2026)
+## Le jeu (v8, 05/12/2026)
 Chaque journée = **le marché** (sans chrono), puis trois temps courts (durées dans `PH`, section « Données du jeu »).
 **Une pancarte en bois** (`SIGN`, `showSign`) ouvre chaque moment : ce qu'il faut faire en 3 lignes, bouton pour démarrer ;
 le chrono ne part qu'au bouton. Elle rappelle aussi le résultat du moment d'avant (« 42 plats préparés »).
@@ -86,7 +86,25 @@ le chrono ne part qu'au bouton. Elle rappelle aussi le résultat du moment d'ava
   Polices : Lilita One (titres, panneaux), Fredoka (texte).
 - Panneaux de bois pour les titres, objectif sur un parchemin tenu par le petit chef, carte sur une ardoise, onglets en bois.
 - **Les saisons suivent le vrai calendrier** (neige en hiver, fleurs au printemps, tournesols en été, feuilles en automne ; Noël en décembre).
-- Le ciel change avec la journée : normal le matin, plus chaud l'après-midi, nuit pendant le service (calque `#tint`).
+- **Le ciel suit le moment de la journée (v8, `skyT`, `tod()`)** : aube en bandes pêche le matin (et au marché), plein jour
+  l'après-midi, nuit étoilée avec lune pendant le service et après. Dehors (potager, machines, domaine) le décor fait la nuit lui-même
+  (`nightL`, fenêtres allumées) ; `#tint` ne sert plus qu'à l'intérieur (cuisine, salle). Le décor `#bg` n'est redessiné que si
+  l'onglet, le moment, le palier ou les rénovations changent (`renderBg`, clé `bgK`).
+- **Le domaine se voit (v8)** : `farm()` dessine l'auberge de Mamie avec chaque rénovation (fenêtres condamnées → rideaux, orties → pavés,
+  grange délavée → rouge, puits, four à pain, pergola, fontaine, lampions, kiosque). Elle est en bas du potager (avec des poules)
+  et en grande image en haut de l'onglet Domaine (`domHero`). La cuisine montre le chapitre « cuisines » (`kitchenProps` :
+  buffet → four à pain, petite cuisinière → piano, frigo → chambre froide, herbes) ; la salle montre le chapitre « salle »
+  (parquet, poêle, nappes à carreaux, plaque « Chez Odette »).
+- **Une salle par palier (v8, `hallBG`, `tableSVG`, `chairSVG`)** : food truck sous les étoiles sur des pavés, bistrot (store rouge),
+  brasserie (lustres, banquette en cuir, boiseries), étoilé (bleu nuit et or, nappes blanches, rose). Vue sur la rue du village.
+- **Effets (v8)** : légume qui saute et terre (`popVeg`), pièces qui volent au compteur (`coinFly`), étoiles sur « Parfait » (`starBurst`),
+  cœurs et grand bond sur « Éclair » (`heartPop`), vapeur sur les assiettes.
+- **Petites scènes entre les moments (v8, `sceneGo`, `SCENES`)** : 1,5 s au bouton de la pancarte (lever du soleil et coq ;
+  feux qui s'allument ; soleil couchant, « Fermé » → « Ouvert », lampions). Une tape pour passer, chrono en pause (`paused()`),
+  rien avec « Laisser l'équipe faire », rien si l'iPhone demande moins d'animations, rien dans les tests `?test=e2e…`.
+- **Dessins plus fins (v8)** : parcelles en bacs de planches (`plotSVG` ; paille pour œufs, viande, fromage), ombre et reflet fixes
+  sur chaque légume et plat (masque à la forme du dessin, `shdInit` + `shdG`, appelé dans `art` et `nestArt`), ombres sur les
+  visages et les corps (`cres`), machines en petite scène (`machScene`).
 - **Mouvement : Julien veut un jeu vivant** (demandé le 05/12) : légumes qui se balancent, machines qui travaillent,
   vapeur en cuisine, nuages, fumée, neige ou pétales en fond, cartes qui arrivent en rebondissant, icônes d'onglet qui gigotent.
   C'est voulu pour ce jeu, malgré la règle « pas d'animation en boucle » de la charte. Toujours **jamais de reflet qui balaie**.
@@ -100,7 +118,8 @@ Données du jeu (ITEMS, MACH, REC, PAL, UPG, PH) · Dessins (ART, saisons SZ, ic
   morningStep / kitchenStep / serviceStep ; salle : arrive / seatCust / serveSit / collect ; défis : DEFT / rollDefis / defCheck ; cadeau : giftClaim ; v7 : LVU / RENO / NIGHTS / VIL / bon ; progression : gainXP / lvQ / giveKeys / addMast ; corbeaux : crowSpawn)
 · Format · Objectif du moment · Écrans (vPotager, vMachines, vCuisine avec station / cookSVG, vSalle avec hallBG)
 · Affichage (dont la salle du soir : hallSync, hallTap) · Mini-jeux (mgOpen, MGF)
-· Domaine (vDomaine, RART, renoBuy, grenier, sheetChest) · Mamie (talk, TUT, main du tuto handSync) · Équipe (teamPlay) · Niveaux (sheetLevel, lvStrip, routeHTML)
+· Domaine (vDomaine, RART, renoBuy, grenier, sheetChest) · Mamie (talk, TUT, main du tuto handSync)
+· v8 : décors vivants (skyT, farm, domHero, kitchenProps, bgDomaine) juste avant « Le resto, vu de l'intérieur » ; salles hallBG ; effets et scènes (popVeg, coinFly, sceneGo) juste avant `restT` ; dessins (shdInit, plotSVG, machScene) juste avant custSVG · Équipe (teamPlay) · Niveaux (sheetLevel, lvStrip, routeHTML)
 · Fenêtres (pancartes SIGN / showSign, sheetPlan, sheetDefis, sheetGift, sheetChef, bilan sheetPhaseEnd) · Actions
 · Musique lofi · Temps qui passe · Démarrage.
 Chercher avec `grep`, ne pas tout relire (le fichier est long).
@@ -117,10 +136,12 @@ Chercher avec `grep`, ne pas tout relire (le fichier est long).
   `?test=bot&days=20` (`&skill=0.7` pour un joueur moyen), `--virtual-time-budget=40000` ; une ligne par jour dans le titre.
 - Captures headless : les transitions CSS restent figées (fenêtre à moitié montée, salle invisible). Pour une capture,
   ajouter `<style>*{transition:none!important}</style>` et couper les bruitages (`Snd`) dans le script injecté.
+  Pour figer une scène ou un effet : `window.SCNHOLD=1` puis `document.getAnimations().forEach(a=>{a.pause();a.currentTime=1200})`.
 - Le navigateur intégré ne recharge pas une page déjà ouverte à la même adresse : fermer l'onglet puis rouvrir.
 
 ## Revenir en arrière
 - Commit 1 = v1 (look « appli ») ; commit 2 = v2 (ferme douillette, sans la journée en trois temps) ;
+  `01104e3` = v7.2 (juste avant la v8 : décors vivants, salles par palier, scènes, nouveaux dessins) ;
   `b90fba7` = v7.1 (juste avant la v7.2 : main du tuto, grenier, looks des habitants) ; `d1d3428` = v7 ;
   `034e4db` = v6 (juste avant la v7 : tuto Mamie, déblocages par niveau, domaine, habitants, soirées, équipe).
   `e22d234` = v5 (juste avant la v6 : niveau de chef, étoiles de recettes, corbeaux, panier, café).
