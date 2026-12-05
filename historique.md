@@ -1,5 +1,18 @@
 # Historique de Graine de Chef
 
+## 05/12/2026 — v7 : tuto avec Mamie Odette, un déblocage par niveau, domaine, habitants, soirées, équipe
+- Demande de Julien : le jeu perd vite son intérêt ; mettre les niveaux en avant, arrêter le chrono quand une fenêtre est
+  ouverte, un vrai tuto court au jour 1 (avec un personnage qui parle, qu'on peut passer), rénover le domaine côté ferme
+  et côté resto, des soirées différentes, des habitués, un bouton pour laisser l'équipe faire. Mise en ligne validée.
+- Tuto : Mamie Odette parle dans une bulle (texte qui s'écrit, petites voix), jour 1 deux fois plus court, 2 clés offertes.
+- Niveaux : une nouveauté à chaque niveau jusqu'au 13, grand écran de niveau, barre « Prochain niveau », route du chef.
+- Domaine de Mamie : 16 rénovations dessinées (cour, salle, cuisines, terrasse), payées en clés, bonus permanents.
+- Habitants : 8 personnages avec plat préféré et 5 cœurs d'amitié ; album dans l'onglet Domaine.
+- Soirées spéciales : mariage, fête des habitants, match, chandelles, avec objectif (argent + 2 clés).
+- « Laisser l'équipe faire » : la phase se fait seule à moitié moins bien. Chrono en pause dans les fenêtres.
+- Testé : tests de bout en bout (tuto complet, pause, domaine, équipe, habitants, soirées, file des niveaux, ancienne partie).
+  Équilibre de l'argent pas revérifié au joueur automatique.
+
 ## 05/12/2026 — v6 : niveau de chef, étoiles de recettes, corbeaux, panier, café
 - Demande de Julien : continuer le jeu avec des mécaniques qui ont fait leurs preuves dans les grands jeux mobiles,
   pour que chaque moment de la journée ait son intérêt et qu'on ait envie d'aller plus loin. Il a validé la mise en ligne.

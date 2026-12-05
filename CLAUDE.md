@@ -6,11 +6,11 @@ Jeu idle / clicker de Julien (pour lui seul pour l'instant), sur iPhone dans Saf
 - Fichiers : `index.html` (tout le jeu : HTML + CSS + JS, aucun outil à installer) et `apple-touch-icon.png` (icône d'écran d'accueil).
 - Détail des versions : `historique.md`.
 
-## Le jeu (v5, 05/12/2026)
+## Le jeu (v7, 05/12/2026)
 Chaque journée = **le marché** (sans chrono), puis trois temps courts (durées dans `PH`, section « Données du jeu »).
 **Une pancarte en bois** (`SIGN`, `showSign`) ouvre chaque moment : ce qu'il faut faire en 3 lignes, bouton pour démarrer ;
 le chrono ne part qu'au bouton. Elle rappelle aussi le résultat du moment d'avant (« 42 plats préparés »).
-0. **Le marché** (`S.phase='plan'` ; le jour 1 commence directement par la récolte) : **tous les achats se font ici**
+0. **Le marché** (`S.phase='plan'` ; le jour 1 = journée tuto, voir v7, et commence directement par la récolte) : **tous les achats se font ici**
    (parcelles, outils, machines, commis, recettes, salle, agrandir : `shopOpen()`). Pendant la journée, les achats sont cachés.
    Le tableau (`sheetPlan`) : évènement du jour (`EVENTS`), **3 défis du jour**, 3 **commandes du village** (en choisir une,
    à livrer avant la fin du service, sinon −2 de réputation), **affaire du jour** à −30 % (`S.deal`), 3 **bons placements**
@@ -26,7 +26,7 @@ le chrono ne part qu'au bouton. Elle rappelle aussi le résultat du moment d'ava
    coup de feu de 8 s (tout rapporte double, jauge sous les compteurs). Pièces à toucher sur les tables (seules après 3,5 s).
    Clients spéciaux : généreux, critique, Père Noël en décembre. Client en or : coup de feu de 20 s. Le Serveur sert tout seul.
    Bilan du soir : **1 à 3 étoiles** selon la part de clients assis servis (90 % = 3), bonus de 10 % des ventes par étoile.
-- **Défis du jour** (`DEFT`, `rollDefis`, à partir du jour 2) : récolter, légume en or, « Parfait », plats, clients servis,
+- **Défis du jour** (`DEFT`, `rollDefis`, à partir du jour 2 et du niveau 3) : récolter, légume en or, « Parfait », plats, clients servis,
   série, 3 étoiles, commande. Les objectifs suivent la veille (+10 %). Bouton coupe en haut (point rouge = à récupérer).
   Les trois récupérés ouvrent le **coffre du chef** (+50 % et +3 de réputation). Oubliés : encaissés au marché suivant.
 - **Cadeau du jour** (`sheetGift`, vrais jours d'affilée, 7 cases, le 7e = gros lot) à l'ouverture du jeu.
@@ -39,6 +39,22 @@ le chrono ne part qu'au bouton. Elle rappelle aussi le résultat du moment d'ava
 - **Matin (v6)** : **corbeaux** (`crowSpawn`, 2,8 s pour le chasser, sinon il vole ≈ 10 tapes de récolte) ;
   **panier** (40 tapes rapides = récolte folle 6 s, tapes ×3). **Après-midi** : série de « Parfait » = jusqu'à +3 plats.
   **Soir** : 35 % des pièces ont une tasse de café, +50 % si on les touche avant qu'elles soient ramassées seules.
+- **v7 (05/12, demandé par Julien : « le jeu perd vite son intérêt »)** :
+  - **Tuto avec Mamie Odette** (grand-mère qui confie sa ferme-auberge ; `talk`, `TUT`, `custSVG(7,'mamie')`) : jour 1 aux durées
+    divisées par 2 (`phT`), argent gagné gardé, lien « Passer le tuto » (`S.tutOff`), 2 clés offertes en fin de jour 1,
+    présentation du marché au jour 2. Anciennes parties (jour > 1) : pas de tuto.
+  - **Chrono en pause** dès qu'une fenêtre, une pancarte ou Mamie est à l'écran (`paused()`) ; le compteur affiche « Pause ».
+  - **Un déblocage par niveau** (`LVU`, `unl(k)`) : 2 domaine, 3 défis, 4 corbeaux, 5 habitants, 6 panier, 7 soirées spéciales,
+    8 café, 9 séries « Parfait », 10 client en or, 11 soirée match, 13 chandelles (+ chapitres du domaine aux niveaux 5, 9, 13).
+    Chaque niveau : prime, 1 clé (3 tous les 5 niveaux), +1 % sur le prix des plats. Grand écran de niveau (`sheetLevel`,
+    montré après la phase en cours via `lvQ`), barre « Prochain niveau » au marché et au bilan (`lvStrip`), « La route du chef » (`routeHTML`).
+  - **Domaine de Mamie** (5e onglet, `vDomaine`, `RENO`) : 4 chapitres × 4 rénovations payées en **clés** (`S.keys`), bonus
+    permanents (`bon(k)` : récolte, machines, prix, patience, pourboires, clients, commis). Rénovations seulement hors chrono.
+    Clés : défi 1, coffre 2, service 2★ 1 / 3★ 2, niveau, commande 1, soirée réussie 2, cœur d'habitant 1.
+  - **Habitants** (`VIL`, 8 personnages, 12 % des clients) : amitié `S.vil` (+1, +2 si plat préféré, +1 si « Éclair »), 5 cœurs.
+  - **Soirées spéciales** (`NIGHTS`, `rollNight`, 45 % des jours) : mariage, fête des habitants, match (2 buts = coup de feu), chandelles.
+  - **« Laisser l'équipe faire »** sur les pancartes (`teamPlay`) : la phase est faite à 50 % d'efficacité (soir = 1 étoile).
+  - La partie garde niveau, clés, domaine et habitants au prestige.
 - Machines et commis travaillent toute la journée, et aussi sans le joueur.
 - Absence de plus de 2 min : l'équipe tient le resto (ventes à 15 % du rythme, 8 h maxi), puis une nouvelle journée commence.
 - **Produits de saison** (récolte à la main seulement, pas de machine) : hiver châtaigne (marrons chauds, bûche),
@@ -47,7 +63,7 @@ le chrono ne part qu'au bouton. Elle rappelle aussi le résultat du moment d'ava
 - **Musique coupée le 05/12** (Julien trouvait le grésillement horrible) : il prépare une playlist lofi d'environ 45 min
   à mettre à la place (fichier audio). Le code de l'ancienne musique (`Music`) reste car les bruitages passent par lui.
   Bruitages et réglages dans la roue dentée.
-- Partie enregistrée sur le téléphone (`localStorage`, clé `graine-de-chef-v1`, format `v:5`). Rien sur un serveur.
+- Partie enregistrée sur le téléphone (`localStorage`, clé `graine-de-chef-v1`, format `v:7`). Rien sur un serveur.
 - Bouton « Passer » (2 tapes) pour finir un moment plus tôt. Une journée ≈ 2 min 40, plus le marché.
 - Équilibrage v4 (joueur automatique) : jour 1 ≈ 300 €, Bistrot vers le jour 5. La v5 (soirée plus courte mais plus rapide,
   défis, cadeau) n'a pas été rééquilibrée au joueur automatique : surveiller si ça va trop vite.
@@ -68,15 +84,16 @@ le chrono ne part qu'au bouton. Elle rappelle aussi le résultat du moment d'ava
 Le script est découpé par des titres `/* ===== … ===== */`, dans cet ordre :
 Données du jeu (ITEMS, MACH, REC, PAL, UPG, PH) · Dessins (ART, saisons SZ, icônes IK, clients custSVG, décors bg*, sceneSVG)
 · État · Règles (step, tableau du matin : rollDay / orderTake / orderDeliver ; journée : startPhase / endPhase /
-  morningStep / kitchenStep / serviceStep ; salle : arrive / seatCust / serveSit / collect ; défis : DEFT / rollDefis / defCheck ; cadeau : giftClaim ; progression : gainXP / addMast / machMult ; corbeaux : crowSpawn)
+  morningStep / kitchenStep / serviceStep ; salle : arrive / seatCust / serveSit / collect ; défis : DEFT / rollDefis / defCheck ; cadeau : giftClaim ; v7 : LVU / RENO / NIGHTS / VIL / bon ; progression : gainXP / lvQ / giveKeys / addMast ; corbeaux : crowSpawn)
 · Format · Objectif du moment · Écrans (vPotager, vMachines, vCuisine avec station / cookSVG, vSalle avec hallBG)
 · Affichage (dont la salle du soir : hallSync, hallTap) · Mini-jeux (mgOpen, MGF)
+· Domaine (vDomaine, RART, renoBuy) · Mamie (talk, TUT) · Équipe (teamPlay) · Niveaux (sheetLevel, lvStrip, routeHTML)
 · Fenêtres (pancartes SIGN / showSign, sheetPlan, sheetDefis, sheetGift, sheetChef, bilan sheetPhaseEnd) · Actions
 · Musique lofi · Temps qui passe · Démarrage.
 Chercher avec `grep`, ne pas tout relire (le fichier est long).
 
 ## Tester
-- Adresses de test : `?demo=1` (fausse partie, **jamais enregistrée**), `&phase=matin|aprem|soir`, `&tab=salle`,
+- Adresses de test : `?demo=1` (fausse partie niveau 10, **jamais enregistrée**), `&night=mariage|match|chandelles|habitants`, `&tab=domaine`, `&phase=matin|aprem|soir`, `&tab=salle`,
   `?saison=printemps|ete|automne|hiver`, `?noel`.
 - Chrome headless ne descend pas sous 500 px de large : mettre le jeu dans une `<iframe>` de 390 × 844
   (marge gauche 55 px) dans une fenêtre de 500 px, puis recadrer l'image au centre (`sips -c 1688 780` à l'échelle 2).
@@ -87,6 +104,7 @@ Chercher avec `grep`, ne pas tout relire (le fichier est long).
 
 ## Revenir en arrière
 - Commit 1 = v1 (look « appli ») ; commit 2 = v2 (ferme douillette, sans la journée en trois temps) ;
+  `034e4db` = v6 (juste avant la v7 : tuto Mamie, déblocages par niveau, domaine, habitants, soirées, équipe).
   `e22d234` = v5 (juste avant la v6 : niveau de chef, étoiles de recettes, corbeaux, panier, café).
   `f665f2c` = v4.1 (nouveau look, juste avant la v5 : marché, pancartes, défis, coup de feu).
   `a592b9c` = v4 (avant le nouveau look v4.1).
