@@ -1,5 +1,13 @@
 # Historique de Graine de Chef
 
+## 05/12/2026 — v7.1 : anciennes parties respectées, équilibrage au robot
+- Demande de Julien (points 1 et 2 de mes propositions) : ne rien retirer aux parties commencées avant la v7, et vérifier
+  l'argent avec un joueur automatique.
+- Anciennes parties : défis, corbeaux, panier, café, séries « Parfait » et client en or restent ouverts (`S.legacy`).
+- Robot sur 15 à 20 jours : la v6 donnait déjà 1 500 € le jour 1 et le Bistrot au jour 3 ; la v7 finissait le domaine
+  et atteignait le Restaurant étoilé au jour 11. Gains en plus divisés par 2 à 3, clés plus rares (plus de clé par défi
+  ni pour 2 étoiles), niveaux un peu plus longs. Résultat : Bistrot jour 4, Brasserie jour 7 à 12, domaine vers le jour 15.
+
 ## 05/12/2026 — v7 : tuto avec Mamie Odette, un déblocage par niveau, domaine, habitants, soirées, équipe
 - Demande de Julien : le jeu perd vite son intérêt ; mettre les niveaux en avant, arrêter le chrono quand une fenêtre est
   ouverte, un vrai tuto court au jour 1 (avec un personnage qui parle, qu'on peut passer), rénover le domaine côté ferme

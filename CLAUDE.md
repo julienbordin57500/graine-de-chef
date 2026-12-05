@@ -25,7 +25,7 @@ le chrono ne part qu'au bouton. Elle rappelle aussi le résultat du moment d'ava
    Julien trouvait ça ennuyant). Servi vite = pourboire « Rapide » ou « Éclair ». **Série** : tous les 8 clients d'affilée,
    coup de feu de 8 s (tout rapporte double, jauge sous les compteurs). Pièces à toucher sur les tables (seules après 3,5 s).
    Clients spéciaux : généreux, critique, Père Noël en décembre. Client en or : coup de feu de 20 s. Le Serveur sert tout seul.
-   Bilan du soir : **1 à 3 étoiles** selon la part de clients assis servis (90 % = 3), bonus de 10 % des ventes par étoile.
+   Bilan du soir : **1 à 3 étoiles** selon la part de clients assis servis (90 % = 3), bonus de 5 % des ventes par étoile.
 - **Défis du jour** (`DEFT`, `rollDefis`, à partir du jour 2 et du niveau 3) : récolter, légume en or, « Parfait », plats, clients servis,
   série, 3 étoiles, commande. Les objectifs suivent la veille (+10 %). Bouton coupe en haut (point rouge = à récupérer).
   Les trois récupérés ouvrent le **coffre du chef** (+50 % et +3 de réputation). Oubliés : encaissés au marché suivant.
@@ -50,11 +50,13 @@ le chrono ne part qu'au bouton. Elle rappelle aussi le résultat du moment d'ava
     montré après la phase en cours via `lvQ`), barre « Prochain niveau » au marché et au bilan (`lvStrip`), « La route du chef » (`routeHTML`).
   - **Domaine de Mamie** (5e onglet, `vDomaine`, `RENO`) : 4 chapitres × 4 rénovations payées en **clés** (`S.keys`), bonus
     permanents (`bon(k)` : récolte, machines, prix, patience, pourboires, clients, commis). Rénovations seulement hors chrono.
-    Clés : défi 1, coffre 2, service 2★ 1 / 3★ 2, niveau, commande 1, soirée réussie 2, cœur d'habitant 1.
+    Clés : coffre du chef 2, service 3★ 1, niveau 1 (3 tous les 5), commande 1, soirée réussie 2, cœur d'habitant 1.
   - **Habitants** (`VIL`, 8 personnages, 12 % des clients) : amitié `S.vil` (+1, +2 si plat préféré, +1 si « Éclair »), 5 cœurs.
   - **Soirées spéciales** (`NIGHTS`, `rollNight`, 45 % des jours) : mariage, fête des habitants, match (2 buts = coup de feu), chandelles.
   - **« Laisser l'équipe faire »** sur les pancartes (`teamPlay`) : la phase est faite à 50 % d'efficacité (soir = 1 étoile).
   - La partie garde niveau, clés, domaine et habitants au prestige.
+  - **Parties commencées avant la v7** (`S.legacy`) : défis, corbeaux, panier, café, séries « Parfait » et client en or
+    restent ouverts quel que soit le niveau (`V6K`), pour ne rien retirer à Julien.
 - Machines et commis travaillent toute la journée, et aussi sans le joueur.
 - Absence de plus de 2 min : l'équipe tient le resto (ventes à 15 % du rythme, 8 h maxi), puis une nouvelle journée commence.
 - **Produits de saison** (récolte à la main seulement, pas de machine) : hiver châtaigne (marrons chauds, bûche),
@@ -65,8 +67,11 @@ le chrono ne part qu'au bouton. Elle rappelle aussi le résultat du moment d'ava
   Bruitages et réglages dans la roue dentée.
 - Partie enregistrée sur le téléphone (`localStorage`, clé `graine-de-chef-v1`, format `v:7`). Rien sur un serveur.
 - Bouton « Passer » (2 tapes) pour finir un moment plus tôt. Une journée ≈ 2 min 40, plus le marché.
-- Équilibrage v4 (joueur automatique) : jour 1 ≈ 300 €, Bistrot vers le jour 5. La v5 (soirée plus courte mais plus rapide,
-  défis, cadeau) n'a pas été rééquilibrée au joueur automatique : surveiller si ça va trop vite.
+- **Équilibrage v7.1** (robot `outils/robot-equilibrage.html`, 05/12) : jour 1 (tuto) ≈ 215 €, Bistrot jour 4,
+  Brasserie jour 7 (joueur rapide) à 12 (joueur moyen, `&skill=0.7`), domaine fini vers le jour 15, Étoilé après le jour 20.
+  Gains en plus, en part des ventes de la veille : défis 6 à 10 % chacun, coffre 50 % des défis, bonus 5 % par étoile,
+  prime de niveau 12 %, fin de chapitre du domaine 50 %, soirée 25 %. Cœur d'habitant = 3 × prix du plat × cœurs.
+  Niveaux : `xpNeed` = 60 × 1,38^(niveau − 1). Avant la v7.1, la v6 allait déjà trop vite (1 500 € le jour 1, Bistrot jour 3).
 
 ## Direction artistique (décidée avec Julien le 05/12/2026)
 - Style **« ferme douillette »** : cartoon tout rond et mignon, contours encre `#2E2219`, crème `#FFF6E6`, vert `#5DB443`, bois.
@@ -100,6 +105,8 @@ Chercher avec `grep`, ne pas tout relire (le fichier est long).
 - `node --check` sur le script extrait pour vérifier la syntaxe ; tests de bout en bout dans le navigateur intégré
   (appeler `act('start')` puis `act('go')`, `step(dt,true)`, `mgOpen('frites')`, `serveSit(client,true)`, `endPhase()`…).
   Autre façon rapide : un script de test qui écrit ses résultats dans `document.title`, lu avec `--dump-dom` en headless.
+- **Robot d'équilibrage** : coller `outils/robot-equilibrage.html` juste avant `</body>` d'une copie, ouvrir avec
+  `?test=bot&days=20` (`&skill=0.7` pour un joueur moyen), `--virtual-time-budget=40000` ; une ligne par jour dans le titre.
 - Le navigateur intégré ne recharge pas une page déjà ouverte à la même adresse : fermer l'onglet puis rouvrir.
 
 ## Revenir en arrière

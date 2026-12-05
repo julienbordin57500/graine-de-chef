@@ -1000,7 +1000,7 @@ const DAYSEC=180;
 const newToday=rep=>({xp:0,keys:0,vil:0,nx:0,team:0,gift:0,night:0,crows:0,cafe:0,gold:0,stars:0,bonus:0,harvest:0,market:0,cooked:0,served:0,money:0,dish:0,tips:0,lost:0,burnt:0,best:0,perfect:0,order:0,orderFail:false,rep0:rep||0});
 function fresh(){
   const inv={},prices={};[...RAW,...DISHES].forEach(k=>inv[k]=0);DISHES.forEach(k=>prices[k]=1);
-  return {v:7,keys:0,reno:{},vil:{},tut:{},tutOff:false,night:null,xp:0,lvl:1,mast:{},defis:[],defAll:false,gift:{last:'',streak:0},money:0,rep:0,palier:0,stars:0,inv,prices,unlockedItems:{patate:true},unlockedRecipes:{frites:true},
+  return {v:7,keys:0,reno:{},vil:{},tut:{},tutOff:false,legacy:false,night:null,xp:0,lvl:1,mast:{},defis:[],defAll:false,gift:{last:'',streak:0},money:0,rep:0,palier:0,stars:0,inv,prices,unlockedItems:{patate:true},unlockedRecipes:{frites:true},
     machines:{},commis:{},cook:{},boost:{},carte:['frites'],tools:0,tables:0,deco:0,vitrine:0,serveur:0,
     day:1,phase:'pause',next:'matin',pt:0,queue:[],coins:[],qNo:1,offer:null,combo:0,rush:0,svT:0,acc:0,
     ev:null,orders:[],order:null,deal:null,yday:{dish:0,served:0,harvest:0,cooked:0},today:newToday(0),
@@ -1012,7 +1012,7 @@ function load(){
     for(const k in d){if(s[k]===undefined)continue;if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))Object.assign(d[k],s[k]);else d[k]=s[k];}
     if(Array.isArray(s.tickets))s.tickets.forEach(t=>{if(d.inv[t.d]!=null)d.inv[t.d]+=1;});
     if(!(s.v>=4)){d.queue.forEach(c=>{if(d.inv[c.d]!=null&&c.st!=='eat')d.inv[c.d]+=1;});d.queue=[];d.coins=[];d.v=4;}
-    d.queue.forEach(c=>{if(c.k==='marchand')c.k='normal';c.neg=false;});if(d.offer)d.offer.neg=false;if(!(s.v>=7)&&s.day>1)d.tutOff=true;d.v=7;
+    d.queue.forEach(c=>{if(c.k==='marchand')c.k='normal';c.neg=false;});if(d.offer)d.offer.neg=false;if(!(s.v>=7)&&s.day>1)d.tutOff=true;if(s.legacy==null&&s.day>1&&(!(s.v>=7)||(s.tutOff&&!(s.tut&&s.tut.gift))))d.legacy=true;d.v=7;
     if(d.phase!=='pause'&&!PH[d.phase]){d.phase='pause';d.next='plan';}
     if(d.phase==='pause'&&!PH[d.next])d.next='plan';
     return d;}catch(e){return d;}
@@ -1085,7 +1085,8 @@ const LVU=[
   {l:13,k:'chandelles',ic:'candle',n:'Le dîner aux chandelles',d:'Peu de clients, mais ils paient double.'}
 ];
 const LVL={};LVU.forEach(u=>LVL[u.k]=u.l);
-const unl=k=>S.lvl>=(LVL[k]||1);
+const V6K=new Set(['defis','crow','panier','cafe','pfs','gold']);
+const unl=k=>S.lvl>=(LVL[k]||1)||(!!S.legacy&&V6K.has(k));
 const phT=p=>PH[p].t*(S.day===1&&!S.tutOff?.5:1);
 const timed=()=>!!(PH[S.phase]&&PH[S.phase].t);
 /* Le domaine de Mamie : 4 chapitres de 4 rénovations, payées en clés */
@@ -1119,7 +1120,7 @@ const chapDone=i=>RENO[i].it.every((x,j)=>S.reno[i+'-'+j]);
 const curChap=()=>{let i=0;while(i<RENO.length&&chapDone(i))i++;return i;};
 const chapOpen=i=>i<RENO.length&&S.lvl>=RENO[i].lv&&(i===0||chapDone(i-1));
 const canReno=()=>{if(!unl('domaine')||timed())return false;const i=curChap();return chapOpen(i)&&RENO[i].it.some((x,j)=>!S.reno[i+'-'+j]&&S.keys>=x.c);};
-const ROUTE=()=>[...LVU,...RENO.slice(1).map((c,i)=>({l:c.lv,k:'ch'+(i+2),ic:'house',n:`Domaine : ${c.n.charAt(0).toLowerCase()+c.n.slice(1)}`,d:`Le chapitre ${i+2} des rénovations de Mamie.`}))].sort((a,b)=>a.l-b.l);
+const ROUTE=()=>[...LVU.filter(u=>!(S.legacy&&V6K.has(u.k))),...RENO.slice(1).map((c,i)=>({l:c.lv,k:'ch'+(i+2),ic:'house',n:`Domaine : ${c.n.charAt(0).toLowerCase()+c.n.slice(1)}`,d:`Le chapitre ${i+2} des rénovations de Mamie.`}))].sort((a,b)=>a.l-b.l);
 /* Les soirées spéciales */
 const NIGHTS={
   mariage:{n:'Le mariage du village',sn:'Mariage',ic:'heart',c:'#FFC3D8',d:n=>`Grosse foule ce soir, et presque tous veulent : ${REC[n.x].n.toLowerCase()}. Prépares-en beaucoup !`,o:n=>`sers ${n.q} × ${REC[n.x].n.toLowerCase()}`,p:()=>S.today.nx||0},
@@ -1201,7 +1202,7 @@ function rollNight(){
   S.night=null;if(!unl('nuits')||S.day<3||Math.random()>.45)return;
   const ks=['mariage','habitants'];if(unl('match'))ks.push('match');if(unl('chandelles'))ks.push('chandelles');
   const k=ks[Math.random()*ks.length|0],ds=S.carte.filter(id=>inSeason(id));if(!ds.length)return;
-  const y=S.yday.served||0,n={k,done:false,b:0,r:r5((S.yday.dish||0)*.3+50)};
+  const y=S.yday.served||0,n={k,done:false,b:0,r:r5((S.yday.dish||0)*.25+50)};
   if(k==='mariage'){n.x=ds[Math.random()*ds.length|0];n.q=r5(Math.max(10,y*.4));}
   else if(k==='match')n.q=r5(Math.max(15,y*1.1));
   else if(k==='habitants')n.q=4;else n.q=3;
@@ -1226,14 +1227,14 @@ function rollDefis(){
   S.defAll=false;S.defis=[];if(S.day<2||!unl('defis'))return;
   const pick=a=>a[Math.random()*a.length|0],base=Math.max(40,S.yday.dish||0);
   const ks=[pick(['harvest','harvest','gold','crows']),pick(['perfect','cooked']),pick(S.orders.length?['served','best','stars','order']:['served','best','stars'])];
-  S.defis=ks.map(k=>({k,q:DEFT[k].q(),r:Math.max(30,r5(base*U01(.12,.2))),done:false,cl:false}));
+  S.defis=ks.map(k=>({k,q:DEFT[k].q(),r:Math.max(30,r5(base*U01(.06,.1))),done:false,cl:false}));
 }
 function defCheck(){if(!S.defis||!S.defis.length)return;
   for(const d of S.defis)if(!d.done&&DEFT[d.k].p()>=d.q){d.done=true;Snd.fanfare();toast(`Défi réussi : ${DEFT[d.k].n(d.q)}`);}}
 const defAllR=()=>r5(S.defis.reduce((s,d)=>s+d.r,0)*.5);
 const coinFx=(el,n)=>{if(!el||!el.isConnected)return;const r=el.getBoundingClientRect();flyText(r.left+r.width/2,r.top,`+${eur(n)}`,'gold');spark(r.left+r.width/2,r.top+r.height/2,12,'gold');};
 const reDef=()=>{if($('#sheet .pboard'))sheetPlan();else sheetDefis();};
-function defClaim(i,el){const d=S.defis[i];if(!d||!d.done||d.cl)return;coinFx(el,d.r);d.cl=true;credit(d.r,false);giveKeys(1);gainXP(15);Snd.buy();save();reDef();}
+function defClaim(i,el){const d=S.defis[i];if(!d||!d.done||d.cl)return;coinFx(el,d.r);d.cl=true;credit(d.r,false);gainXP(15);Snd.buy();save();reDef();}
 function defAllClaim(el){if(S.defAll||!S.defis.length||!S.defis.every(d=>d.cl))return;const b=defAllR();coinFx(el,b);S.defAll=true;credit(b,false);S.rep+=3;giveKeys(2);gainXP(30);Snd.fanfare();save();reDef();toast(`Coffre du chef : +${eur(b)}, 2 clés et +3 de réputation`);}
 /* Le cadeau du jour (jours réels d'affilée, 7 cases) */
 const dayStr=d=>d.toDateString();
@@ -1243,7 +1244,7 @@ const giftVal=n=>{const b=Math.max(50,r5((S.yday.dish||0)*.2));return n===7?b*10
 function giftClaim(el){if(!giftDue())return;const n=giftNext(),v=giftVal(n);coinFx(el,v);S.gift={last:dayStr(new Date()),streak:n};credit(v,false);if(n===7)S.rep+=5;Snd.fanfare();save();closeSheet();
   setTimeout(()=>{if(S.phase==='plan')sheetPlan();else if(S.phase==='pause')showSign(S.next||'plan');},400);}
 /* Progression : niveau de chef, étoiles de recettes, paliers de machines */
-const xpNeed=l=>Math.round(50*Math.pow(1.3,l-1));
+const xpNeed=l=>Math.round(60*Math.pow(1.38,l-1));
 const MST=[0,20,60,150,400,1000];
 const mStars=d=>{const n=(S.mast&&S.mast[d])||0;let k=0;while(k<5&&n>=MST[k+1])k++;return k;};
 const mastMult=d=>1+.1*mStars(d);
@@ -1253,7 +1254,7 @@ const machNext=l=>MMS.find(x=>l<x);
 const mstHTML=(id,c='')=>`<span class="mst${c}">${[0,1,2,3,4].map(i=>`<i${i<mStars(id)?'':' class="off"'}></i>`).join('')}</span>`;
 let lvQ=[],LVDONE=null,xpT=0;
 function gainXP(n){S.xp+=n;S.today.xp=(S.today.xp||0)+n;let up=0;
-  while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++;up++;const l=S.lvl,m=r5(Math.max(50,(S.yday.dish||0)*.25)+15*l),k=l%5===0?3:1,rp=l%5===0?5:0;
+  while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++;up++;const l=S.lvl,m=r5(Math.max(50,(S.yday.dish||0)*.12)+15*l),k=l%5===0?3:1,rp=l%5===0?5:0;
     credit(m,false);S.rep+=rp;giveKeys(k);lvQ.push({l,m,k,rp});}
   const b=$('#setBtn');
   if(!up){if(n>=3&&b){const t=performance.now();if(t-xpT>600){xpT=t;b.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:240,easing:'ease-out'});}}return;}
@@ -1267,7 +1268,7 @@ function lvFlush(done){if(!lvQ.length){if(done)done();return;}LVDONE=done;sheetL
 function giveKeys(n){if(!n)return;S.keys+=n;S.today.keys=(S.today.keys||0)+n;const b=document.querySelector('#nav [data-act="tab:domaine"] .ti');
   if(b&&!document.hidden){const r=b.getBoundingClientRect();flyText(r.left+r.width/2,r.top-4,`+${n} clé${n>1?'s':''}`,'gold');b.animate([{transform:'scale(1)'},{transform:'scale(1.3) rotate(-10deg)'},{transform:'scale(1)'}],{duration:460,easing:'cubic-bezier(.2,.9,.3,1.4)'});}}
 function vilGain(c,sp){const i=c.vil,h0=vilH(i);S.vil[i]=(S.vil[i]||0)+(c.d===vilFav(VIL[i])?2:1)+(sp===2?1:0);S.today.vil=(S.today.vil||0)+1;const h=vilH(i);
-  if(h>h0){const m=r5(Math.max(40,fairOf(c.d)*8*h));credit(m,false);giveKeys(1);Snd.sparkle();toast(`${VIL[i].n} : ${h} cœur${h>1?'s':''} d'amitié ! +${eur(m)} et 1 clé`);}}
+  if(h>h0){const m=r5(Math.max(30,fairOf(c.d)*3*h));credit(m,false);giveKeys(1);Snd.sparkle();toast(`${VIL[i].n} : ${h} cœur${h>1?'s':''} d'amitié ! +${eur(m)} et 1 clé`);}}
 function nightCheck(){const n=S.night;if(!n||n.done||S.phase!=='soir')return;if(NIGHTS[n.k].p()>=n.q){n.done=true;credit(n.r,false);S.today.night=n.r;giveKeys(2);Snd.fanfare();toast(`Soirée réussie ! +${eur(n.r)} et 2 clés`);}}
 function addMast(d,n){if(!n||!REC[d])return;const k0=mStars(d);S.mast[d]=(S.mast[d]||0)+n;const k=mStars(d);
   if(k>k0){Snd.fanfare();toast(`${REC[d].n} : ${k} étoile${k>1?'s':''} ! Prix +${k*10}${NB}%`);}}
@@ -1318,7 +1319,7 @@ function endPhase(){
     for(const c of S.queue){if(c.st==='eat'){credit(c.pay,false,true);S.today.dish+=c.pay;}else S.inv[c.d]+=1;}S.queue=[];
     S.rush=0;S.acc=0;S.stats.days++;
     const T=S.today,tot=T.served+T.lost,ra=tot?T.served/tot:0;T.stars=!tot?0:ra>=.9?3:ra>=.7?2:ra>=.4?1:0;
-    T.bonus=Math.round(T.dish*.1*T.stars);if(T.bonus)credit(T.bonus,false);giveKeys(T.stars===3?2:T.stars===2?1:0);if(S.day===1&&!S.tut.gift){S.tut.gift=1;T.gift=2;giveKeys(2);}nightCheck();gainXP(T.stars*5);
+    T.bonus=Math.round(T.dish*.05*T.stars);if(T.bonus)credit(T.bonus,false);giveKeys(T.stars===3?1:0);if(S.day===1&&!S.tut.gift){S.tut.gift=1;T.gift=2;giveKeys(2);}nightCheck();gainXP(T.stars*5);
     if(S.order&&!S.order.done){S.rep=Math.max(0,S.rep-2);S.today.orderFail=true;}
     S.yday={dish:T.dish,served:T.served,harvest:T.harvest,cooked:T.cooked};S.day++;defCheck();
   }
@@ -2123,7 +2124,7 @@ function vDomaine(){
   const fin=RENO.map((c,i)=>i).filter(chapDone);
   if(fin.length)h+=secT('Déjà rénové')+'<div class="list">'+fin.map(i=>`<div class="card"><div class="row"><div class="med">${ik('house')}</div><div class="grow"><div class="nm">${RENO[i].n}</div><div class="ds">${aggTxt(RENO[i].it)}</div></div></div></div>`).join('')+'</div>';
   h+=secT('Les habitants')+(unl('vil')?villAlbum()+`<p class="note c pill" style="margin-top:12px">Sers vite un habitant, et son plat préféré : son amitié grandit. Chaque cœur rapporte une prime et une clé.</p>`:pill(`Au niveau ${LVL.vil}, les habitants du village viendront manger chez toi.`));
-  h+=pill(`Gagne des clés avec les défis, le coffre du chef, les services 2 et 3 étoiles, les niveaux et les commandes du village.`);
+  h+=pill(`Gagne des clés avec le coffre du chef, les services 3 étoiles, les niveaux, les commandes du village et les soirées spéciales.`);
   return h;
 }
 function renoBuy(k){const[i,j]=k.split('-').map(Number),c=RENO[i],x=c&&c.it[j];if(!x||S.reno[k]||!chapOpen(i)||timed()||S.keys<x.c)return;
@@ -2131,7 +2132,7 @@ function renoBuy(k){const[i,j]=k.split('-').map(Number),c=RENO[i],x=c&&c.it[j];i
   const card=document.querySelector(`[data-reno="${k}"]`);
   if(card){card.animate([{transform:'scale(.88)'},{transform:'scale(1.08)'},{transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.9,.3,1.4)'});const r=card.getBoundingClientRect();spark(r.left+r.width/2,r.top+r.height/2,16,'gold');flyText(r.left+r.width/2,r.top+24,bonTxt(x),'gold');}
   gainXP(8*x.c);
-  if(chapDone(i)){const m=r5(Math.max(300,(S.yday.dish||0)*1.5)),nx=RENO[i+1];credit(m,false);S.rep+=10;domSay='';save();
+  if(chapDone(i)){const m=r5(Math.max(200,(S.yday.dish||0)*.5)),nx=RENO[i+1];credit(m,false);S.rep+=10;domSay='';save();
     const say=()=>{if($('#sheet.on')){setTimeout(say,400);return;}talk([c.end,`Tiens, pour te remercier : ${eur(m)} et +10 de réputation.${nx?` Prochain chantier : ${nx.n.charAt(0).toLowerCase()+nx.n.slice(1)}${S.lvl<nx.lv?`, quand tu seras niveau ${nx.lv}`:''}.`:''}`],()=>{if(tab==='domaine')renderTab(true);},{last:'Merci Mamie'});};setTimeout(say,900);}
 }
 
@@ -2144,7 +2145,7 @@ const TUT={
   plan:()=>['Bravo pour ta première journée ! À partir d\'aujourd\'hui, c\'est pour de vrai : les journées durent plus longtemps.','Chaque matin, c\'est le marché. Tu achètes parcelles, machines, commis et recettes. Pas de chrono : prends ton temps.',unl('domaine')?'Et j\'ai une surprise : avec les clés que je t\'ai données, va voir l\'onglet Domaine. On va retaper ma ferme ensemble !':'Gagne des niveaux de chef : à chaque niveau, quelque chose de nouveau s\'ouvre.']
 };
 const TUTB={matin:'Au potager !',aprem:'En cuisine !',soir:'J\'ouvre le resto',plan:'Au marché !'};
-const DOMT=['Voilà mon domaine… Il a connu des jours meilleurs, hein ?','Chaque rénovation coûte des clés. Tu en gagnes avec les défis, les services 2 et 3 étoiles, les niveaux et les commandes du village.','Et chaque rénovation rend la ferme ou l\'auberge plus efficace, pour toujours. Allez, au travail !'];
+const DOMT=['Voilà mon domaine… Il a connu des jours meilleurs, hein ?','Chaque rénovation coûte des clés. Tu en gagnes avec le coffre des défis, les services 3 étoiles, les niveaux, les commandes et les soirées.','Et chaque rénovation rend la ferme ou l\'auberge plus efficace, pour toujours. Allez, au travail !'];
 const tutOn=p=>!S.tutOff&&!!TUT[p]&&!S.tut[p]&&(p==='plan'?S.day===2:S.day===1);
 function tutWelcome(){if(S.tutOff){showSign(S.next||'matin');return;}talk([...WELC,...TUT.matin],()=>{S.tut.matin=1;startPhase('matin');},{skip:true,last:TUTB.matin});}
 let TALK=null,tkT=0;
@@ -2310,7 +2311,7 @@ function pay(c){if(S.money>=c){S.money-=c;return true;}Snd.no();return false;}
 function bought(k){useDeal(k);Snd.buy();renderTab();celebrate(k);refreshPlan();}
 function upgradePalier(){const nx=PAL[S.palier+1];if(!nx||S.rep<nx.rep||!pay(nx.cost))return;S.palier++;Snd.fanfare();save();renderAll();
   openSheet(`<div class="center">${logo(96)}<h2>Bienvenue ${nx.a}</h2><p class="sub" style="font-size:15px">De nouvelles cultures, machines et recettes t'attendent. Ta carte peut maintenant proposer ${slots()} plats.</p><button class="btn wide" data-act="close">Super</button></div>`);}
-function doPrestige(){const g=prestGain();if(g<1)return;const o=S.stats,k={stars:S.stars+g,music:S.music,sound:S.sound},kp={lvl:S.lvl,xp:S.xp,reno:S.reno,vil:S.vil,keys:S.keys,tut:S.tut,gift:S.gift};
+function doPrestige(){const g=prestGain();if(g<1)return;const o=S.stats,k={stars:S.stars+g,music:S.music,sound:S.sound},kp={legacy:S.legacy,lvl:S.lvl,xp:S.xp,reno:S.reno,vil:S.vil,keys:S.keys,tut:S.tut,gift:S.gift};
   S=fresh();Object.assign(S,kp,{tutOff:true,stars:k.stars,music:k.music,sound:k.sound,seen:true});BONC=null;
   Object.assign(S.stats,{earnAll:o.earnAll,prest:(o.prest||0)+1,sold:o.sold,cooked:o.cooked,harvest:o.harvest,customers:o.customers,best:o.best||0,days:o.days||0});
   goldVeg=null;overEv=null;save();closeSheet();tab='potager';document.body.dataset.tab=tab;renderAll();
