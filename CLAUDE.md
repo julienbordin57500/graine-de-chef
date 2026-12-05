@@ -26,6 +26,25 @@ Jeu idle / clicker de Julien (pour lui seul pour l'instant), sur iPhone dans Saf
   jauge sur chaque bac) : fini les 200 patates le jour 1. **Cuisine sans mini-jeu** : on tapote un poste (`cookTap`, 4 tapes par plat simple),
   les commis cuisinent seuls. Niveau 9 : « Le coup de main » (tape double) remplace les séries « Parfait ».
 - Correctif : deux fermetures de fenêtre coup sur coup vidaient la fenêtre suivante (`closeSheet`).
+- **Service du soir plein écran** (`v9d.js`) : pendant le service, la barre du bas disparaît (`body.svcfull`), sous-onglets
+  Le service / La carte / Aménager (`salleSub`, `salleSeg`) ; la carte et l'aménagement **mettent le service en pause**.
+  **Le passe** (`passHTML`, `PASS`) : toucher un plat puis le client qui le veut (ou l'inverse) ; un seul plat = toucher le client ;
+  mauvais plat (`wrongDish`) = série à zéro et patience −1,5 s. Clients **pressés** (pourboire ×2) et **indécis** (changent d'avis une fois).
+- **Bug des rectangles** derrière les clients : c'étaient les styles `.k-noel` / `.k-riche` (fond des fiches) appliqués aux clients de la salle
+  → `.cust.k-noel,.cust.k-riche{background:none}`. Les plats des bulles sont dessinés sans masque (`artF`).
+- **Ma salle** (`v9e.js`, `sheetDeco`, `S.look`, `S.own`) : nom du resto sur toutes les enseignes (`restoName`), nappes, murs ;
+  14 objets (`DECO`) sur les tables / dans le coin / au plafond, chacun un petit bonus (passe par `bon()` → `decoB`).
+- **Demandes des villageois** (`S.req`, `reqRoll`, `reqCard`) : une histoire, 3 jours de délai, livrée depuis la salle ; récompense =
+  argent, amitié, et un **cadeau unique** pour la salle (`GIFT`, un par habitant ; une clé s'il est déjà reçu).
+- **Concours du dimanche** (`v9f.js`, vrai calendrier ; `?dimanche=1` pour tester) : 3 juges au service (bulle dorée), jusqu'à 4 étoiles
+  chacun ; or 10 / argent 7 / bronze 4 sur 12 (`MED`) ; médailles au mur de la salle et dans `S.cnt.med`.
+- **Météo** (`v9g.js`, `S.wx`, `WX`, tirée chaque matin selon la saison, au tableau du marché) : soleil (+ clients), pluie (repousse
+  ×1,35, − clients, son de pluie), orage (pourboires ×1,3, tonnerre), brouillard (pas de corbeaux), neige (patience ×1,2). Calque `#wx`.
+- **Carte du village** (`v9h.js`, Domaine › « Voir la carte du village », `sheetMap`) : 8 maisons, fiche de l'habitant, point rose = demande.
+- **Animaux** (léger, `v9i.js`) : vrais cris à la récolte des œufs, de la viande, du fromage, des truffes, et basse-cour au potager.
+- XP : la récolte donne 0,6 par tape, chaque plat cuisiné 2 (la récolte étant plus rare, le niveau 2 reste atteint le jour 1).
+- Tests : `outils/tests/e2e.sh "t9k=1&demo=1"` (service), `t9e` (déco, demandes), `t9f` (+`&dimanche=1`), `t9h` (météo), `t9i` (carte),
+  avec `WS=390,844` devant et `inject-v9.txt 9000` derrière.
 
 ## Le jeu (v8, 05/12/2026)
 Chaque journée = **le marché** (sans chrono), puis trois temps courts (durées dans `PH`, section « Données du jeu »).

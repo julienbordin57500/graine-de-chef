@@ -4,8 +4,9 @@
 ## v9 — nuit du 05 au 06/12/2026
 Demandé par Julien : vraie appli plein écran qui marche sans réseau, sauvegarde par code, réglages et carnet de Mamie, option
 « Enchaîner », vrais bruitages et musique lofi libres de droits, récolte et cuisine dans le même moment (fin des mini-jeux),
-récolte rééquilibrée (les légumes repoussent). Suite prévue : service plein écran avec le passe, demandes des habitants, déco de la salle,
-concours du dimanche, animaux, météo, carte du village.
+récolte rééquilibrée (les légumes repoussent). Puis, la même nuit : service du soir plein écran avec le passe (le bon plat au bon client, clients pressés et indécis),
+vrai bug des rectangles corrigé, « Ma salle » (nom du resto, nappes, murs, objets), demandes des villageois avec cadeaux uniques,
+concours du dimanche (médailles), météo du jour, carte du village, cris des animaux.
 
 ## 05/12/2026 — v8 : décors vivants, domaine visible, salles par palier, scènes et nouveaux dessins
 - Demande de Julien : « améliore l'esthétique, que ce soit très joli, que ça donne envie de voir », puis « améliorer les graphismes ».
