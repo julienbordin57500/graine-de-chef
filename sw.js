@@ -1,5 +1,5 @@
 /* Graine de Chef : fonctionne sans réseau. Fichier écrit par outils/v9/build.py (ne pas modifier sw.js à la main). */
-const V='gdc-9dbb8f68',MUS='gdc-musique',POL='gdc-polices';
+const V='gdc-a05a3b73',MUS='gdc-musique',POL='gdc-polices';
 const CORE=['./','index.html','manifest.webmanifest','apple-touch-icon.png','icone-192.png','icone-512.png','sons/amb-cuisine.m4a','sons/amb-grillons.m4a','sons/amb-oiseaux.m4a','sons/amb-pluie.m4a','sons/amb-salle.m4a','sons/assiette.mp3','sons/banjo.mp3','sons/bouchon.mp3','sons/bravo.mp3','sons/caisse.mp3','sons/clic.mp3','sons/cloche.mp3','sons/cochon.mp3','sons/coq.mp3','sons/corbeau.mp3','sons/couteau1.mp3','sons/couteau2.mp3','sons/erreur.mp3','sons/fee.mp3','sons/friture.mp3','sons/livre-ferme.mp3','sons/livre.mp3','sons/minuteur.mp3','sons/page1.mp3','sons/page2.mp3','sons/papier1.mp3','sons/papier2.mp3','sons/pieces.mp3','sons/porte.mp3','sons/poule.mp3','sons/recolte1.mp3','sons/recolte2.mp3','sons/toc.mp3','sons/tonnerre.mp3','sons/vache.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('gdc-')&&k!==V&&k!==MUS&&k!==POL).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

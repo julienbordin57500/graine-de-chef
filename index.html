@@ -435,7 +435,7 @@ body[data-phase=soir] #tint{background:#1F2257;opacity:.45}
 .k-critique .btag{background:#E8E2D0}.k-marchand .btag{background:#CFE8EE}.k-noel .btag{background:#FF8F80}
 .cust.want .bub{background:#E1F5D3;border-color:var(--greenD);animation:hop2 .4s ease-in-out infinite alternate}
 .cust.hov .bub{background:#C7EDAE;transform:scale(1.15)}
-.cust.mad .cs{filter:saturate(.5)}
+.cust.mad .cs{opacity:.82}
 .cust[data-st=eat] .cs{animation:munch .3s ease-in-out infinite alternate}
 .cust .say{display:none;position:absolute;left:32px;top:-6px;padding:2px 8px;background:#fff;border:2.5px solid var(--ink);border-radius:10px 10px 10px 3px;font:14px var(--fT);white-space:nowrap}
 .cust.talk .say{display:block}
@@ -717,6 +717,30 @@ body.calm #bg *,body.calm .dhero *,body.calm .msc *,body.calm .plot .crop,body.c
 .rp>i.low{background:#F2A65A}
 .plot:has(.rp>i.low) .crop{opacity:.5;transition:opacity .3s}
 .st[data-cook]{cursor:pointer;touch-action:manipulation}
+/* ===== v9 : service du soir en plein écran ===== */
+body.svcfull .tabs{display:none}
+body.svcfull #screen{overflow:hidden;display:flex;flex-direction:column;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
+body.svcfull #screen>.pseg{flex:none;margin-bottom:8px}
+body.svcfull .hall{flex:1;height:auto;min-height:260px;margin-top:6px}
+.sseg button{position:relative}
+.sdot{font-size:0;position:absolute;top:6px;right:10px;width:10px;height:10px;border-radius:50%;background:#E5483B;border:2px solid var(--ink)}
+.sdot:empty{display:none}
+.svc2{flex:none;display:flex;align-items:center;gap:8px;padding:0 2px;font:16px var(--fT);color:#fff}
+.svc2 .o2{white-space:nowrap}
+.pass2{flex:none;margin-top:12px;background:#C9D3D8;border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);padding:6px 10px 10px}
+.p2h{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.p2t{font:17px var(--fT);color:var(--cream);flex:none}
+.p2s{font:500 12.5px/1.2 var(--f);color:var(--ink);opacity:.75}
+.p2k{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tok2{position:relative;width:62px;height:62px;padding:9px;background:#fff;border:3px solid var(--ink);border-radius:50%;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 7px #DDE3E7,0 4px 0 var(--ink);transition:transform .14s,background .14s;touch-action:manipulation}
+.tok2 svg{width:100%;height:100%;display:block}
+.tok2 b{position:absolute;right:-6px;bottom:-6px;min-width:24px;height:24px;padding:0 5px;border-radius:12px;background:var(--cream);border:2.5px solid var(--ink);font:13px/19px var(--fT);color:var(--ink)}
+.tok2.sel{background:#C7EDAE;box-shadow:inset 0 0 0 5px #C7EDAE,inset 0 0 0 7px var(--greenD),0 7px 0 var(--ink);transform:translateY(-6px)}
+.p2k:has(.tok2.sel) .tok2:not(.sel){opacity:.6}
+.cust.want .bub{background:#C7EDAE;border-color:var(--greenD);transform:scale(1.12)}
+.cust.pick .bub{background:#FFE07A;transform:scale(1.15)}
+.cust.pick .cs{transform:translateY(-4px)}
+body.svcfull .nban{margin-bottom:6px}
 </style>
 </head>
 <body data-tab="potager">
@@ -1685,6 +1709,7 @@ function arrive(){
   const price=priceOf(d),fair=fairOf(d);
   if(v<0&&(k==='normal'||k==='riche')){const max=k==='riche'?fair*2.2:fair*(.8+Math.random()*.8);
     if(price>max){S.rep=Math.max(0,S.rep-.2);visitor('Trop cher',k);return;}}
+  if(v<0&&k==='normal'&&unl('defis')){const y=Math.random();if(y<.12)k='presse';else if(y<.2&&avail.length>1)k='indecis';}
   S.inv[d]-=1;
   const c={id:S.qNo++,k,d,price,t:WAITP,max:WAITP,seed:v>=0?VIL[v].seed:Math.random()*1e9|0,seat:-1,st:'wait'};if(v>=0)c.vil=v;
   S.queue.push(c);hallSync();Snd.bell();
@@ -1704,8 +1729,8 @@ function serveSit(c,fly){
   if(c.k==='riche')pay=Math.round(pay*1.3);
   if(c.k==='noel')pay*=3;
   if(c.k==='critique'){if(r<=1.001){rep+=5;toast('Le critique a adoré : +5 de réputation');}else{S.rep=Math.max(0,S.rep-3);toast('Le critique trouve ça trop cher : −3 de réputation');}}
-  const f=c.t/c.max,sp=f>.72?2:f>.4?1:0;let tip=sp?Math.round(pay*Math.min(.6,(sp===2?.15:.05)+.025*S.combo)*bon('tip')):0;if(S.rush>0){tip*=2;pay*=2;}
-  if(fly){const tk=document.querySelector(`.tok[data-dish="${c.d}"]`),ce=custEl(c);if(tk&&ce)flyDish(c.d,tk,ce);}
+  const f=c.t/c.max,sp=f>.72?2:f>.4?1:0;let tip=sp?Math.round(pay*Math.min(.6,(sp===2?.15:.05)+.025*S.combo)*bon('tip')):0;if(c.k==='presse'&&sp)tip=Math.round(tip*2+pay*.2);if(S.rush>0){tip*=2;pay*=2;}
+  if(fly){const tk=document.querySelector(`.tok2[data-dish="${c.d}"],.tok[data-dish="${c.d}"]`),ce=custEl(c);if(tk&&ce)flyDish(c.d,tk,ce);}
   if(c.vil!=null)vilGain(c,sp);
   Snd.plate();served(c,pay,tip,rep,sp===2?' Éclair !':sp===1?' Rapide':'');
 }
@@ -2083,7 +2108,7 @@ function hallSync(goneId,instant){
   const h=$('.hall');if(!h)return;let w=0;const seen=new Set();
   for(const c of S.queue){seen.add(c.id);let el=h.querySelector(`.cust[data-cid="${c.id}"]`);
     if(!el){el=document.createElement('div');el.className='cust k-'+c.k;el.dataset.cid=c.id;
-      el.innerHTML=`<div class="cs">${custSVG(c.seed,c.vil!=null?'v'+c.vil:c.k)}</div><div class="bub">${art(c.d)}<span class="pb"><i data-bar="q:${c.id}"></i></span>${c.vil!=null?`<span class="btag v">${VIL[c.vil].n}</span>`:TAG[c.k]?`<span class="btag">${TAG[c.k]}</span>`:''}</div>`;
+      el.innerHTML=`<div class="cs">${custSVG(c.seed,c.vil!=null?'v'+c.vil:c.k)}</div><div class="bub">${artF(c.d)}<span class="pb"><i data-bar="q:${c.id}"></i></span>${c.vil!=null?`<span class="btag v">${VIL[c.vil].n}</span>`:TAG[c.k]?`<span class="btag">${TAG[c.k]}</span>`:''}</div>`;
       h.appendChild(el);if(!instant){placeEl(el,ENTRY);el.style.opacity=0;el.offsetWidth;el.style.opacity=1;}}
     const p=c.st==='wait'?DOORP[Math.min(w++,1)]:SEATP[c.seat];
     if(placeEl(el,p)&&!instant)walkEl(el);
@@ -2093,7 +2118,7 @@ function hallSync(goneId,instant){
     if(instant){el.remove();return;}walkEl(el);placeEl(el,ENTRY);el.style.opacity=0;setTimeout(()=>el.remove(),800);});
   for(let s=0;s<6;s++){const t=h.querySelector(`.tbl[data-seat="${s}"]`);if(!t)continue;
     const eat=S.queue.find(c=>c.seat===s&&c.st==='eat'),pl=t.querySelector('.plate'),key=eat?eat.d:'';
-    if(pl._k!==key){pl._k=key;pl.innerHTML=eat?art(eat.d)+'<i class="stm"></i><i class="stm s2"></i>':'';if(eat&&!instant)pl.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:240,easing:'cubic-bezier(.2,.9,.3,1.3)'});}
+    if(pl._k!==key){pl._k=key;pl.innerHTML=eat?artF(eat.d)+'<i class="stm"></i><i class="stm s2"></i>':'';if(eat&&!instant)pl.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:240,easing:'cubic-bezier(.2,.9,.3,1.3)'});}
     const sc=S.queue.find(c=>c.seat===s&&(c.st==='sit'||c.st==='eat')),hk=sc?sc.id+':'+sc.st:'',hd=t.querySelector('.hands');
     if(hd&&hd._k!==hk){const was=(hd._k||'').split(':')[0];hd._k=hk;clearTimeout(hd._t);const f=()=>{hd.innerHTML=sc?handsSVG(skinOf(sc.seed),sc.st==='eat'):'';};
       if(sc&&!instant&&was!==String(sc.id))hd._t=setTimeout(f,700);else f();}
@@ -2121,7 +2146,7 @@ function visitor(txt,k){
   setTimeout(()=>{el.remove();visN--;},2900);
 }
 function flyDish(d,from,to){
-  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),f=document.createElement('div');f.className='flyd';f.innerHTML=art(d);document.body.appendChild(f);
+  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),f=document.createElement('div');f.className='flyd';f.innerHTML=artF(d);document.body.appendChild(f);
   const x0=a.left+a.width/2-20,y0=a.top+a.height/2-20,x1=b.left+b.width/2-20,y1=b.top+b.height*.7-20;
   f.animate([{transform:`translate(${x0}px,${y0}px)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-60}px) scale(1.2)`},{transform:`translate(${x1}px,${y1}px) scale(.7)`,opacity:.9}],{duration:450,easing:'ease-in-out'}).onfinish=()=>f.remove();
 }
@@ -2330,7 +2355,7 @@ function harvest(id,el,e){
   const g=!!goldVeg&&goldVeg.id===id;if(g){goldVeg=null;S.today.gold=(S.today.gold||0)+1;}
   if(crow&&crow.id===id)crowChase(el);
   let a=tapYield(id)*(g?20:1);if(bkF>0)a*=2;else if(unl('panier')&&++bk>=40){bk=0;bkF=6;Snd.fanfare();toast('Récolte folle ! Pendant 6 s, rien ne s\'épuise et chaque tape compte double');}
-  S.inv[id]+=a;S.stats.harvest+=a;S.today.harvest+=a;Snd.pop();gainXP(.25);if(g){Snd.sparkle();toast('Récolte en or !');}
+  S.inv[id]+=a;S.stats.harvest+=a;S.today.harvest+=a;Snd.pop();gainXP(.6);if(g){Snd.sparkle();toast('Récolte en or !');}
   const c=el.querySelector('.crop');if(c)c.animate([{transform:'scale(1)'},{transform:'scale(1.14,.84)'},{transform:'scale(.94,1.1)'},{transform:'scale(1)'}],{duration:300,easing:'ease-out'});
   const rc=el.getBoundingClientRect(),f=document.createElement('div');f.className='float o2'+(g?' gold':'');f.textContent=(g?'En or ! +':'+')+fmtN(a);
   f.style.left=(e.clientX-rc.left)+'px';f.style.top=(e.clientY-rc.top)+'px';el.appendChild(f);
@@ -3027,7 +3052,7 @@ function cookTap(id,el,e){
   const g=MGT[id]||'cuire';if(g==='couper')Snd.chop();else if(g==='assembler')Snd.plate(.7);else{Snd.sizzle();Snd.tick();}
   const art=el.querySelector('.st-art');if(art)art.animate([{transform:'scale(1)'},{transform:'scale(1.06,.94)'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'});
   if(e&&e.clientX!=null)spark(e.clientX,e.clientY,made?8:3,made?'gold':null);
-  if(made){gainXP(made);const rc=el.getBoundingClientRect();flyText(rc.left+rc.width/2,rc.top+20,`+${made} ${made>1?'plats':'plat'}`,'good');}
+  if(made){gainXP(made*2);const rc=el.getBoundingClientRect();flyText(rc.left+rc.width/2,rc.top+20,`+${made} ${made>1?'plats':'plat'}`,'good');}
   update();}
 document.addEventListener('pointerdown',e=>{const st=e.target.closest('[data-cook]');if(st&&!e.target.closest('.ovb,button'))cookTap(st.dataset.cook,st,e);});
 /* L'équipe fait la production à ta place (deux fois moins bien) */
@@ -3051,6 +3076,63 @@ if(S.phase==='pause'&&S.next==='aprem')S.next='soir';
 CARNET[0][2]='Chaque jour : le marché (sans chrono), puis la production le matin (récolte et cuisine en même temps) et le service le soir. Le chrono ne part qu\'au bouton de la pancarte, et il s\'arrête dès qu\'une fenêtre est ouverte.';
 CARNET[2][2]='Tapote les parcelles. Les légumes mûrs repoussent tout seuls (la jauge sous chaque parcelle) : passe d\'une parcelle à l\'autre. Chasse les corbeaux. Le légume en or vaut vingt fois plus.';
 CARNET[3][2]='Pendant la production, tapote un poste : chaque tape fait avancer la cuisson. Tes commis cuisinent aussi tout seuls, toute la journée. Une casserole déborde ? Touche-la vite.';
+/* ===== v9 : le service en plein écran, le passe (le bon plat au bon client), clients pressés et indécis ===== */
+let salleSub='salle',PASS={d:null,c:null};
+/* Dessin d'un plat sans l'ombre par masque : dans Safari, le masque ratait parfois et laissait un carré sombre derrière les bulles */
+const artF=id=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ART[id]}</svg>`;
+function salleSeg(){const svc=S.phase==='soir',L=[['salle',svc?'Le service':'La salle','cloche'],['carte','La carte','list']];if(shopOpen())L.push(['amen','Aménager','deco']);
+  return `<div class="pseg sseg">${L.map(([k,n,i])=>`<button class="${salleSub===k?'on':''}" data-act="ssub:${k}">${ik(i)}<span>${n}</span>${k==='carte'?'<i class="sdot" data-u="odot"></i>':''}</button>`).join('')}</div>`;}
+function boardHTML(){let h=`<div class="board"><div class="bt">La carte<small>${S.carte.length} / ${slots()} plats</small></div>`;
+  for(const id of S.carte)h+=`<div class="brow"><div class="row"><div class="dish">${art(id)}</div><div class="grow"><div class="bn">${REC[id].n}</div><div class="bs">Stock <b data-u="inv:${id}"></b> · vaut ${eur(fairOf(id))}</div></div><button class="xbtn" data-act="carteDel:${id}" aria-label="Retirer de la carte">${li('x')}</button></div>`+
+    `<div class="prow"><span class="pl" data-u="plabel:${id}"></span><div class="stepper"><button class="sbtn" data-act="pminus:${id}" data-can="pminus:${id}" aria-label="Baisser le prix">${li('minus')}</button><b data-u="price:${id}"></b><button class="sbtn" data-act="pplus:${id}" data-can="pplus:${id}" aria-label="Monter le prix">${li('plus')}</button></div></div></div>`;
+  if(!S.carte.length)h+=`<p class="bs" style="text-align:center;margin:12px 0">Ta carte est vide : les clients repartent sans rien.</p>`;
+  if(S.carte.length<slots())h+=`<button class="addb" data-act="carteAdd" data-can="add">${li('plus')}Ajouter un plat</button>`;
+  return h+`</div>`;}
+function hallHTML(){return `<div class="hall go">${hallBG()}`+SEATP.map(([x,y],i)=>`<div class="chr${i<nSeats()?'':' off'}" style="left:${x}%;top:${y}%">${chairSVG()}</div>`).join('')+
+  SEATP.map(([x,y],i)=>`<div class="tbl${i<nSeats()?'':' off'}" data-seat="${i}" style="left:${x}%;top:${y}%">${tableSVG()}<div class="plate"></div><svg class="hands" viewBox="0 0 92 50" aria-hidden="true"></svg><button class="coins" data-coin="${i}" aria-label="Ramasser les pièces"></button></div>`).join('')+`</div>`;}
+function passHTML(){const ds=S.carte;if(ds.length===1)PASS.d=ds[0];if(PASS.d&&!ds.includes(PASS.d))PASS.d=null;
+  return `<div class="pass2"><div class="p2h"><span class="p2t o2">Le passe</span><span class="p2s">${ds.length>1?'Touche un plat, puis le client qui le veut':'Touche un client assis pour le servir'}</span></div><div class="p2k">`+
+    ds.map(d=>`<button class="tok2${PASS.d===d?' sel':''}" data-act="pick:${d}" data-dish="${d}" aria-label="${REC[d].n}">${artF(d)}<b data-u="tok:${d}"></b></button>`).join('')+`</div></div>`;}
+function salleView(){const svc=S.phase==='soir';if(salleSub==='amen'&&!shopOpen())salleSub='salle';let h=salleSeg();
+  if(salleSub==='carte')return h+(svc?`<p class="note c pill">Le service est en pause pendant que tu règles ta carte.</p>`:'')+orderCard()+boardHTML();
+  if(salleSub==='amen')return h+(svc?`<p class="note c pill">Le service est en pause pendant que tu aménages.</p>`:'')+`<div class="list">${upgRow('tables')}${upgRow('serveur')}${upgRow('deco')}${upgRow('vitrine')}</div>`+secT(S.palier<3?'Agrandir':'Nouveau resto')+palierCard();
+  if(svc){if(S.night){const N=NIGHTS[S.night.k];h+=`<div class="nban" style="--nc:${N.c}">${ik(N.ic)}<span data-u="night"></span></div>`;}
+    h+=`<div class="svc2"><span class="o2" data-u="cpm"></span><span class="chipx" data-u="combo"></span><span class="chipx rush" data-u="rush"></span><div class="fv"><i data-bar="fever"></i></div></div>`;
+    return h+hallHTML()+passHTML();}
+  return h+title(PAL[S.palier].n,`<p class="cpm o2" data-u="cpm"></p>`)+goalBar()+`<div class="frame"><div class="scene">${sceneSVG()}</div></div>`+
+    pill(S.carte.length?'Les clients arrivent pendant le service du soir. La carte et les prix se règlent dans « La carte ».':'Ajoute au moins un plat à ta carte, dans « La carte ».')+orderCard()+(shopOpen()?'':shopPill());}
+VIEWS.salle=salleView;
+function svcSync(){document.body.classList.toggle('svcfull',S.phase==='soir'&&tab==='salle'&&salleSub==='salle');}
+const _renderTab=renderTab;renderTab=function(a){_renderTab(a);svcSync();};
+const _renderPhase=renderPhase;renderPhase=function(){_renderPhase();svcSync();};
+const _startPhase=startPhase;startPhase=function(p){if(p==='soir'){salleSub='salle';PASS={d:null,c:null};}_startPhase(p);svcSync();};
+const _phaseStep=phaseStep;phaseStep=function(dt){if(S.phase==='soir'&&tab==='salle'&&salleSub!=='salle'&&!document.hidden)return;_phaseStep(dt);};
+const _U=U;U=function(k){if(k==='odot')return CAN('ord')?'1':'';if(k==='pt'&&S.phase==='soir'&&tab==='salle'&&salleSub!=='salle')return 'Pause';return _U(k);};
+/* Le passe : on choisit le plat, puis le client (ou l'inverse). Avec un seul plat à la carte, on touche juste le client. */
+function passSync(){document.querySelectorAll('.tok2').forEach(b=>b.classList.toggle('sel',b.dataset.dish===PASS.d));
+  document.querySelectorAll('.hall .cust[data-cid]').forEach(el=>{const c=qFind(+el.dataset.cid);const sit=!!c&&c.st==='sit';
+    el.classList.toggle('want',sit&&!!PASS.d&&S.carte.length>1&&c.d===PASS.d);el.classList.toggle('pick',sit&&PASS.c===c.id);});}
+const _hallSync=hallSync;hallSync=function(g,i){_hallSync(g,i);passSync();};
+function wrongDish(c){hallFx(c,'wrong');Snd.no();S.combo=0;c.t=Math.max(.6,c.t-1.5);PASS.c=null;passSync();}
+hallTap=function(e){if(S.phase!=='soir')return;const tg=dropTarget(e.clientX,e.clientY);if(!tg)return;const c=qFind(+tg.dataset.cid);if(!c||c.st!=='sit')return;
+  if(S.carte.length===1||PASS.d===c.d){serveSit(c,true);PASS.c=null;passSync();return;}
+  if(!PASS.d){PASS.c=c.id;passSync();Snd.tap();const t=document.querySelector(`.tok2[data-dish="${c.d}"]`);if(t)t.animate([{transform:'none'},{transform:'translateY(-10px)'},{transform:'none'}],{duration:320,easing:'ease-out'});return;}
+  wrongDish(c);};
+ACT9.pick=d=>{if(PASS.c){const c=qFind(PASS.c);PASS.c=null;if(c&&c.st==='sit'&&S.phase==='soir'){PASS.d=d;if(c.d===d)serveSit(c,true);else wrongDish(c);passSync();return;}}
+  PASS.d=PASS.d===d&&S.carte.length>1?null:d;Snd.plate(.5);passSync();const b=document.querySelector(`.tok2[data-dish="${d}"]`);if(b)b.animate([{transform:'translateY(0)'},{transform:'translateY(-8px) scale(1.06)'},{transform:'translateY(-6px)'}],{duration:220,easing:'ease-out'});};
+ACT9.ssub=k=>{salleSub=k;renderTab();};
+/* Nouveaux clients : pressés (gros pourboire, peu de patience) et indécis (changent d'avis une fois) */
+PAT.presse=5.5;PAT.indecis=10;TAG.presse='Pressé';TAG.indecis='Hésite';
+const _serviceStep=serviceStep;serviceStep=function(dt){_serviceStep(dt);
+  for(const c of S.queue){if(c.k!=='indecis'||c.st!=='sit'||c.ch||c.max-c.t<2.6)continue;c.ch=1;
+    const alt=S.carte.filter(d=>d!==c.d&&inSeason(d)&&(S.inv[d]||0)>=1);if(!alt.length)continue;const d2=alt[Math.random()*alt.length|0];
+    S.inv[c.d]=(S.inv[c.d]||0)+1;S.inv[d2]-=1;c.d=d2;c.price=priceOf(d2);c.t=Math.min(c.max,c.t+2.5);
+    const el=custEl(c);if(el){const b=el.querySelector('.bub>svg');if(b)b.outerHTML=artF(d2);const bb=el.querySelector('.bub');if(bb)bb.animate([{transform:'rotateY(0)'},{transform:'rotateY(90deg)'},{transform:'rotateY(0)'}],{duration:360});
+      const r=el.getBoundingClientRect();flyText(r.left+r.width/2,r.top-6,'Finalement…','good');}
+    passSync();}};
+TUT.soir=['Le soir, les clients arrivent. Chacun montre dans sa bulle le plat qu\'il veut.','Touche le plat au passe, en bas, puis le client qui le veut. Avec un seul plat à la carte, touche juste le client.','Plus tu sers vite, plus le pourboire est gros. Et ramasse les pièces sur les tables !'];
+SIGN.soir={k:'Soir',ic:'moon',c:'#B9C2F2',t:'Le coup de feu',b:'Ouvrir le resto',l:[['cloche','Au passe, touche un plat, puis le client qui le veut. Servi vite : gros pourboire.'],['clock','Les clients pressés paient plus. Les indécis changent d\'avis : regarde bien les bulles.','defis'],['cafe','Une tasse sur les pièces ? Touche-les vite : le café rapporte en plus.','cafe'],['coin','Ramasse vite les pièces laissées sur les tables.','!cafe'],['fire','Enchaîne 8 clients sans erreur : coup de feu, tout rapporte double.']]};
+CARNET[4][2]='Chaque client montre son plat dans une bulle. Au passe, touche le plat, puis le client (ou l\'inverse). Mauvais plat : le client s\'impatiente et ta série repart à zéro. Huit clients d\'affilée lancent un coup de feu. Les clients pressés paient plus, les indécis changent d\'avis une fois.';
 
 /* ================= Temps qui passe ================= */
 function catchUp(sec){

@@ -1,5 +1,5 @@
 STATUT : EN COURS
-DERNIÈRE ACTIVITÉ : 06/12 00 h 25 (session du soir)
+DERNIÈRE ACTIVITÉ : 2026-12-06 00:37 (session en cours, ne pas lancer de 2e session avant 25 min sans activité)
 
 > **Session de 3 h 45 : si la dernière activité ci-dessus date de moins de 25 minutes, la session du soir travaille encore. Arrête-toi sans rien toucher.**
 
@@ -50,7 +50,7 @@ Note de reprise. Une session programmée à 3 h 45 la lit et continue le travail
 - [x] A. Vraie appli (manifest.webmanifest, sw.js, icônes 192/512) + sauvegarde par code (Réglages)
 - [x] B. Vrais bruitages (dossier `sons/`) + musique lofi (dossier `musique/`), crédits dans le carnet
 - [x] J. Récolte + cuisine ensemble, récolte rééquilibrée
-- [ ] K. Service plein écran + le passe + bug des rectangles
+- [x] K. Service plein écran + le passe + bug des rectangles
 - [x] C. Réglages complets + carnet de Mamie + option « Enchaîner »
 - [ ] D. Demandes des habitants
 - [ ] E. Décoration de la salle
@@ -63,6 +63,7 @@ Note de reprise. Une session programmée à 3 h 45 la lit et continue le travail
 (mis à jour à chaque étape)
 - 00 h 10 : branche `v9-chantier` créée, outils de test dans `outils/tests/`. Début du bloc A.
 - 00 h 25 : A, B, C, J finis et testés, publiés sur main. Tests : `e2e.sh "t9=1" inject-v9.txt 12000`, `e2e.sh "t9j=1" inject-v9.txt 9000`, e2e7, e2e8, t8. Suite : K (service plein écran + le passe + bug des rectangles).
+- 00 h 40 : K fini et publié (service plein écran, le passe, sous-onglets Service / Carte / Aménager, clients pressés et indécis, bug des rectangles = dessins sans masque ; plus d'XP par récolte et par plat). Test : `WS=390,844 outils/tests/e2e.sh "t9k=1&demo=1" inject-v9.txt 9000`. Suite : D.
 
 ## Comment travailler
 - Lire `CLAUDE.md` (repères dans `index.html`, chercher avec `grep`, ne pas tout relire).

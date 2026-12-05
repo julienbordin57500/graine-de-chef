@@ -49,3 +49,13 @@ rep("if(bkF>0)a*=3;else if(unl('panier')&&++bk>=40){bk=0;bkF=6;Snd.fanfare();toa
 rep("{l:6,k:'panier',ic:'sprout',n:'La récolte folle',d:'Remplis le panier en récoltant : chaque tape compte triple.'}","{l:6,k:'panier',ic:'sprout',n:'La récolte folle',d:'Remplis le panier en récoltant : 6 secondes où rien ne s\\'épuise.'}")
 # --- correctif : deux fermetures de fenêtre de suite pouvaient vider la fenêtre suivante ---
 rep("sheetT=setTimeout(()=>{$('#sheet').innerHTML='';cacheRefs();},300);}","clearTimeout(sheetT);sheetT=setTimeout(()=>{if($('#sheet').classList.contains('on'))return;$('#sheet').innerHTML='';cacheRefs();},300);}")
+# --- v9 bloc K : service plein écran, le passe, bug des rectangles (dessins sans masque dans les bulles) ---
+rep('<div class="bub">${art(c.d)}','<div class="bub">${artF(c.d)}')
+rep("pl.innerHTML=eat?art(eat.d)+","pl.innerHTML=eat?artF(eat.d)+")
+rep("f.className='flyd';f.innerHTML=art(d);","f.className='flyd';f.innerHTML=artF(d);")
+rep('const tk=document.querySelector(`.tok[data-dish="${c.d}"]`),ce=custEl(c);','const tk=document.querySelector(`.tok2[data-dish="${c.d}"],.tok[data-dish="${c.d}"]`),ce=custEl(c);')
+rep("if(S.rush>0){tip*=2;pay*=2;}\n","if(c.k==='presse'&&sp)tip=Math.round(tip*2+pay*.2);if(S.rush>0){tip*=2;pay*=2;}\n")
+rep("    if(price>max){S.rep=Math.max(0,S.rep-.2);visitor('Trop cher',k);return;}}\n  S.inv[d]-=1;","    if(price>max){S.rep=Math.max(0,S.rep-.2);visitor('Trop cher',k);return;}}\n  if(v<0&&k==='normal'&&unl('defis')){const y=Math.random();if(y<.12)k='presse';else if(y<.2&&avail.length>1)k='indecis';}\n  S.inv[d]-=1;")
+rep(".cust.mad .cs{filter:saturate(.5)}",".cust.mad .cs{opacity:.82}")
+# --- v9 : la récolte est plus rare, chaque tape rapporte plus d'expérience ---
+rep("S.today.harvest+=a;Snd.pop();gainXP(.25);","S.today.harvest+=a;Snd.pop();gainXP(.6);")

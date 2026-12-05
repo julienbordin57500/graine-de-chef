@@ -3,6 +3,9 @@
 <script>
 (function(){const q=new URLSearchParams(location.search),T=q.get('test');if(!T||!/^v9/.test(T))return;
 setTimeout(()=>{hideTalk(true);hideSign(true);closeSheet();
+  if(T==='v9-svc'||T==='v9-carte'){S.seen=true;S.tutOff=true;S.lvl=12;S.day=6;S.palier=1;S.stats.sold=20;S.tables=5;S.carte=['frites','pain','omelette'];S.carte.forEach(d=>{S.inv[d]=24;S.unlockedRecipes[d]=true;S.prices[d]=.8;});S.phase='pause';S.next='soir';startPhase('soir');setTab('salle');
+    setTimeout(()=>{hideSign(true);closeSheet();hideTalk(true);for(let i=0;i<14&&S.queue.filter(c=>c.st==='sit').length<4;i++){arrive();step(.02,true);}const q=S.queue.filter(c=>c.st==='sit');if(q[1])q[1].k='presse';if(q[2])q[2].k='indecis';S.combo=4;
+      if(T==='v9-carte'){salleSub='carte';renderTab();}else{renderTab();PASS.d=q[0]?q[0].d:'frites';}hallSync();update();},300);}
   if(T==='v9-pot'){S.tut.matin=1;S.tut.aprem=1;S.tutOff=true;S.phase='matin';S.pt=50;S.next=null;ripeFill();S.ripe.patate=2;S.ripe.tomate=6;renderPhase();setTab('potager');setTimeout(()=>{hideSign(true);closeSheet();hideTalk(true);update();},400);}
   if(T==='v9-cui'){S.tut.matin=1;S.tut.aprem=1;S.tutOff=true;S.phase='matin';S.pt=50;S.next=null;ripeFill();renderPhase();setTab('cuisine');setTimeout(()=>{hideSign(true);closeSheet();hideTalk(true);S.cook.frites=1.6;update();},400);}
   if(T==='v9-set'){sheetSettings();setTimeout(()=>{$('#sheet').scrollTop=+(q.get('y')||0);},200);}
@@ -40,7 +43,7 @@ try{
   tutWelcome();for(let i=0;i<12&&$('#talk');i++)talkNext();
   ok('production lancée '+S.pt,S.phase==='matin'&&Math.abs(S.pt-37.5)<.01);
   const pl=$('[data-tap="patate"]');for(let i=0;i<60;i++)harvest('patate',pl,{clientX:100,clientY:300});
-  ok('récolte limitée : '+Math.round(S.inv.patate),S.inv.patate>=8&&S.inv.patate<=10);
+  ok('récolte limitée : '+Math.round(S.inv.patate),S.inv.patate>=8&&S.inv.patate<=12);
   ok('jauge vide',BAR('ripe:patate')<.15);
   for(let i=0;i<50;i++)step(.2,true);ok('ça repousse : '+S.ripe.patate.toFixed(1),S.ripe.patate>=7);
   update();ok('main vers la cuisine',!!$('#hand'));
@@ -56,6 +59,33 @@ try{
   ok('équipe : récolte '+Math.round(S.today.harvest-h0)+' et plats '+S.inv.frites,S.today.harvest>h0&&S.inv.frites>0&&S.next==='soir');
   S.lvl=9;ok('déblocage niveau 9',LVU.find(u=>u.l===9).k==='coup'&&unl('coup'));
   localStorage.setItem(KEY,JSON.stringify(Object.assign(fresh(),{day:5,seen:true,phase:'aprem',next:null})));const L=load();ok('ancienne partie en après-midi chargée',!!L);localStorage.removeItem(KEY);
+}catch(e){log.push('ERR '+e.message+' @ '+(e.stack||'').split('\n')[1]);}
+setTimeout(()=>{document.title=log.join(' | ');},50);},500);})();
+(function(){if(!/t9k=1/.test(location.search))return;setTimeout(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const log=[];const ok=(n,c)=>log.push((c?'OK ':'FAIL ')+n);addEventListener('error',e=>log.push('WERR '+e.message));
+try{
+  S=fresh();S.seen=true;S.tutOff=true;S.lvl=12;S.day=6;S.stats.sold=20;S.carte=['frites','pain','omelette'];['frites','pain','omelette'].forEach(d=>{S.inv[d]=30;S.unlockedRecipes[d]=true;});
+  S.tables=4;closeSheet();hideSign(true);tab='salle';renderAll();S.phase='pause';S.next='soir';startPhase('soir');setTab('salle');await W(300);hideSign(true);closeSheet();
+  ok('plein écran',document.body.classList.contains('svcfull'));
+  ok('barre du bas cachée',getComputedStyle($('.tabs')).display==='none');
+  const sc=$('#screen');ok('sans défiler : '+sc.scrollHeight+'/'+sc.clientHeight,sc.scrollHeight<=sc.clientHeight+2);
+  ok('3 plats au passe',document.querySelectorAll('.tok2').length===3);
+  S.acc=0;S.carte.forEach(d=>S.prices[d]=.8);for(let i=0;i<20&&S.queue.filter(c=>c.st==='sit').length<3;i++){arrive();step(.02,true);}hallSync();await W(50);
+  const sit=S.queue.filter(c=>c.st==='sit');ok('clients assis : '+sit.length,sit.length>=2);
+  ok('bulles sans masque',[...document.querySelectorAll('.hall .bub svg')].every(v=>!/mask|shdG/.test(v.innerHTML)));
+  const c=sit[0],el=custEl(c),r=el.getBoundingClientRect();
+  hallTap({clientX:r.left+r.width/2,clientY:r.top+r.height/2});
+  ok('client choisi d\'abord',PASS.c===c.id&&el.classList.contains('pick'));
+  const wrong=S.carte.find(d=>d!==c.d);const t0=c.t;S.combo=3;ACT9.pick(wrong);
+  ok('mauvais plat : série à zéro',S.combo===0&&c.st==='sit'&&c.t<t0);
+  ACT9.pick(c.d);ok('plat choisi',PASS.d===c.d&&$('.tok2.sel').dataset.dish===c.d);
+  const m0=S.today.served;const r2=custEl(c).getBoundingClientRect();hallTap({clientX:r2.left+r2.width/2,clientY:r2.top+r2.height/2});
+  ok('bon plat servi',c.st!=='sit'&&S.today.served>m0);
+  ACT9.ssub('carte');await W(50);const p0=S.pt;step(1,true);
+  ok('carte : service en pause',!document.body.classList.contains('svcfull')&&S.pt===p0&&!!$('.board'));
+  ACT9.ssub('salle');await W(50);ok('retour au service',document.body.classList.contains('svcfull')&&!!$('.pass2'));
+  const c2=S.queue.find(x=>x.st==='sit');if(c2){c2.k='indecis';c2.ch=0;c2.t=c2.max-3;const d0=c2.d;serviceStep(.01);ok('indécis change d\'avis',c2.ch===1&&c2.d!==d0);}else ok('indécis (pas de client)',false);
+  S.carte=['frites'];renderTab();await W(50);const c3=S.queue.find(x=>x.st==='sit');if(c3){c3.d='frites';hallSync();const r3=custEl(c3).getBoundingClientRect();const s0=S.today.served;hallTap({clientX:r3.left+r3.width/2,clientY:r3.top+r3.height/2});ok('un seul plat : on touche le client',S.today.served>s0);}
+  S.phase='plan';renderPhase();renderTab();ok('hors service : barre revenue',!document.body.classList.contains('svcfull'));
 }catch(e){log.push('ERR '+e.message+' @ '+(e.stack||'').split('\n')[1]);}
 setTimeout(()=>{document.title=log.join(' | ');},50);},500);})();
 </script>

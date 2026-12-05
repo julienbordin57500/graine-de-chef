@@ -33,7 +33,7 @@ function cookTap(id,el,e){
   const g=MGT[id]||'cuire';if(g==='couper')Snd.chop();else if(g==='assembler')Snd.plate(.7);else{Snd.sizzle();Snd.tick();}
   const art=el.querySelector('.st-art');if(art)art.animate([{transform:'scale(1)'},{transform:'scale(1.06,.94)'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'});
   if(e&&e.clientX!=null)spark(e.clientX,e.clientY,made?8:3,made?'gold':null);
-  if(made){gainXP(made);const rc=el.getBoundingClientRect();flyText(rc.left+rc.width/2,rc.top+20,`+${made} ${made>1?'plats':'plat'}`,'good');}
+  if(made){gainXP(made*2);const rc=el.getBoundingClientRect();flyText(rc.left+rc.width/2,rc.top+20,`+${made} ${made>1?'plats':'plat'}`,'good');}
   update();}
 document.addEventListener('pointerdown',e=>{const st=e.target.closest('[data-cook]');if(st&&!e.target.closest('.ovb,button'))cookTap(st.dataset.cook,st,e);});
 /* L'équipe fait la production à ta place (deux fois moins bien) */

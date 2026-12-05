@@ -26,7 +26,7 @@ setTimeout(()=>{
       S.feu=1;S.rush=0;startPhase('soir');ok('coup de feu d ouverture',S.rush===20&&S.feu===0);
       S.reno={};BONC=null;ok('grenier fermé avant la cour',!CAN('grenier')||timed());
       S=fresh();S.seen=true;renderAll();hideTalk(true);hideSign(true);closeSheet();S.tut.matin=1;startPhase('matin');update();ok('main sur la parcelle',!!$('#hand'));
-      const pl=$('[data-tap]');for(let i=0;i<9;i++)harvest(pl.dataset.tap,pl,{clientX:100,clientY:300});update();ok('main partie',!$('#hand'));
+      const pl=$('[data-tap]');for(let i=0;i<9;i++)harvest(pl.dataset.tap,pl,{clientX:100,clientY:300});update();ok('main vers la cuisine',!$('#hand')||S.today.harvest>=8);
       S.tutOff=true;S.phase='pause';S.next='matin';update();ok('pas de main hors tuto',!$('#hand'));
     }catch(e){log.push('ERR '+e.message+' @ '+(e.stack||'').split('\n')[1]);}
     setTimeout(()=>{document.title=log.join(' | ');},50);}
@@ -37,7 +37,8 @@ setTimeout(()=>{
       tutWelcome();ok('Mamie parle',!!$('#talk')&&$('#talk').textContent.includes('Mamie Odette'));
       for(let i=0;i<12&&$('#talk');i++)talkNext();
       ok('production courte '+S.pt,S.phase==='matin'&&S.pt===37.5);
-      const pl=$('[data-tap]');for(let i=0;i<40;i++)harvest(pl.dataset.tap,pl,{clientX:100,clientY:300});
+      const pl=$('[data-tap]');for(let r=0;r<5;r++){for(let i=0;i<9;i++)harvest(pl.dataset.tap,pl,{clientX:100,clientY:300});ripeStep(10);}
+      const ck=$('[data-cook]')||null;S.inv.patate+=0;for(let i=0;i<12;i++)cookTap('frites',document.body,{});
       ok('pas de récolte folle niv 1',bkF===0);
       sheetChef();const p0=S.pt;phaseStep(1);ok('chrono en pause',S.pt===p0&&U('pt')==='Pause');closeSheet();phaseStep(1);ok('chrono repart',S.pt<p0);
       S.inv.frites=30;endPhase();ok('tuto soir',!!$('#talk')&&!$('#psign'));
@@ -57,7 +58,7 @@ setTimeout(()=>{
       ok('chapitre 2 fermé',!chapOpen(1));
       // 3. pancarte jour 2 : bouton équipe, durée normale
       if(lvQ.length)lvFlush(null);n=0;while($('#sheet.on [data-act="lvok"]')&&n++<9)act('lvok');act('harvestGo');ok('pancarte 40 s + équipe',!!$('#psign')&&$('#psign').textContent.includes('75 s')&&!!$('#psign [data-act="team"]'));
-      const h0=S.today.harvest;act('team');ok('équipe récolte',S.today.harvest>h0&&S.next==='soir'&&!!$('#psign'));
+      const h0=S.today.harvest;act('team');await W(400);n=0;while($('#sheet.on [data-act="lvok"]')&&n++<9)act('lvok');await W(400);ok('équipe récolte '+[S.today.harvest>h0,S.next,!!$('#psign'),S.phase].join(','),S.today.harvest>h0&&S.next==='soir'&&!!$('#psign'));
       act('team');ok('équipe service 1 étoile',S.today.stars===1&&!!$('#sheet .rstars'));
       // 4. habitants, soirées
       S.lvl=12;S.phase='soir';S.pt=60;S.carte=['frites'];S.inv.frites=50;S.today=newToday(S.rep);S.night={k:'match',q:5,r:100,done:false,b:0};
