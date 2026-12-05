@@ -24,3 +24,12 @@ body.svcfull .hall{flex:1;height:auto;min-height:260px;margin-top:6px}
 body.svcfull .nban{margin-bottom:6px}
 /* Bug des rectangles : le fond coloré des fiches « Généreux » et « Paie triple » s'appliquait aussi aux clients dans la salle */
 .cust.k-noel,.cust.k-riche{background:none}
+/* Petits iPhone (SE) : tout tient sans défiler */
+@media (max-height:720px){
+  body.svcfull .hall{min-height:200px}
+  body.svcfull #screen>.pseg{margin-bottom:4px;padding:4px}
+  body.svcfull .pseg button{height:38px}
+  .pass2{margin-top:8px;padding:4px 8px 6px}
+  .p2h{margin-bottom:3px}
+  .tok2{width:52px;height:52px;padding:7px}
+}

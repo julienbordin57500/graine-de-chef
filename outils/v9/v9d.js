@@ -11,7 +11,7 @@ function boardHTML(){let h=`<div class="board"><div class="bt">La carte<small>${
   if(S.carte.length<slots())h+=`<button class="addb" data-act="carteAdd" data-can="add">${li('plus')}Ajouter un plat</button>`;
   return h+`</div>`;}
 function hallHTML(){return `<div class="hall go">${hallBG()}${decoLayer()}`+SEATP.map(([x,y],i)=>`<div class="chr${i<nSeats()?'':' off'}" style="left:${x}%;top:${y}%">${chairSVG()}</div>`).join('')+
-  SEATP.map(([x,y],i)=>`<div class="tbl${i<nSeats()?'':' off'}" data-seat="${i}" style="left:${x}%;top:${y}%">${tableSVG()}${centreArt()}<div class="plate"></div><svg class="hands" viewBox="0 0 92 50" aria-hidden="true"></svg><button class="coins" data-coin="${i}" aria-label="Ramasser les pièces"></button></div>`).join('')+`</div>`;}
+  SEATP.map(([x,y],i)=>`<div class="tbl${i<nSeats()?'':' off'}" data-seat="${i}" style="left:${x}%;top:${y}%;z-index:${2+2*(i>>1)}">${tableSVG()}${centreArt()}<div class="plate"></div><svg class="hands" viewBox="0 0 92 50" aria-hidden="true"></svg><button class="coins" data-coin="${i}" aria-label="Ramasser les pièces"></button></div>`).join('')+`</div>`;}
 function passHTML(){const ds=S.carte;if(ds.length===1)PASS.d=ds[0];if(PASS.d&&!ds.includes(PASS.d))PASS.d=null;
   return `<div class="pass2"><div class="p2h"><span class="p2t o2">Le passe</span><span class="p2s">${ds.length>1?'Touche un plat, puis le client qui le veut':'Touche un client assis pour le servir'}</span></div><div class="p2k">`+
     ds.map(d=>`<button class="tok2${PASS.d===d?' sel':''}" data-act="pick:${d}" data-dish="${d}" aria-label="${REC[d].n}">${artF(d)}<b data-u="tok:${d}"></b></button>`).join('')+`</div></div>`;}
@@ -34,7 +34,9 @@ const _U=U;U=function(k){if(k==='odot')return CAN('ord')?'1':'';if(k==='pt'&&S.p
 function passSync(){document.querySelectorAll('.tok2').forEach(b=>b.classList.toggle('sel',b.dataset.dish===PASS.d));
   document.querySelectorAll('.hall .cust[data-cid]').forEach(el=>{const c=qFind(+el.dataset.cid);const sit=!!c&&c.st==='sit';
     el.classList.toggle('want',sit&&!!PASS.d&&S.carte.length>1&&c.d===PASS.d);el.classList.toggle('pick',sit&&PASS.c===c.id);});}
-const _hallSync=hallSync;hallSync=function(g,i){_hallSync(g,i);passSync();};
+/* Ce qui est devant passe devant : le client d'une rangée passe au-dessus de la table de la rangée d'avant (petits écrans) */
+function custZ(){const h=$('.hall');if(!h)return;for(const c of S.queue){const el=h.querySelector(`.cust[data-cid="${c.id}"]`);if(el)el.style.zIndex=(c.st==='sit'||c.st==='eat')&&c.seat!=null?1+2*(c.seat>>1):1;}}
+const _hallSync=hallSync;hallSync=function(g,i){_hallSync(g,i);custZ();passSync();};
 function wrongDish(c){hallFx(c,'wrong');Snd.no();S.combo=0;c.t=Math.max(.6,c.t-1.5);PASS.c=null;passSync();}
 hallTap=function(e){if(S.phase!=='soir')return;const tg=dropTarget(e.clientX,e.clientY);if(!tg)return;const c=qFind(+tg.dataset.cid);if(!c||c.st!=='sit')return;
   if(S.carte.length===1||PASS.d===c.d){serveSit(c,true);PASS.c=null;passSync();return;}
