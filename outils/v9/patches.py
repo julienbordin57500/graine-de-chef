@@ -70,3 +70,6 @@ rep('font-size="12" fill="#FFF6E6">${PAL[p].n}</text>','font-size="12" fill="#FF
 rep("fill=\"${p===3?'#F2D27A':'#FFF6E6'}\">${PAL[p].n}</text>","fill=\"${p===3?'#F2D27A':'#FFF6E6'}\">${restoName(p)}</text>")
 rep('font-size="17" fill="#FFF6E6">${PAL[S.palier].n}</text>','font-size="17" fill="#FFF6E6">${restoName(S.palier)}</text>')
 rep('font-size="19" fill="#FFF6E6">${PAL[S.palier].n}</text>','font-size="19" fill="#FFF6E6">${restoName(S.palier)}</text>')
+# --- v9 bloc F : concours du dimanche ---
+rep("look:{},own:{},req:null,","look:{},own:{},req:null,cnt:{last:'',on:null,med:{}},")
+rep("  if(v<0&&k==='normal'&&unl('defis')){","  if(JUDGE){k='juge';v=-1;JUDGE=0;}else if(v<0&&k==='normal'&&unl('defis')){")

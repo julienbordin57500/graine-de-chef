@@ -1,0 +1,12 @@
+/* ===== v9 : concours du dimanche ===== */
+.cust.k-juge .bub{border-color:#B07A08;background:#FFF3C4}
+.cust.k-juge .btag{background:#F2B90F}
+.chipx.jg{background:#FFF3C4}
+.card.cntc{margin:0 0 14px;background:#FFF3C4}
+.cn-pic.jmed{background:#FFF3C4;padding:8px}
+.cn-pic.jmed svg{transform:none}
+.jrow{flex-direction:column;align-items:stretch;gap:6px}
+.jj{display:flex;justify-content:space-between;font:16px var(--fT)}
+.jj span{color:#C98A10;letter-spacing:1px}.jj span i{font-style:normal;color:#E3D6BF}
+.card.meds{margin-top:14px}
+.mrow{display:flex;gap:4px}.mrow i{width:34px;height:34px;display:block}.mrow svg{width:100%;height:100%}

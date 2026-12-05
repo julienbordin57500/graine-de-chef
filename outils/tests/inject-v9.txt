@@ -3,6 +3,7 @@
 <script>
 (function(){const q=new URLSearchParams(location.search);let T=q.get('test');if(!T||!/^v9/.test(T))return;
 setTimeout(()=>{hideTalk(true);hideSign(true);closeSheet();
+  if(T==='v9-jres'){S.cnt={last:'',on:{n:3,done:2,pts:7,list:[4,3]},med:{argent:1}};setTimeout(()=>{hideSign(true);hideTalk(true);S.cnt.on.done=3;S.cnt.on.pts=11;S.cnt.on.list=[4,3,4];judgeEnd();},300);}
   if(T==='v9-deco'||T==='v9-svcd'||T==='v9-req'){S.own={bougie:1,plante:1,ampoules:1,bouquet:1};S.look={nappe:'bleu',mur:'sauge',nom:'Chez Julien',centre:'bouquet',coin:'plante',plafond:'ampoules'};S.vil={0:9,1:4,3:2,6:16,7:5};S.lvl=12;
     if(T==='v9-req'){S.phase='plan';S.carte=['frites','pain'];S.unlockedRecipes.pain=true;S.inv.pain=3;S.req={v:7,d:'pain',q:6,until:S.day+1,reward:156};setTab('salle');setTimeout(()=>{hideSign(true);closeSheet();hideTalk(true);renderTab();update();},300);}
     else if(T==='v9-deco'){setTimeout(()=>{hideSign(true);hideTalk(true);sheetDeco();},300);}
@@ -111,6 +112,22 @@ try{
   ok('fenêtre merci',!!$('#sheet [data-act^="dgiftUse"]'));ACT9.dgiftUse(GIFT[r.v]);ok('cadeau posé',S.look[DECO[GIFT[r.v]].s]===GIFT[r.v]);
   S.req={v:2,d:'frites',q:5,until:S.day-1,reward:10};reqRoll();ok('demande expirée',!S.req||S.req.until>=S.day);
   const sv=JSON.stringify(S);ok('sauvegarde',JSON.parse(sv).look.nom==='Chez <b>Jean</b>');
+}catch(e){log.push('ERR '+e.message+' @ '+(e.stack||'').split('\n')[1]);}
+setTimeout(()=>{document.title=log.join(' | ');},50);},500);})();
+(function(){if(!/t9f=1/.test(location.search))return;setTimeout(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const log=[];const ok=(n,c)=>log.push((c?'OK ':'FAIL ')+n);addEventListener('error',e=>log.push('WERR '+e.message));
+try{
+  S=fresh();BONC=null;S.seen=true;S.tutOff=true;S.lvl=12;S.day=6;S.palier=1;S.stats.sold=20;S.tables=4;S.carte=['frites','pain'];S.carte.forEach(d=>{S.inv[d]=60;S.unlockedRecipes[d]=true;S.prices[d]=1;});
+  closeSheet();hideSign(true);tab='salle';S.phase='plan';renderAll();renderTab();ok('carte du concours',isSunday()&&!!$('.card.cntc'));
+  S.phase='pause';S.next='soir';startPhase('soir');setTab('salle');await W(200);hideSign(true);closeSheet();
+  ok('concours lancé',!!S.cnt.on&&S.cnt.on.n===0);
+  let judges=0;for(let i=0;i<600&&S.cnt.on&&S.cnt.on.done<3;i++){if($('#sheet.on'))closeSheet();if(typeof lvQ!=='undefined')lvQ.length=0;step(.1,true);S.queue.filter(c=>c.st==='sit').forEach(c=>{if(c.k==='juge'){judges++;serveSit(c,true);}else if(c.max-c.t>1)serveSit(c,true);});}
+  ok('3 juges servis : '+judges,judges===3);
+  await W(1100);ok('médaille : '+JSON.stringify(S.cnt.med),Object.keys(S.cnt.med).length===1);
+  ok('fenêtre résultat',!!$('#sheet.on .jrow'));closeSheet();
+  ok('plus de concours aujourd\'hui',!cntOpen());
+  S.phase='plan';renderTab();ok('médaille dans la salle',!!$('.card.meds'));
+  ok('médaille au mur',decoLayer().includes('302'));
+  S.cnt.last='';S.phase='pause';S.next='soir';startPhase('soir');await W(100);closeSheet();hideSign(true);S.cnt.on.n=3;S.cnt.on.done=1;S.cnt.on.list=[3];S.cnt.on.pts=3;endPhase();ok('fin du service : concours compté',!S.cnt.on&&S.cnt.last===dayKey());
 }catch(e){log.push('ERR '+e.message+' @ '+(e.stack||'').split('\n')[1]);}
 setTimeout(()=>{document.title=log.join(' | ');},50);},500);})();
 </script>
