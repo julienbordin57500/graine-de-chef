@@ -1,4 +1,7 @@
 STATUT : EN COURS
+DERNIÈRE ACTIVITÉ : 06/12 00 h 35 (session du soir)
+
+> **Session de 3 h 45 : si la dernière activité ci-dessus date de moins de 25 minutes, la session du soir travaille encore. Arrête-toi sans rien toucher.**
 
 # Chantier v9 de Graine de Chef (nuit du 05 au 06/12/2026)
 
