@@ -1,0 +1,26 @@
+<script>
+(function(){if(!/t8=1/.test(location.search))return;setTimeout(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const log=[];const ok=(n,c)=>log.push((c?'OK ':'FAIL ')+n);
+try{
+  hideTalk(true);hideSign(true);closeSheet();
+  // scène avant la récolte : la phase démarre après la scène, chrono en pause pendant
+  S.phase='pause';S.next='matin';showSign('matin');act('go');ok('scène affichée',!!$('#scn')&&S.phase==='pause');ok('chrono en pause pendant la scène',paused());
+  await W(1400);ok('phase lancée après la scène',S.phase==='matin');await W(500);ok('scène partie',!$('#scn'));
+  // toucher pour passer
+  S.phase='pause';S.next='aprem';showSign('aprem');act('go');$('#scn').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));ok('passer la scène',S.phase==='aprem');
+  await W(500);
+  // décor qui suit le moment
+  setTab('potager');S.phase='soir';renderPhase();ok('nuit sur le potager',$('#bg').innerHTML.includes('#232B57'));
+  S.phase='matin';renderPhase();ok('aube sur le potager',$('#bg').innerHTML.includes('#FFCFAF'));
+  // rénovations visibles
+  S.reno={};BONC=null;bgK='';renderBg();const a=$('#bg').innerHTML;S.reno={'0-2':1};bgK='';renderBg();ok('grange repeinte visible',a.includes('#A8907C')&&$('#bg').innerHTML.includes('#D2483D'));
+  // effets
+  const pl=$('[data-tap]');const r=pl.getBoundingClientRect();harvest(pl.dataset.tap,pl,{clientX:r.left+40,clientY:r.top+40});ok('légume qui saute',!!document.querySelector('.pv')&&!!document.querySelector('.dirt'));
+  coinFly(200,400,3);ok('pièces qui volent',document.querySelectorAll('.cf').length===3);
+  starBurst(200,400);ok('étoiles',document.querySelectorAll('.sb').length>=9);
+  // salle : nappes selon rénovation, palier
+  S.palier=2;S.reno={'1-2':1};ok('table brasserie',tableSVG().includes('#FFFFFF')||tableSVG().includes('#FFF6E6'));S.palier=0;S.reno={};ok('table en bois du food truck',tableSVG().includes('#D9A066'));
+  S.reno={'1-2':1};ok('nappe à carreaux',tableSVG().includes('url(#ging)'));
+  setTab('domaine');ok('grande image du domaine',!unl('domaine')||!!$('.dhero'));
+}catch(e){log.push('ERR '+e.message+' @ '+(e.stack||'').split('\n')[1]);}
+document.title=log.join(' | ');},500);})();
+</script>

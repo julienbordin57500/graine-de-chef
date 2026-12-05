@@ -1,0 +1,80 @@
+<script>
+(function(){const T=new URLSearchParams(location.search).get('test');if(!T)return;
+setTimeout(()=>{
+  const mk=(k,d,seat,st,f,vil)=>{const c={id:S.qNo++,k,d,price:priceOf(d),t:PAT[k]*(f||.6),max:PAT[k],seed:(Math.random()*1e9)|0,seat,st};if(vil!=null){c.vil=vil;c.seed=VIL[vil].seed;}if(st==='eat'){c.e=2;c.pay=c.price;}S.queue.push(c);return c;};
+  if(T==='talk'){/* état neuf : le tuto démarre seul */}
+  if(T==='talk2'){setTimeout(()=>{talkNext();talkNext();},200);}
+  if(T==='lvup'){hideSign(true);S.phase='plan';S.next=null;S.lvl=4;S.xp=0;gainXP(xpNeed(4)+1);lvFlush(null);}
+  if(T==='dom'){hideSign(true);setTab('domaine');$('#screen').scrollTop=0;}
+  if(T==='dom2'){hideSign(true);setTab('domaine');setTimeout(()=>{$('#screen').scrollTop=820;},150);}
+  if(T==='dom3'){hideSign(true);S.lvl=3;S.keys=3;S.reno={'0-0':1};setTab('domaine');$('#screen').scrollTop=0;}
+  if(T==='domintro'){hideSign(true);S.tut.dom=0;setTab('domaine');}
+  if(T==='chef'){hideSign(true);S.lvl=6;S.xp=90;sheetChef();setTimeout(()=>{$('#sheet').scrollTop=300;},100);}
+  if(T==='sign'){S.night={k:'mariage',x:'burger',q:15,r:320,done:false,b:0};S.next='soir';showSign('soir','24 plats préparés · 3 « Parfait »');}
+  if(T==='night'){S.tables=6;S.today.nx=4;mk('normal','burger',0,'sit',.8);mk('normal','burger',1,'sit',.5,2);mk('normal','marrons',2,'eat');mk('normal','burger',4,'sit',.9,0);S.combo=3;renderTab();$('#screen').scrollTop=0;}
+  if(T==='plan7'){hideSign(true);S.phase='plan';S.next=null;rollDay();S.ev={k:'fete',x:'burger'};S.night={k:'match',q:30,r:280,done:false,b:0};renderPhase();renderTab();sheetPlan();}
+  if(T==='recap7'){hideSign(true);S.phase='soir';S.night={k:'mariage',x:'burger',q:10,r:300,done:false,b:0};Object.assign(S.today,{served:31,lost:2,best:14,tips:84,dish:640,money:910,xp:132,nx:11});endPhase();setTimeout(()=>{$('#sheet').scrollTop=200;},100);}
+  if(T==='pause'){S.phase='matin';S.pt=18;hideSign(true);renderPhase();renderTab();sheetChef();}
+  if(T==='hand'){hideTalk(true);S.tut.matin=1;startPhase('matin');}
+  if(T==='hand2'){hideTalk(true);S.tut.matin=S.tut.aprem=1;S.inv.patate=50;startPhase('aprem');}
+  if(T==='hand3'){hideTalk(true);S.tut.matin=S.tut.aprem=S.tut.soir=1;S.inv.frites=20;startPhase('soir');}
+  if(T==='chest'){hideSign(true);S.keys=9;setTab('domaine');S.yday.dish=900;grenier();}
+  if(T==='gren'){hideSign(true);S.keys=9;setTab('domaine');setTimeout(()=>{const g=$('.gren');$('#screen').scrollTop=g.offsetTop-260;},150);}
+  if(T==='e2e8'){const log=[];const ok=(n,c)=>log.push((c?'OK ':'FAIL ')+n);
+    try{hideSign(true);S.keys=9;S.feu=0;let got=[];for(let i=0;i<3;i++){grenier();got.push($('#sheet .gr-r .nm').textContent);}ok('3 coffres : '+got.join(' / '),S.keys===0);
+      ok('plus de clés',!CAN('grenier'));closeSheet();
+      S.feu=1;S.rush=0;startPhase('soir');ok('coup de feu d ouverture',S.rush===20&&S.feu===0);
+      S.reno={};BONC=null;ok('grenier fermé avant la cour',!CAN('grenier')||timed());
+      S=fresh();S.seen=true;renderAll();hideTalk(true);hideSign(true);closeSheet();S.tut.matin=1;startPhase('matin');update();ok('main sur la parcelle',!!$('#hand'));
+      const pl=$('[data-tap]');for(let i=0;i<9;i++)harvest(pl.dataset.tap,pl,{clientX:100,clientY:300});update();ok('main partie',!$('#hand'));
+      S.tutOff=true;S.phase='pause';S.next='matin';update();ok('pas de main hors tuto',!$('#hand'));
+    }catch(e){log.push('ERR '+e.message+' @ '+(e.stack||'').split('\n')[1]);}
+    setTimeout(()=>{document.title=log.join(' | ');},50);}
+  if(T==='e2e7'){(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const log=[];const ok=(n,c)=>log.push((c?'OK ':'FAIL ')+n);addEventListener('error',e=>log.push('WERR '+e.message));
+    try{
+      // 1. tuto du jour 1
+      S=fresh();S.money=0;tab='potager';renderAll();closeSheet();hideSign(true);
+      tutWelcome();ok('Mamie parle',!!$('#talk')&&$('#talk').textContent.includes('Mamie Odette'));
+      for(let i=0;i<12&&$('#talk');i++)talkNext();
+      ok('matin court '+S.pt,S.phase==='matin'&&S.pt===20);
+      const pl=$('[data-tap]');for(let i=0;i<40;i++)harvest(pl.dataset.tap,pl,{clientX:100,clientY:300});
+      ok('pas de récolte folle niv 1',bkF===0);
+      sheetChef();const p0=S.pt;phaseStep(1);ok('chrono en pause',S.pt===p0&&U('pt')==='Pause');closeSheet();phaseStep(1);ok('chrono repart',S.pt<p0);
+      endPhase();ok('tuto aprem',!!$('#talk')&&!$('#psign'));
+      for(let i=0;i<12&&$('#talk');i++)talkNext();ok('aprem court',S.phase==='aprem'&&S.pt===30);
+      S.inv.frites=30;endPhase();for(let i=0;i<12&&$('#talk');i++)talkNext();ok('soir court',S.phase==='soir'&&S.pt===30);
+      for(let i=0;i<60;i++){step(.3,true);S.queue.filter(c=>c.st==='sit').forEach(c=>serveSit(c,true));S.coins.slice().forEach(k=>collect(k,false));}
+      ok('servis jour 1 : '+S.today.served,S.today.served>3);
+      const k0=S.keys;endPhase();ok('cadeau de Mamie',S.keys>=k0+2&&$('#sheet').textContent.includes('cadeau de Mamie'));
+      ok('niveau après jour 1 : '+S.lvl+' (file '+lvQ.length+')',S.lvl>=2);
+      act('start');let n=0;while($('#sheet.on [data-act="lvok"]')&&n++<9)act('lvok');
+      ok('tuto marché',!!$('#talk')&&S.day===2);for(let i=0;i<12&&$('#talk');i++)talkNext();
+      await W(500);ok('marché jour 2',S.phase==='plan'&&!!$('#sheet .pboard'));closeSheet();
+      ok('défis selon niveau',unl('defis')?S.defis.length===3:S.defis.length===0);
+      // 2. domaine
+      S.keys=6;setTab('domaine');await W(600);ok('intro domaine',!!$('#talk'));for(let i=0;i<9&&$('#talk');i++)talkNext();
+      act('reno:0-0');ok('rénovation',S.reno['0-0']===1&&Math.abs(bon('harv')-1.1)<1e-9);
+      act('reno:0-1');act('reno:0-2');ok('clés dépensées '+S.keys,S.keys>=1&&S.keys<=3);
+      ok('chapitre 2 fermé',!chapOpen(1));
+      // 3. pancarte jour 2 : bouton équipe, durée normale
+      if(lvQ.length)lvFlush(null);n=0;while($('#sheet.on [data-act="lvok"]')&&n++<9)act('lvok');act('harvestGo');ok('pancarte 40 s + équipe',!!$('#psign')&&$('#psign').textContent.includes('40 s')&&!!$('#psign [data-act="team"]'));
+      const h0=S.today.harvest;act('team');ok('équipe récolte',S.today.harvest>h0&&S.next==='aprem'&&!!$('#psign'));
+      S.inv.frites=0;S.inv.patate=500;act('team');ok('équipe cuisine '+S.inv.frites,S.inv.frites>0&&S.next==='soir');
+      act('team');ok('équipe service 1 étoile',S.today.stars===1&&!!$('#sheet .rstars'));
+      // 4. habitants, soirées
+      S.lvl=12;S.phase='soir';S.pt=60;S.carte=['frites'];S.inv.frites=50;S.today=newToday(S.rep);S.night={k:'match',q:5,r:100,done:false,b:0};
+      const c=mk('normal','frites',0,'sit',.95,0);serveSit(c,false);ok('amitié Lucette '+S.vil[0],S.vil[0]>=3&&vilH(0)===1);
+      for(let i=0;i<4;i++){const x=mk('normal','frites',1,'sit',.9);serveSit(x,false);}ok('soirée match réussie',S.night.done);
+      S.night={k:'match',q:99,r:100,done:false,b:0};S.pt=39;serviceStep(.1);ok('but !',S.night.b===1&&S.rush>=10);
+      S.inv.frites=1e4;let vc=0;for(let i=0;i<400;i++){S.queue=[];arrive();if(S.queue[0]&&S.queue[0].vil!=null)vc++;}ok('habitants qui viennent '+vc,vc>15&&vc<120);
+      // 5. niveaux en file pendant le service
+      closeSheet();lvQ=[];S.lvl=6;S.xp=0;gainXP(xpNeed(6)+1);ok('niveau en file',lvQ.length===1&&!$('#sheet.on'));
+      S.phase='pause';S.next='plan';showSign('plan');ok('écran de niveau',$('#sheet').textContent.includes('Niveau 7')&&$('#sheet').textContent.includes('soirées spéciales'));
+      act('lvok');ok('puis la pancarte',!!$('#psign'));
+      // 6. ancienne partie
+      localStorage.setItem(KEY,JSON.stringify({v:5,day:9,lvl:4,money:100,seen:true}));const L=load();ok('ancienne partie sans tuto',L.tutOff===true&&L.v===7&&L.keys===0);localStorage.removeItem(KEY);
+    }catch(e){log.push('ERR '+e.message+' @ '+(e.stack||'').split('\n')[1]);}
+    setTimeout(()=>{document.title=log.join(' | ');},50);})();}
+},400);
+})();
+</script>

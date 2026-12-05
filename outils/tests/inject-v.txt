@@ -1,0 +1,20 @@
+<style>*,*::before,*::after{transition:none!important}</style>
+<script>try{for(const k in Snd)if(typeof Snd[k]==="function")Snd[k]=()=>{};}catch(e){}</script>
+<script>
+(function(){const q=new URLSearchParams(location.search),T=q.get('test');if(!T)return;
+const ALL=n=>{S.reno={};RENO.forEach((c,i)=>c.it.forEach((x,j)=>{if(i*4+j<n)S.reno[i+'-'+j]=1;}));BONC=null;};
+const mk=(k,d,seat,st,f,vil)=>{const c={id:S.qNo++,k,d,price:priceOf(d),t:PAT[k]*(f||.6),max:PAT[k],seed:(Math.random()*1e9)|0,seat,st};if(vil!=null){c.vil=vil;c.seed=VIL[vil].seed;}if(st==='eat'){c.e=2;c.pay=c.price;}S.queue.push(c);return c;};
+const frz=t=>setTimeout(()=>document.getAnimations().forEach(a=>{try{a.pause();a.currentTime=t;}catch(e){}}),60);
+setTimeout(()=>{
+  if(q.has('reno'))ALL(+q.get('reno'));
+  if(q.has('pal'))S.palier=+q.get('pal');
+  if(T==='v-pot'){hideTalk(true);S.tut.matin=1;hideSign(true);closeSheet();S.phase=q.get('ph')||'matin';S.pt=30;S.next=null;renderPhase();setTab('potager');setTimeout(()=>{hideSign(true);closeSheet();hideTalk(true);},500);}
+  if(T==='v-dom'){hideSign(true);closeSheet();S.phase=q.get('ph')||'plan';S.pt=30;renderPhase();setTab('domaine');setTimeout(()=>{hideSign(true);closeSheet();hideTalk(true);$('#screen').scrollTop=0;},500);}
+  if(T==='v-cui'){hideTalk(true);hideSign(true);closeSheet();S.phase='aprem';S.pt=40;renderPhase();setTab('cuisine');setTimeout(()=>{hideSign(true);closeSheet();},500);}
+  if(T==='v-mach'){hideSign(true);closeSheet();S.phase=q.get('ph')||'matin';S.pt=30;renderPhase();setTab('machines');setTimeout(()=>{hideSign(true);closeSheet();},500);}
+  if(T==='v-hall'){hideSign(true);closeSheet();S.phase='soir';S.pt=40;S.tables=6;S.queue=[];const d=S.carte[0];mk('normal',d,0,'sit',.8);mk('normal',d,1,'eat');mk('normal',d,2,'sit',.5,2);mk('normal',d,3,'eat');mk('normal',d,4,'sit',.9,0);renderPhase();setTab('salle');setTimeout(()=>{hideSign(true);closeSheet();},500);}
+  if(T==='v-fx'){hideTalk(true);S.tut.matin=1;hideSign(true);closeSheet();S.phase='matin';S.pt=30;renderPhase();setTab('potager');setTimeout(()=>{const pl=$('[data-tap]'),r=pl.getBoundingClientRect();popVeg(pl.dataset.tap,r.left+60,r.top+50);popVeg(pl.dataset.tap,r.left+70,r.top+40);starBurst(200,520);coinFly(300,420,4);heartPop(110,640);frz(+q.get('t')||300);},300);}
+  if(T==='v-scs'){hideSign(true);closeSheet();fxEl('scn',SCENES[q.get('p')]());}
+  if(T==='v-scn'){window.SCNHOLD=1;hideSign(true);closeSheet();sceneGo(q.get('p'),()=>{});frz(+q.get('t')||1200);}
+},400);})();
+</script>
