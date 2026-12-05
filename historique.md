@@ -1,5 +1,17 @@
 # Historique de Graine de Chef
 
+## 05/12/2026 — v5 : marché du matin, pancartes, défis, coup de feu du soir
+- Demandes de Julien : bien distinguer les 3 moments avec une belle pancarte et son explication ; les achats seulement
+  en début de journée (pas pendant la production) ; les nouvelles recettes aussi ; des défis pour gagner plus ;
+  un service du soir plus court et sans glisser les plats ; supprimer la négociation ; s'inspirer des jeux mobiles
+  qui marchent, pour que ce soit très addictif. Il a dit de mettre en ligne sans redemander.
+- Pancarte en bois à chaque moment (marché, récolte, mise en place, coup de feu), chrono lancé par son bouton.
+- Le « tableau du matin » devient **le marché** : seul moment pour acheter.
+- Soir : 60 s au lieu de 150, toucher le client pour servir, pourboires de vitesse, coup de feu tous les 8 clients,
+  bilan 1 à 3 étoiles avec bonus. Mise en place : 60 s au lieu de 70.
+- 3 défis par jour + coffre du chef ; cadeau du jour sur 7 jours d'affilée.
+- Négociation supprimée (client négociateur et bouton « Négocier » de la marchande).
+
 ## 05/12/2026 — v4.1 : le nouveau look (clients, salle, cuisine)
 - Demande de Julien : pousser l'esthétique et les détails pendant qu'il teste.
 - Clients : 6 coiffures, oreilles, sourcils, lunettes, boucles d'oreilles, 3 hauts (t-shirt, chemise, gilet), barbe.
