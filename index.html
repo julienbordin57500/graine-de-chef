@@ -438,7 +438,7 @@ body[data-phase=soir] #tint{background:#1F2257;opacity:.45}
 .cust.mad .cs{opacity:.82}
 .cust[data-st=eat] .cs{animation:munch .3s ease-in-out infinite alternate}
 .cust .say{display:none;position:absolute;left:32px;top:-6px;padding:2px 8px;background:#fff;border:2.5px solid var(--ink);border-radius:10px 10px 10px 3px;font:14px var(--fT);white-space:nowrap}
-.cust.talk .say{display:block}
+.cust.spk .say{display:block}
 .hall .walker{bottom:6px;z-index:5}
 @keyframes walkb{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-4px) rotate(3deg)}}
 @keyframes munch{from{transform:translateY(0)}to{transform:translateY(2px) scale(1.03,.97)}}
@@ -2215,8 +2215,8 @@ function visitor(txt,k){
   const h=$('.hall');if(!h||document.hidden||visN>=2)return;visN++;
   const el=document.createElement('div');el.className='cust vis';el.dataset.st='vis';el.innerHTML=`<div class="cs">${custSVG(Math.random()*1e9|0,k||'normal')}</div><div class="say">${txt}</div>`;h.appendChild(el);
   placeEl(el,ENTRY);el.style.opacity=0;el.offsetWidth;walkEl(el);placeEl(el,[23,30]);el.style.opacity=1;
-  setTimeout(()=>el.classList.add('talk'),700);
-  setTimeout(()=>{el.classList.remove('talk');walkEl(el);placeEl(el,ENTRY);el.style.opacity=0;},2100);
+  setTimeout(()=>el.classList.add('spk'),700);
+  setTimeout(()=>{el.classList.remove('spk');walkEl(el);placeEl(el,ENTRY);el.style.opacity=0;},2100);
   setTimeout(()=>{el.remove();visN--;},2900);
 }
 function flyDish(d,from,to){

@@ -97,6 +97,7 @@ try{
   const c2=S.queue.find(x=>x.st==='sit');if(c2){c2.k='indecis';c2.ch=0;c2.t=c2.max-3;const d0=c2.d;serviceStep(.01);ok('indécis change d\'avis',c2.ch===1&&c2.d!==d0);}else ok('indécis (pas de client)',false);
   S.carte=['frites'];renderTab();await W(50);const c3=S.queue.find(x=>x.st==='sit');if(c3){c3.d='frites';hallSync();const r3=custEl(c3).getBoundingClientRect();const s0=S.today.served;hallTap({clientX:r3.left+r3.width/2,clientY:r3.top+r3.height/2});ok('un seul plat : on touche le client',S.today.served>s0);}
   S.phase='plan';renderPhase();renderTab();ok('hors service : barre revenue',!document.body.classList.contains('svcfull'));
+  hideSign(true);closeSheet();S.phase='soir';S.pt=30;renderPhase();setTab('salle');await W(300);hideSign(true);closeSheet();visN=0;visitor('Trop cher','normal');await W(900);{const v=$('.cust.vis');ok('visiteur sans carré sombre ('+(!!$('.hall'))+','+(v&&getComputedStyle(v).backgroundColor)+')',!!v&&getComputedStyle(v).backgroundColor==='rgba(0, 0, 0, 0)'&&getComputedStyle(v).position==='absolute');}
 }catch(e){log.push('ERR '+e.message+' @ '+(e.stack||'').split('\n')[1]);}
 setTimeout(()=>{document.title=log.join(' | ');},50);},500);})();
 (function(){if(!/t9e=1/.test(location.search))return;setTimeout(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const log=[];const ok=(n,c)=>log.push((c?'OK ':'FAIL ')+n);addEventListener('error',e=>log.push('WERR '+e.message));

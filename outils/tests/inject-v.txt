@@ -8,6 +8,7 @@ const frz=t=>setTimeout(()=>document.getAnimations().forEach(a=>{try{a.pause();a
 setTimeout(()=>{
   if(q.has('reno'))ALL(+q.get('reno'));
   if(q.has('pal'))S.palier=+q.get('pal');
+  if(q.has('deco')){const L=q.get('deco').split(',');S.own[L[0]]=S.own[L[1]]=S.own[L[2]]=1;S.look.plafond=L[0];S.look.coin=L[1];S.look.centre=L[2];S.look.nappe=L[3]||'rouge';BONC=null;}
   if(T==='v-pot'){hideTalk(true);S.tut.matin=1;hideSign(true);closeSheet();S.phase=q.get('ph')||'matin';S.pt=30;S.next=null;renderPhase();setTab('potager');setTimeout(()=>{hideSign(true);closeSheet();hideTalk(true);},500);}
   if(T==='v-dom'){hideSign(true);closeSheet();S.phase=q.get('ph')||'plan';S.pt=30;renderPhase();setTab('domaine');setTimeout(()=>{hideSign(true);closeSheet();hideTalk(true);$('#screen').scrollTop=0;},500);}
   if(T==='v-cui'){hideTalk(true);hideSign(true);closeSheet();S.phase='aprem';S.pt=40;renderPhase();setTab('cuisine');setTimeout(()=>{hideSign(true);closeSheet();},500);}

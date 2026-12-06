@@ -1,5 +1,5 @@
 STATUT : EN COURS
-DERNIÈRE ACTIVITÉ : 2026-12-06 03:47 (session de 3 h 45 en cours)
+DERNIÈRE ACTIVITÉ : 2026-12-06 03:50 (session de 3 h 45 en cours)
 
 > **Session de 3 h 45 : si la dernière activité ci-dessus date de moins de 25 minutes, la session du soir travaille encore. Arrête-toi sans rien toucher.**
 
@@ -69,7 +69,7 @@ DERNIÈRE ACTIVITÉ après chaque publication. Si un point résiste plus de 20 m
 - [x] B3. (fait : `catTap`, `sons/miaou.mp3`) Un chat dans la salle (« Pistache »), avec un vrai miaulement CC0 de Freesound (même méthode que les autres sons,
   crédit dans `CREDITS`) : il dort dans le coin pendant le service ; le toucher fait un cœur et +1 de série, une fois par soir.
 - [x] B5. Pistache aussi dans l'aperçu de « Ma salle » (`sheetDeco`, `catSVG`).
-- [ ] B6. Vérifier en capture le décor au palier 0 (food truck) : guirlande, plante et nappes s'affichent bien ; corriger si un objet flotte.
+- [x] B6. (fait à 3 h 45 : déco du food truck correcte ; capture `shot.sh … "test=v-hall&demo=1&pal=0&deco=ampoules,plante,bougie"`) Vérifier en capture le décor au palier 0 (food truck) : guirlande, plante et nappes s'affichent bien ; corriger si un objet flotte.
 - [ ] B7. Robot d'équilibrage sur 15 jours (normal et `&skill=0.7`) : si la Brasserie arrive avant le jour 7 chez le joueur moyen, baisser doucement l'XP des plats (2 → 1,5).
 - [x] B8. (fait à 3 h 45 : `v9k.js`, ligne `.cn` du bilan) Le dimanche, rappeler les juges dans le bilan du soir (une ligne « Concours : X étoiles »).
 - [x] B4. (nappe noire faite ; objets en plus : pas fait, place limitée) Petit plus de « Ma salle » : un 6e choix de nappe (Vichy noir) et 2 objets à acheter de plus (une horloge au mur… seulement si la place le permet).
@@ -88,6 +88,7 @@ DERNIÈRE ACTIVITÉ après chaque publication. Si un point résiste plus de 20 m
 - 02 h 18 : chasse aux bugs avec un robot qui touche tout au hasard (`outils/tests/inject-monkey.txt`, `e2e.sh "monkey=1&demo=1" inject-monkey.txt 120000`) : 0 erreur sur 40+ jours, dimanche et petit écran compris. Correctif : nouvelle partie = bonus remis à zéro. B5 fait.
 
 - 03 h 47 : session de 3 h 45 : la branche `v9-chantier` était en retard, avancée sur `main`. B8 fait et publié (ligne « Concours » dans le bilan du soir, test t9f complété). Toutes les suites et le robot au hasard passent.
+- 03:50 : B6 vérifié en capture (guirlande, plante, bougies, nappes bien placées au food truck). **Vrai bug des rectangles trouvé** : le client de passage (« Trop cher ») prenait la classe `.talk` de la fenêtre de Mamie (voile sombre, position fixe) → carré sombre autour de lui. Classe renommée `spk` (patches.py), test ajouté dans t9k. Publié.
 
 ## Comment travailler
 - Lire `CLAUDE.md` (repères dans `index.html`, chercher avec `grep`, ne pas tout relire).

@@ -78,3 +78,7 @@ rep("cnt:{last:'',on:null,med:{}},","cnt:{last:'',on:null,med:{}},wx:'soleil',")
 rep("'Rien de spécial au village aujourd\\'hui.'}</div></div></div>`;","'Rien de spécial au village aujourd\\'hui.'}</div></div></div>`+wxCard();")
 # --- correctif : nouvelle partie = bonus de rénovation remis à zéro, météo et décor rafraîchis ---
 rep("S=fresh();Object.assign(S,{music:m,sound:s,opt:o,pwa:1,seen:true}","S=fresh();BONC=null;setTimeout(()=>{try{wxSync();}catch(e){}},0);Object.assign(S,{music:m,sound:s,opt:o,pwa:1,seen:true}")
+# --- correctif (3 h 45) : le client de passage (« Trop cher ») prenait la classe .talk de la fenêtre de Mamie = carré sombre ---
+rep("setTimeout(()=>el.classList.add('talk'),700);","setTimeout(()=>el.classList.add('spk'),700);")
+rep("el.classList.remove('talk');walkEl(el)","el.classList.remove('spk');walkEl(el)")
+rep(".cust.talk .say{display:block}",".cust.spk .say{display:block}")
