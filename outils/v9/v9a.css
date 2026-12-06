@@ -34,7 +34,7 @@ textarea.code::placeholder{color:#B5A68F}
 body.bigt #sheet>*,body.bigt .tk-b,body.bigt .ps-board{zoom:1.12}
 body.calm #bg *,body.calm .dhero *,body.calm .msc *,body.calm .plot .crop,body.calm .med.run>svg,body.calm .card.busy .med.big>svg,body.calm .amb i,body.calm .ph-matin .phi svg,body.calm .plate .stm,body.calm .fire{animation:none!important}
 /* ===== v9 : production ===== */
-.pseg{display:flex;gap:8px;margin:0 0 12px;padding:5px;background:rgba(46,34,25,.18);border-radius:20px}
+.pseg{display:flex;gap:8px;margin:0 0 12px;padding:5px;background:rgba(46,34,25,.5);border-radius:20px}
 .pseg button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:15px;font:18px var(--fT);color:var(--cream);text-shadow:0 2px 0 rgba(46,34,25,.5)}
 .pseg button svg{width:30px;height:30px}
 .pseg button.on{background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);text-shadow:none}

@@ -1,5 +1,5 @@
 STATUT : EN COURS
-DERNIÈRE ACTIVITÉ : 2026-12-06 01:05 (session en cours, ne pas lancer de 2e session avant 25 min sans activité)
+DERNIÈRE ACTIVITÉ : 2026-12-06 02:13 (session en cours, ne pas lancer de 2e session avant 25 min sans activité)
 
 > **Session de 3 h 45 : si la dernière activité ci-dessus date de moins de 25 minutes, la session du soir travaille encore. Arrête-toi sans rien toucher.**
 
@@ -68,7 +68,7 @@ DERNIÈRE ACTIVITÉ après chaque publication. Si un point résiste plus de 20 m
 - [x] B2. Deux histoires de demande de plus par habitant (`REQT` devient une liste par habitant, tirée au hasard).
 - [x] B3. (fait : `catTap`, `sons/miaou.mp3`) Un chat dans la salle (« Pistache »), avec un vrai miaulement CC0 de Freesound (même méthode que les autres sons,
   crédit dans `CREDITS`) : il dort dans le coin pendant le service ; le toucher fait un cœur et +1 de série, une fois par soir.
-- [ ] B4. Petit plus de « Ma salle » : un 6e choix de nappe (Vichy noir) et 2 objets à acheter de plus (une horloge au mur… seulement si la place le permet).
+- [x] B4. (nappe noire faite ; objets en plus : pas fait, place limitée) Petit plus de « Ma salle » : un 6e choix de nappe (Vichy noir) et 2 objets à acheter de plus (une horloge au mur… seulement si la place le permet).
 
 ## Où j'en suis
 (mis à jour à chaque étape)
@@ -80,6 +80,7 @@ DERNIÈRE ACTIVITÉ après chaque publication. Si un point résiste plus de 20 m
 - 00 h 52 : H fini et publié : météo du jour selon la saison (soleil, nuages, pluie, orage, brouillard, neige), au tableau du matin, calque animé derrière l'interface, son de pluie, tonnerre. Test : `WS=390,844 e2e.sh "t9h=1&demo=1" inject-v9.txt 9000`. Suite : I (carte du village) puis G.
 - 00 h 54 : I fini et publié : carte du village (Domaine → « Voir la carte du village »), 8 maisons, fiche de l'habitant, point rose = demande, météo du jour en coin. Test : `WS=390,844 e2e.sh "t9i=1&demo=1" inject-v9.txt 6000`. Suite : G (animaux légers).
 - 01 h 03 : G fait (cris des animaux), Mamie présente les nouveautés aux anciennes parties (`S.tut.v9`), service sur petit iPhone corrigé (tables et clients rangés par rangée, `custZ`), B1 et B2 faits. Reste B3, B4 pour la session de 3 h 45.
+- 02 h 13 : Julien réveillé (« améliore encore, publie directement »). Fait : rappels au tableau du matin et en cuisine, météo dans la barre du haut, bouton Potager/Cuisine plus lisible. Idées libres pour la suite si du crédit reste : voir « Comment travailler ».
 
 ## Comment travailler
 - Lire `CLAUDE.md` (repères dans `index.html`, chercher avec `grep`, ne pas tout relire).

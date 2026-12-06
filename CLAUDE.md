@@ -44,6 +44,8 @@ Jeu idle / clicker de Julien (pour lui seul pour l'instant), sur iPhone dans Saf
 - **Animaux** (léger, `v9i.js`) : vrais cris à la récolte des œufs, de la viande, du fromage, des truffes, et basse-cour au potager.
 - **Pistache, le chat du resto** (`v9i.js`, `catTap`, son `sons/miaou.mp3` CC0) : dort dans la salle pendant le service (dès le jour 3) ;
   une caresse par soir = +1 à la série (`S.today.cat`). **Mamie présente les nouveautés** une fois aux parties déjà commencées (`NEWS9`, `S.tut.v9`).
+- Rappels (`v9j.js`) : demande en cours et concours du dimanche au tableau du matin (`reqMini`, `cntCard`), demande rappelée en cuisine
+  pendant la production (`.rqmini`), météo du jour en petit dans la barre du haut (`phWx`). Nappe noire ajoutée.
 - Petits iPhone : service compact sous 720 px de haut ; tables et clients rangés par rangée (`custZ`) pour toucher le bon client.
 - XP : la récolte donne 0,6 par tape, chaque plat cuisiné 2 (la récolte étant plus rare, le niveau 2 reste atteint le jour 1).
 - Tests : `outils/tests/e2e.sh "t9k=1&demo=1"` (service), `t9e` (déco, demandes), `t9f` (+`&dimanche=1`), `t9h` (météo), `t9i` (carte),

@@ -5,6 +5,9 @@
 setTimeout(()=>{hideTalk(true);hideSign(true);closeSheet();
   if(T==='v9-wx'){S.wx=q.get('wx')||'pluie';wxSync();setTimeout(()=>{hideSign(true);hideTalk(true);closeSheet();if(q.get('sheet'))setTimeout(sheetPlan,350);setTab('potager');},300);}
   if(T==='v9-map'){S.vil={0:9,1:4,3:2,6:16,7:5};S.own={confiture:1};S.req={v:7,d:'pain',q:6,until:S.day+1,reward:156};S.wx='pluie';setTimeout(()=>{hideSign(true);hideTalk(true);closeSheet();setTab('domaine');setTimeout(()=>ACT9.map(),200);},300);}
+  if(T==='v9-rap'){S.vil={7:5};S.req={v:7,d:'frites',q:20,until:S.day+1,reward:156,t:1};S.wx='pluie';S.cnt={last:'',on:null,med:{}};
+    if(q.get('cui')){S.tut.matin=1;S.tut.aprem=1;S.tutOff=true;S.phase='matin';S.pt=50;S.next=null;ripeFill();renderPhase();setTimeout(()=>{hideSign(true);closeSheet();hideTalk(true);setTab('cuisine');update();},400);}
+    else setTimeout(()=>{hideSign(true);hideTalk(true);closeSheet();renderPhase();setTimeout(sheetPlan,350);},300);}
   if(T==='v9-jres'){S.cnt={last:'',on:{n:3,done:2,pts:7,list:[4,3]},med:{argent:1}};setTimeout(()=>{hideSign(true);hideTalk(true);S.cnt.on.done=3;S.cnt.on.pts=11;S.cnt.on.list=[4,3,4];judgeEnd();},300);}
   if(T==='v9-deco'||T==='v9-svcd'||T==='v9-req'){S.own={bougie:1,plante:1,ampoules:1,bouquet:1};S.look={nappe:'bleu',mur:'sauge',nom:'Chez Julien',centre:'bouquet',coin:'plante',plafond:'ampoules'};S.vil={0:9,1:4,3:2,6:16,7:5};S.lvl=12;
     if(T==='v9-req'){S.phase='plan';S.carte=['frites','pain'];S.unlockedRecipes.pain=true;S.inv.pain=3;S.req={v:7,d:'pain',q:6,until:S.day+1,reward:156};setTab('salle');setTimeout(()=>{hideSign(true);closeSheet();hideTalk(true);renderTab();update();},300);}

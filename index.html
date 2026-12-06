@@ -708,7 +708,7 @@ textarea.code::placeholder{color:#B5A68F}
 body.bigt #sheet>*,body.bigt .tk-b,body.bigt .ps-board{zoom:1.12}
 body.calm #bg *,body.calm .dhero *,body.calm .msc *,body.calm .plot .crop,body.calm .med.run>svg,body.calm .card.busy .med.big>svg,body.calm .amb i,body.calm .ph-matin .phi svg,body.calm .plate .stm,body.calm .fire{animation:none!important}
 /* ===== v9 : production ===== */
-.pseg{display:flex;gap:8px;margin:0 0 12px;padding:5px;background:rgba(46,34,25,.18);border-radius:20px}
+.pseg{display:flex;gap:8px;margin:0 0 12px;padding:5px;background:rgba(46,34,25,.5);border-radius:20px}
 .pseg button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:15px;font:18px var(--fT);color:var(--cream);text-shadow:0 2px 0 rgba(46,34,25,.5)}
 .pseg button svg{width:30px;height:30px}
 .pseg button.on{background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);text-shadow:none}
@@ -809,6 +809,11 @@ body.calm #wx{animation:none!important}
 .card.vmi .vl-h svg{width:16px;height:15px}
 .vmd{margin-top:8px;padding-top:8px;border-top:2px dashed rgba(46,34,25,.2)}
 .btn.vmb{margin:0 0 12px}
+.phwx{display:inline-block;width:22px;height:22px;margin-left:6px;vertical-align:-4px}
+.phwx svg{width:100%;height:100%;display:block}
+.pev.rqp{margin-top:8px}
+.rqmini{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:6px 12px;background:#FFF6E6;border:2.5px solid var(--ink);border-radius:14px;font:500 14px/1.25 var(--f);color:var(--ink)}
+.rqmini svg{width:30px;height:30px;flex:none}
 </style>
 </head>
 <body data-tab="potager">
@@ -3466,6 +3471,19 @@ function catTap(el,e){if(S.phase!=='soir')return;Snd.meow();el.innerHTML=catSVG(
 document.addEventListener('pointerdown',e=>{const c=e.target.closest('.cat9');if(!c)return;e.stopPropagation();catTap(c,e);},true);
 CARNET.push(['heart','Pistache, le chat','Le soir, Pistache dort dans la salle. Une caresse par service : il ronronne et ta série gagne un client.']);
 CREDITS.push('Miaulement de Pistache : tuberatanka (Freesound, domaine public CC0).');
+/* ===== v9 : petits rappels (tableau du matin, cuisine, barre du haut) ===== */
+NAPPES.push(['noir','Noir','#3A2E25']);
+function reqMini(){const r=S.req;if(!r)return '';const V=VIL[r.v],left=r.until-S.day;
+  return `<div class="pev rqp"><div class="pev-ic">${art(r.d)}</div><div class="grow"><div class="nm">La demande de ${V.n}</div><div class="ds">${REC[r.d].n} × ${r.q} · ${left<=0?'dernier jour':`encore ${left+1} jours`} · à livrer depuis la salle</div></div></div>`;}
+const _wxCard=wxCard;wxCard=function(){return _wxCard()+reqMini()+cntCard();};
+/* En cuisine pendant la production : où en est la demande */
+const _vCui9=VIEWS.cuisine;VIEWS.cuisine=function(){const h=_vCui9(),r=S.req;if(!r||S.phase!=='matin')return h;
+  const m=`<div class="rqmini">${art(r.d)}<span>Pour ${VIL[r.v].n} : <b data-u="req"></b> ${REC[r.d].n.toLowerCase()}</span></div>`;
+  const i=h.indexOf('</div>',h.indexOf('class="pseg"'));const j=h.indexOf('</div>',i+6);return i>0?h.slice(0,i+6)+m+h.slice(i+6):m+h;};
+/* La météo du jour en petit dans la barre du haut */
+function phWx(){const pn=document.querySelector('.ph .pn');if(!pn||pn.querySelector('.phwx')||!WX[S.wx])return;pn.insertAdjacentHTML('beforeend',`<i class="phwx" aria-label="Météo : ${WX[S.wx].n}">${wxIco(S.wx)}</i>`);}
+const _renderPhase9=renderPhase;renderPhase=function(){_renderPhase9();phWx();};
+setTimeout(phWx,50);
 
 /* ================= Temps qui passe ================= */
 function catchUp(sec){
