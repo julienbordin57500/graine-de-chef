@@ -76,6 +76,7 @@ try{
   ok('barre du bas cachée',getComputedStyle($('.tabs')).display==='none');
   const sc=$('#screen');ok('sans défiler : '+sc.scrollHeight+'/'+sc.clientHeight,sc.scrollHeight<=sc.clientHeight+2);
   ok('3 plats au passe',document.querySelectorAll('.tok2').length===3);
+  {const ct=$('.hall .cat9');const c0=S.combo;if(ct){catTap(ct,{});catTap(ct,{});}ok('Pistache : série +1 une fois',!!ct&&S.combo===c0+1);}
   S.acc=0;S.carte.forEach(d=>S.prices[d]=.8);for(let i=0;i<20&&S.queue.filter(c=>c.st==='sit').length<3;i++){arrive();step(.02,true);}hallSync();await W(50);
   const sit=S.queue.filter(c=>c.st==='sit');ok('clients assis : '+sit.length,sit.length>=2);
   ok('bulles sans masque',[...document.querySelectorAll('.hall .bub svg')].every(v=>!/mask|shdG/.test(v.innerHTML)));

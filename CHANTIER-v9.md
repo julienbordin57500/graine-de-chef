@@ -1,5 +1,5 @@
 STATUT : EN COURS
-DERNIÈRE ACTIVITÉ : 2026-12-06 01:03 (session en cours, ne pas lancer de 2e session avant 25 min sans activité)
+DERNIÈRE ACTIVITÉ : 2026-12-06 01:05 (session en cours, ne pas lancer de 2e session avant 25 min sans activité)
 
 > **Session de 3 h 45 : si la dernière activité ci-dessus date de moins de 25 minutes, la session du soir travaille encore. Arrête-toi sans rien toucher.**
 
@@ -66,7 +66,7 @@ DERNIÈRE ACTIVITÉ après chaque publication. Si un point résiste plus de 20 m
 - [x] B1. (fait à 01 h 05 : moyen J1 248 € N2, Bistrot J3, Brasserie J8 ; rapide Brasserie J6 : acceptable, rien changé) Équilibrage : relancer le robot (`outils/robot-equilibrage.html`, adapté v9) sur 12 jours (normal et `&skill=0.7`) ;
   le jour 1 doit donner le niveau 2, la Brasserie vers les jours 7 à 12. Ajuster doucement (`RIPE`, XP) si ça dérape.
 - [x] B2. Deux histoires de demande de plus par habitant (`REQT` devient une liste par habitant, tirée au hasard).
-- [ ] B3. Un chat dans la salle (« Pistache »), avec un vrai miaulement CC0 de Freesound (même méthode que les autres sons,
+- [x] B3. (fait : `catTap`, `sons/miaou.mp3`) Un chat dans la salle (« Pistache »), avec un vrai miaulement CC0 de Freesound (même méthode que les autres sons,
   crédit dans `CREDITS`) : il dort dans le coin pendant le service ; le toucher fait un cœur et +1 de série, une fois par soir.
 - [ ] B4. Petit plus de « Ma salle » : un 6e choix de nappe (Vichy noir) et 2 objets à acheter de plus (une horloge au mur… seulement si la place le permet).
 
