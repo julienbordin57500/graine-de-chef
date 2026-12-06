@@ -1,5 +1,5 @@
 STATUT : EN COURS
-DERNIÈRE ACTIVITÉ : 2026-12-06 02:13 (session en cours, ne pas lancer de 2e session avant 25 min sans activité)
+DERNIÈRE ACTIVITÉ : 2026-12-06 02:14 (session du soir arrêtée : la session de 3 h 45 peut travailler)
 
 > **Session de 3 h 45 : si la dernière activité ci-dessus date de moins de 25 minutes, la session du soir travaille encore. Arrête-toi sans rien toucher.**
 
@@ -68,6 +68,10 @@ DERNIÈRE ACTIVITÉ après chaque publication. Si un point résiste plus de 20 m
 - [x] B2. Deux histoires de demande de plus par habitant (`REQT` devient une liste par habitant, tirée au hasard).
 - [x] B3. (fait : `catTap`, `sons/miaou.mp3`) Un chat dans la salle (« Pistache »), avec un vrai miaulement CC0 de Freesound (même méthode que les autres sons,
   crédit dans `CREDITS`) : il dort dans le coin pendant le service ; le toucher fait un cœur et +1 de série, une fois par soir.
+- [ ] B5. Pistache aussi dans l'aperçu de « Ma salle » (`sheetDeco`, `catSVG`).
+- [ ] B6. Vérifier en capture le décor au palier 0 (food truck) : guirlande, plante et nappes s'affichent bien ; corriger si un objet flotte.
+- [ ] B7. Robot d'équilibrage sur 15 jours (normal et `&skill=0.7`) : si la Brasserie arrive avant le jour 7 chez le joueur moyen, baisser doucement l'XP des plats (2 → 1,5).
+- [ ] B8. Le dimanche, rappeler les juges dans le bilan du soir (une ligne « Concours : X étoiles »).
 - [x] B4. (nappe noire faite ; objets en plus : pas fait, place limitée) Petit plus de « Ma salle » : un 6e choix de nappe (Vichy noir) et 2 objets à acheter de plus (une horloge au mur… seulement si la place le permet).
 
 ## Où j'en suis

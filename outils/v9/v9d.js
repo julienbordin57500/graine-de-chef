@@ -44,7 +44,7 @@ hallTap=function(e){if(S.phase!=='soir')return;const tg=dropTarget(e.clientX,e.c
   wrongDish(c);};
 ACT9.pick=d=>{if(PASS.c){const c=qFind(PASS.c);PASS.c=null;if(c&&c.st==='sit'&&S.phase==='soir'){PASS.d=d;if(c.d===d)serveSit(c,true);else wrongDish(c);passSync();return;}}
   PASS.d=PASS.d===d&&S.carte.length>1?null:d;Snd.plate(.5);passSync();const b=document.querySelector(`.tok2[data-dish="${d}"]`);if(b)b.animate([{transform:'translateY(0)'},{transform:'translateY(-8px) scale(1.06)'},{transform:'translateY(-6px)'}],{duration:220,easing:'ease-out'});};
-ACT9.ssub=k=>{salleSub=k;renderTab();};
+ACT9.ssub=k=>{if(k!==salleSub)Snd.tab();salleSub=k;renderTab();};
 /* Nouveaux clients : pressés (gros pourboire, peu de patience) et indécis (changent d'avis une fois) */
 PAT.presse=5.5;PAT.indecis=10;TAG.presse='Pressé';TAG.indecis='Hésite';
 const _serviceStep=serviceStep;serviceStep=function(dt){_serviceStep(dt);
