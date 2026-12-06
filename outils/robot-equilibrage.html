@@ -3,20 +3,27 @@
 const DAYS=+Qs.get('days')||15,SK=+Qs.get('skill')||1;
 setTimeout(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const out=[];
  try{
- const v7=typeof phT==='function',dur=p=>v7?phT(p):PH[p].t,R=Math.random;
+ const v9=typeof cookTap==='function',v7=typeof phT==='function',dur=p=>v7?phT(p):PH[p].t,R=Math.random;
  const clean=()=>{if(v7){lvQ=[];hideTalk(true);}hideSign(true);closeSheet();};
  const TAL={};const oc=credit;credit=function(a,l,d){const f=(new Error().stack.split('\n')[2]||'').trim().split(' ')[1]||'?';TAL[f]=(TAL[f]||0)+a;return oc(a,l,d);};
  S=fresh();S.seen=true;if(v7){S.tutOff=false;S.tut={matin:1,aprem:1,soir:1,plan:1,dom:1};}
  tab='potager';renderAll();clean();
  function runPhase(p){clean();startPhase(p);clean();const t=dur(p);let el=0,acc=0,sv=0,cl=0,mg=0;const dt=.1;
    while(S.phase===p&&el<t+1){
-     if(p==='matin'){acc+=dt;while(acc>=.25/SK){acc-=.25/SK;let id;
+     if(p==='matin'&&v9){acc+=dt;while(acc>=.25/SK){acc-=.25/SK;
+         const rp=RAW.filter(i=>S.unlockedItems[i]&&inSeason(i)&&(S.ripe[i]==null||S.ripe[i]>=1)),ck=S.carte.filter(id=>inSeason(id)&&(S.cook[id]!=null||canCook(id))).sort((a,b)=>(S.inv[a]||0)-(S.inv[b]||0));
+         if(goldVeg&&R()<.8){const e=document.querySelector(`.plot[data-tap="${goldVeg.id}"]`);if(e)harvest(goldVeg.id,e,{clientX:100,clientY:300});}
+         else if(crow&&R()<.6){const e=document.querySelector(`.plot[data-tap="${crow.id}"]`);if(e)harvest(crow.id,e,{clientX:100,clientY:300});}
+         else if(rp.length&&(!ck.length||R()<.55)){const id=rp[R()*rp.length|0],e=document.querySelector(`.plot[data-tap="${id}"]`);if(e)harvest(id,e,{clientX:100,clientY:300});}
+         else if(ck.length)cookTap(ck[0],document.body,{});}
+       if(S.offer&&S.offer.t<S.offer.max-2){if(R()<.5)offerSell(1);else offerEnd('Non merci');}}
+     else if(p==='matin'){acc+=dt;while(acc>=.25/SK){acc-=.25/SK;let id;
          if(goldVeg&&R()<.8)id=goldVeg.id;else if(crow&&R()<.6)id=crow.id;else{const ids=RAW.filter(i=>S.unlockedItems[i]&&inSeason(i));id=ids[R()*ids.length|0];}
          const e=document.querySelector(`.plot[data-tap="${id}"]`);if(e)harvest(id,e,{clientX:100,clientY:300});}
        if(S.offer&&S.offer.t<S.offer.max-2){if(R()<.5)offerSell(1);else offerEnd('Non merci');}}
      if(p==='aprem'){mg+=dt;if(mg>=5/SK){mg=0;const ds=S.carte.filter(id=>inSeason(id)&&canCook(id)).sort((a,b)=>(S.inv[a]||0)-(S.inv[b]||0));if(ds.length){const x=R();mgReward(ds[0],x<.4*SK?'parfait':x<.85?'ok':'rate');}}
        if(overEv&&R()<.1)saveOver(overEv.id);}
-     if(p==='soir'){sv+=dt;cl+=dt;if(sv>=.4/SK){sv=0;const c=S.queue.filter(c=>c.st==='sit').sort((a,b)=>a.t/a.max-b.t/b.max)[0];if(c)serveSit(c,false);}
+     if(p==='soir'){sv+=dt;cl+=dt;if(sv>=.4/SK*(v9&&S.carte.length>1?1.6:1)){sv=0;const c=S.queue.filter(c=>c.st==='sit').sort((a,b)=>a.t/a.max-b.t/b.max)[0];if(c)serveSit(c,false);}
        if(cl>=.7){cl=0;S.coins.slice().forEach(k=>{if(R()<.8)collect(k,false);});}
        const g=document.querySelector('.walker.gold');if(g&&R()<.05)goldCatch(g);}
      step(dt,true);el+=dt;}
@@ -39,7 +46,7 @@ setTimeout(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const out=[];
    clean();act('harvestGo');clean();}
  for(let d=0;d<DAYS;d++){
    if(d>0)market();
-   runPhase('matin');runPhase('aprem');if(S.order&&!S.order.done)orderDeliver();runPhase('soir');
+   runPhase('matin');if(!v9)runPhase('aprem');if(S.order&&!S.order.done)orderDeliver();runPhase('soir');
    const T=S.today;out.push(`J${S.day-1}:${Math.round(T.money)} tot${Math.round(S.money)} P${S.palier} N${S.lvl}${v7?' K'+S.keys+' R'+Object.keys(S.reno).length+(S.night?' '+S.night.k[0]+(S.night.done?'+':'-'):''):''} ${T.stars}* {${Object.entries(TAL).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>k+':'+Math.round(v)).join(',')}}`);for(const k in TAL)delete TAL[k];
    await W(5);}
  }catch(e){out.push('ERR '+e.message+' '+(e.stack||'').split('\n')[1]);}

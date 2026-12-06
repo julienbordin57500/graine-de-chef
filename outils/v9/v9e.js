@@ -72,7 +72,16 @@ ACT9.dbuy=id=>{const d=DECO[id];if(!d||S.own[id]||d.g!=null||S.money<d.c)return;
 ACT9.duse=id=>{const d=DECO[id];if(!d||!S.own[id])return;S.look[d.s]=S.look[d.s]===id?'':id;BONC=null;Snd.plate(.6);save();sheetDeco(true);if(tab==='salle')renderTab();};
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='dnom'){e.preventDefault();ACT9.dnom();}});
 /* ===== Les demandes des villageois : une histoire, un délai, un cadeau unique pour ta salle ===== */
-const REQT=['Ma petite-fille vient manger dimanche. Tu me prépares {q} {d} ?','C\'est le conseil municipal ce soir. Il me faut {q} {d} pour tout le monde.','Ma tournée est longue cette semaine. {q} {d} pour tenir le coup ?','Sortie scolaire demain ! Il me faudrait {q} {d} pour la classe.','C\'est mon anniversaire ! Je voudrais {q} {d}, s\'il te plaît.','Garde de nuit au cabinet : {q} {d} pour l\'équipe ?','Je pars pêcher à l\'aube. {q} {d} pour le bateau ?','Un mariage à fleurir samedi : {q} {d} pour les fleuristes ?'];
+const REQT=[
+  ['Ma petite-fille vient manger dimanche. Tu me prépares {q} {d} ?','Le club de belote se réunit chez moi. Il me faudrait {q} {d}.','J\'ai le dos en compote, je ne peux pas cuisiner. {q} {d}, mon petit ?'],
+  ['C\'est le conseil municipal ce soir. Il me faut {q} {d} pour tout le monde.','On inaugure le nouveau banc de la place ! {q} {d} pour le pot ?','Le préfet passe demain. Montrons-lui notre cuisine : {q} {d}.'],
+  ['Ma tournée est longue cette semaine. {q} {d} pour tenir le coup ?','Les collègues de la poste fêtent un départ. {q} {d} ?','Il pleut des cordes sur ma tournée. {q} {d} pour me réchauffer ?'],
+  ['Sortie scolaire demain ! Il me faudrait {q} {d} pour la classe.','Kermesse de l\'école samedi : {q} {d} pour le stand ?','Réunion des parents ce soir. {q} {d} pour les accueillir ?'],
+  ['C\'est mon anniversaire ! Je voudrais {q} {d}, s\'il te plaît.','On fait une cabane avec les copains. {q} {d} pour le goûter ?','J\'ai eu une bonne note ! Maman dit que j\'ai droit à {q} {d}.'],
+  ['Garde de nuit au cabinet : {q} {d} pour l\'équipe ?','Journée de vaccins demain, on n\'aura pas le temps de manger. {q} {d} ?','Une collègue part à la retraite. {q} {d} pour fêter ça ?'],
+  ['Je pars pêcher à l\'aube. {q} {d} pour le bateau ?','Concours de pêche au lac ce week-end ! {q} {d} pour les pêcheurs ?','J\'ai raté le gros brochet. Console-moi avec {q} {d}.'],
+  ['Un mariage à fleurir samedi : {q} {d} pour les fleuristes ?','La boutique fête ses dix ans ! {q} {d} pour les clientes ?','Grosse livraison de fleurs demain matin. {q} {d} pour l\'équipe ?']
+];
 function reqRoll(){const r=S.req;
   if(r&&S.day>r.until){const V=VIL[r.v];S.req=null;setTimeout(()=>toast(`${V.n} a fait sans toi cette fois. Une autre demande viendra.`),900);}
   if(S.req||!unl('vil')||S.day<3||Math.random()>.65)return;
@@ -81,9 +90,9 @@ function reqRoll(){const r=S.req;
   const ok=DISHES.filter(id=>S.unlockedRecipes[id]&&inSeason(id)&&REC[id].p<=S.palier);if(!ok.length)return;
   const f=vilFav(VIL[v]),d=ok.includes(f)?f:ok[Math.random()*ok.length|0];
   const q=Math.max(3,Math.round((4+Math.min(S.day,30)*.45)*Math.min(1.5,4/REC[d].t)));
-  S.req={v,d,q,until:S.day+2,reward:Math.round(q*fairOf(d)*2)};}
+  S.req={v,d,q,until:S.day+2,reward:Math.round(q*fairOf(d)*2),t:Math.random()*3|0};}
 function reqCard(){const r=S.req;if(!r)return '';const V=VIL[r.v],g=GIFT[r.v],left=r.until-S.day;
-  const dn=REC[r.d].n.toLowerCase(),txt=REQT[r.v].replace('{q} {d}',`${r.q} portions ${/^[aeéèiouyh]/.test(dn)?'d\'':'de '}${dn}`);
+  const dn=REC[r.d].n.toLowerCase(),txt=REQT[r.v][r.t||0].replace('{q} {d}',`${r.q} portions ${/^[aeéèiouyh]/.test(dn)?'d\'':'de '}${dn}`);
   return `<div class="card req"><div class="row"><div class="rq-pic">${custSVG(V.seed,'v'+r.v)}</div><div class="grow"><div class="nm">La demande de ${V.n}</div><div class="ds">« ${txt} »</div></div></div>`+
     `<div class="row rq-b"><div class="dish">${art(r.d)}</div><div class="grow"><div class="nm"><b data-u="req"></b> ${REC[r.d].n}</div><div class="ds">${left<=0?'Dernier jour':`Encore ${left+1} jours`} · ${eur(r.reward)}${S.own[g]?' et une clé':` et ${DECO[g].n.toLowerCase()}`}</div></div><button class="btn" data-act="reqGive" data-can="req">Donner</button></div></div>`;}
 ACT9.reqGive=()=>{const r=S.req;if(!r||(S.inv[r.d]||0)<r.q)return;const V=VIL[r.v],g=GIFT[r.v],had=!!S.own[g];

@@ -1,5 +1,5 @@
 STATUT : EN COURS
-DERNIÈRE ACTIVITÉ : 2026-12-06 00:54 (session en cours, ne pas lancer de 2e session avant 25 min sans activité)
+DERNIÈRE ACTIVITÉ : 2026-12-06 01:02 (session en cours, ne pas lancer de 2e session avant 25 min sans activité)
 
 > **Session de 3 h 45 : si la dernière activité ci-dessus date de moins de 25 minutes, la session du soir travaille encore. Arrête-toi sans rien toucher.**
 
@@ -55,9 +55,20 @@ Note de reprise. Une session programmée à 3 h 45 la lit et continue le travail
 - [x] D. Demandes des habitants
 - [x] E. Décoration de la salle
 - [x] F. Concours du dimanche
-- [ ] G. Animaux (léger)
+- [x] G. Animaux (léger) : vrais cris à la récolte + basse-cour au potager
 - [x] H. Météo
 - [x] I. Carte du village
+
+## Bonus pour la session de 3 h 45 (tout le demandé est fait et publié)
+Règles : un point à la fois ; **toutes** les suites de tests doivent passer avant chaque publication (liste dans « Comment tester ») ;
+pas de changement du format de sauvegarde qui casse une partie ; rien d'interdit par la charte ; arrêt à 4 h 50 ; mettre à jour
+DERNIÈRE ACTIVITÉ après chaque publication. Si un point résiste plus de 20 minutes, le laisser et passer au suivant.
+- [ ] B1. Équilibrage : relancer le robot (`outils/robot-equilibrage.html`, adapté v9) sur 12 jours (normal et `&skill=0.7`) ;
+  le jour 1 doit donner le niveau 2, la Brasserie vers les jours 7 à 12. Ajuster doucement (`RIPE`, XP) si ça dérape.
+- [x] B2. Deux histoires de demande de plus par habitant (`REQT` devient une liste par habitant, tirée au hasard).
+- [ ] B3. Un chat dans la salle (« Pistache »), avec un vrai miaulement CC0 de Freesound (même méthode que les autres sons,
+  crédit dans `CREDITS`) : il dort dans le coin pendant le service ; le toucher fait un cœur et +1 de série, une fois par soir.
+- [ ] B4. Petit plus de « Ma salle » : un 6e choix de nappe (Vichy noir) et 2 objets à acheter de plus (une horloge au mur… seulement si la place le permet).
 
 ## Où j'en suis
 (mis à jour à chaque étape)
