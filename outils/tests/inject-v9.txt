@@ -133,7 +133,7 @@ try{
   ok('plus de concours aujourd\'hui',!cntOpen());
   S.phase='plan';renderTab();ok('médaille dans la salle',!!$('.card.meds'));
   ok('médaille au mur',decoLayer().includes('302'));
-  S.cnt.last='';S.phase='pause';S.next='soir';startPhase('soir');await W(100);closeSheet();hideSign(true);S.cnt.on.n=3;S.cnt.on.done=1;S.cnt.on.list=[3];S.cnt.on.pts=3;endPhase();ok('fin du service : concours compté',!S.cnt.on&&S.cnt.last===dayKey());
+  S.cnt.last='';S.phase='pause';S.next='soir';startPhase('soir');await W(100);closeSheet();hideSign(true);S.cnt.on.n=3;S.cnt.on.done=1;S.cnt.on.list=[3];S.cnt.on.pts=3;endPhase();ok('fin du service : concours compté',!S.cnt.on&&S.cnt.last===dayKey());await W(900);ok('ligne concours au bilan',!!$('#sheet .recap .cn'));
 }catch(e){log.push('ERR '+e.message+' @ '+(e.stack||'').split('\n')[1]);}
 setTimeout(()=>{document.title=log.join(' | ');},50);},500);})();
 (function(){if(!/t9h=1/.test(location.search))return;setTimeout(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const log=[];const ok=(n,c)=>log.push((c?'OK ':'FAIL ')+n);addEventListener('error',e=>log.push('WERR '+e.message));

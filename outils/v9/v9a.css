@@ -30,7 +30,7 @@ textarea.code::placeholder{color:#B5A68F}
 .cred .ds{font-size:12.5px;line-height:1.4;margin:3px 0}
 .ps-fast .ps-l,.ps-fast .ps-tm{display:none}
 .cd{display:inline-grid;place-items:center;width:28px;height:28px;margin-left:10px;border-radius:50%;background:var(--cream);color:var(--ink);border:2.5px solid var(--ink);font:16px var(--fT);font-style:normal}
-.recap.short>div:not(:first-child):not(.big){display:none}
+.recap.short>div:not(:first-child):not(.big):not(.cn){display:none}
 body.bigt #sheet>*,body.bigt .tk-b,body.bigt .ps-board{zoom:1.12}
 body.calm #bg *,body.calm .dhero *,body.calm .msc *,body.calm .plot .crop,body.calm .med.run>svg,body.calm .card.busy .med.big>svg,body.calm .amb i,body.calm .ph-matin .phi svg,body.calm .plate .stm,body.calm .fire{animation:none!important}
 /* ===== v9 : production ===== */

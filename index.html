@@ -704,7 +704,7 @@ textarea.code::placeholder{color:#B5A68F}
 .cred .ds{font-size:12.5px;line-height:1.4;margin:3px 0}
 .ps-fast .ps-l,.ps-fast .ps-tm{display:none}
 .cd{display:inline-grid;place-items:center;width:28px;height:28px;margin-left:10px;border-radius:50%;background:var(--cream);color:var(--ink);border:2.5px solid var(--ink);font:16px var(--fT);font-style:normal}
-.recap.short>div:not(:first-child):not(.big){display:none}
+.recap.short>div:not(:first-child):not(.big):not(.cn){display:none}
 body.bigt #sheet>*,body.bigt .tk-b,body.bigt .ps-board{zoom:1.12}
 body.calm #bg *,body.calm .dhero *,body.calm .msc *,body.calm .plot .crop,body.calm .med.run>svg,body.calm .card.busy .med.big>svg,body.calm .amb i,body.calm .ph-matin .phi svg,body.calm .plate .stm,body.calm .fire{animation:none!important}
 /* ===== v9 : production ===== */
@@ -3487,6 +3487,13 @@ const _vCui9=VIEWS.cuisine;VIEWS.cuisine=function(){const h=_vCui9(),r=S.req;if(
 function phWx(){const pn=document.querySelector('.ph .pn');if(!pn||pn.querySelector('.phwx')||!WX[S.wx])return;pn.insertAdjacentHTML('beforeend',`<i class="phwx" aria-label="Météo : ${WX[S.wx].n}">${wxIco(S.wx)}</i>`);}
 const _renderPhase9=renderPhase;renderPhase=function(){_renderPhase9();phWx();};
 setTimeout(phWx,50);
+/* ===== v9 (3 h 45) : le dimanche, une ligne « Concours » dans le bilan du soir ===== */
+var CNTRES=null;
+const _judgeEnd2=judgeEnd;judgeEnd=function(quiet){const C=S.cnt.on;if(C){const m=MED.find(x=>C.pts>=x[3]);CNTRES={pts:C.pts,m:m?m[0]:''};}_judgeEnd2(quiet);};
+const _sheetPhaseEnd2=sheetPhaseEnd;sheetPhaseEnd=function(p){_sheetPhaseEnd2(p);const R=CNTRES;if(!R||p==='zz')return;CNTRES=null;
+  const box=document.querySelector('#sheet .recap');if(!box)return;const d=document.createElement('div');d.className='cn';
+  d.innerHTML=`<span>Concours${R.m?' · médaille '+(R.m==='or'?'d\'or':R.m==='argent'?'d\'argent':'de bronze'):''}</span><b>${R.pts} / 12 étoiles</b>`;
+  const big=box.querySelector('.big');box.insertBefore(d,big||null);};
 
 /* ================= Temps qui passe ================= */
 function catchUp(sec){
