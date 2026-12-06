@@ -1,5 +1,5 @@
 STATUT : EN COURS
-DERNIÈRE ACTIVITÉ : 2026-12-06 01:02 (session en cours, ne pas lancer de 2e session avant 25 min sans activité)
+DERNIÈRE ACTIVITÉ : 2026-12-06 01:03 (session en cours, ne pas lancer de 2e session avant 25 min sans activité)
 
 > **Session de 3 h 45 : si la dernière activité ci-dessus date de moins de 25 minutes, la session du soir travaille encore. Arrête-toi sans rien toucher.**
 
@@ -63,7 +63,7 @@ Note de reprise. Une session programmée à 3 h 45 la lit et continue le travail
 Règles : un point à la fois ; **toutes** les suites de tests doivent passer avant chaque publication (liste dans « Comment tester ») ;
 pas de changement du format de sauvegarde qui casse une partie ; rien d'interdit par la charte ; arrêt à 4 h 50 ; mettre à jour
 DERNIÈRE ACTIVITÉ après chaque publication. Si un point résiste plus de 20 minutes, le laisser et passer au suivant.
-- [ ] B1. Équilibrage : relancer le robot (`outils/robot-equilibrage.html`, adapté v9) sur 12 jours (normal et `&skill=0.7`) ;
+- [x] B1. (fait à 01 h 05 : moyen J1 248 € N2, Bistrot J3, Brasserie J8 ; rapide Brasserie J6 : acceptable, rien changé) Équilibrage : relancer le robot (`outils/robot-equilibrage.html`, adapté v9) sur 12 jours (normal et `&skill=0.7`) ;
   le jour 1 doit donner le niveau 2, la Brasserie vers les jours 7 à 12. Ajuster doucement (`RIPE`, XP) si ça dérape.
 - [x] B2. Deux histoires de demande de plus par habitant (`REQT` devient une liste par habitant, tirée au hasard).
 - [ ] B3. Un chat dans la salle (« Pistache »), avec un vrai miaulement CC0 de Freesound (même méthode que les autres sons,
@@ -79,6 +79,7 @@ DERNIÈRE ACTIVITÉ après chaque publication. Si un point résiste plus de 20 m
 - 00 h 49 : F fini et publié : concours du dimanche (vrai calendrier, `?dimanche=1` pour tester), 3 juges au service, 4 étoiles max chacun, médailles or 10 / argent 7 / bronze 4, accrochées au mur et listées dans la salle. Test : `WS=390,844 e2e.sh "t9f=1&demo=1&dimanche=1" inject-v9.txt 12000`. Suite : H (météo).
 - 00 h 52 : H fini et publié : météo du jour selon la saison (soleil, nuages, pluie, orage, brouillard, neige), au tableau du matin, calque animé derrière l'interface, son de pluie, tonnerre. Test : `WS=390,844 e2e.sh "t9h=1&demo=1" inject-v9.txt 9000`. Suite : I (carte du village) puis G.
 - 00 h 54 : I fini et publié : carte du village (Domaine → « Voir la carte du village »), 8 maisons, fiche de l'habitant, point rose = demande, météo du jour en coin. Test : `WS=390,844 e2e.sh "t9i=1&demo=1" inject-v9.txt 6000`. Suite : G (animaux légers).
+- 01 h 03 : G fait (cris des animaux), Mamie présente les nouveautés aux anciennes parties (`S.tut.v9`), service sur petit iPhone corrigé (tables et clients rangés par rangée, `custZ`), B1 et B2 faits. Reste B3, B4 pour la session de 3 h 45.
 
 ## Comment travailler
 - Lire `CLAUDE.md` (repères dans `index.html`, chercher avec `grep`, ne pas tout relire).

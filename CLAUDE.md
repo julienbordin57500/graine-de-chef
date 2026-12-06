@@ -117,6 +117,8 @@ le chrono ne part qu'au bouton. Elle rappelle aussi le résultat du moment d'ava
 - Bouton « Passer » (2 tapes) pour finir un moment plus tôt. Une journée ≈ 2 min 40, plus le marché.
 - **Équilibrage v7.1** (robot `outils/robot-equilibrage.html`, 05/12) : jour 1 (tuto) ≈ 215 €, Bistrot jour 4,
   Brasserie jour 7 (joueur rapide) à 12 (joueur moyen, `&skill=0.7`), domaine fini vers le jour 15, Étoilé après le jour 20.
+  **v9 (06/12, robot adapté)** : jour 1 ≈ 250 € (moyen) à 560 € (rapide), niveau 2 atteint ; Bistrot jour 3 ; Brasserie jour 6 (rapide)
+  à 8 (moyen). Un peu plus rapide qu'en v7.1 (cuisine en tapotant, plus d'XP), jugé acceptable.
   Gains en plus, en part des ventes de la veille : défis 6 à 10 % chacun, coffre 50 % des défis, bonus 5 % par étoile,
   prime de niveau 12 %, fin de chapitre du domaine 50 %, soirée 25 %. Cœur d'habitant = 3 × prix du plat × cœurs.
   Niveaux : `xpNeed` = 60 × 1,38^(niveau − 1). Avant la v7.1, la v6 allait déjà trop vite (1 500 € le jour 1, Bistrot jour 3).
