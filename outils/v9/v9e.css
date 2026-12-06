@@ -26,3 +26,4 @@
 .rq-b .dish svg{width:100%;height:100%}
 .cat9{position:absolute;left:51%;bottom:1%;width:13%;max-width:60px;z-index:8;cursor:pointer;touch-action:manipulation}
 .cat9 svg{width:100%;height:auto;display:block}
+.dprev .cat9{pointer-events:auto;width:12%}

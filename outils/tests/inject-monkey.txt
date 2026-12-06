@@ -1,0 +1,21 @@
+<style>*,*::before,*::after{transition:none!important}</style>
+<script>(function(){if(!/monkey=1/.test(location.search))return;const errs={};const add=m=>{errs[m]=(errs[m]||0)+1;};
+addEventListener('error',e=>add('ERR '+e.message+' @'+(e.lineno||'')));addEventListener('unhandledrejection',e=>add('REJ '+(e.reason&&e.reason.message||e.reason)));
+const BAN=/newGame|resetOk|reset|loadOk|loadCode|applySave|install|saveShare|saveCopy|reload|prestige|doPrestige/;
+setTimeout(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));let n=0,acts={};
+try{S.money=50000;S.keys=20;S.lvl=14;S.vil={0:5,1:5,2:5,3:5,4:5,5:5,6:5,7:5};
+for(let it=0;it<2500;it++){
+  const vis=[...document.querySelectorAll('[data-act]')].filter(b=>{if(b.disabled)return false;const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&!BAN.test(b.dataset.act);});
+  const R=Math.random();
+  try{
+  if(R<.45&&vis.length){const b=vis[Math.random()*vis.length|0];acts[b.dataset.act.split(':')[0]]=1;b.dispatchEvent(new MouseEvent('click',{bubbles:true}));}
+  else if(R<.6){const p=document.querySelectorAll('.plot[data-tap]');if(p.length){const e=p[Math.random()*p.length|0];harvest(e.dataset.tap,e,{clientX:100,clientY:300});}}
+  else if(R<.7){const c=document.querySelectorAll('[data-cook]');if(c.length){const e=c[Math.random()*c.length|0];cookTap(e.dataset.cook,e,{clientX:100,clientY:300});}}
+  else if(R<.85){const c=document.querySelectorAll('.hall .cust[data-st="sit"], .tok2, .cat9');if(c.length){const e=c[Math.random()*c.length|0],r=e.getBoundingClientRect();if(e.classList.contains('tok2'))e.click();else if(e.classList.contains('cat9'))catTap(e,{});else hallTap({clientX:r.left+r.width/2,clientY:r.top+r.height/2});}}
+  else if(R<.9){if($('#talk'))talkNext();else if($('#sheet.on'))closeSheet();}
+  else{const t=['potager','machines','cuisine','salle','domaine'][Math.random()*5|0];setTab(t);}
+  }catch(e){add('THROW '+e.message+' @'+((e.stack||'').split('\n')[1]||'').trim().slice(-60));}
+  step(.25,true);n++;if(it%50===0)await W(1);
+}
+}catch(e){add('FATAL '+e.message);}
+document.title='iters '+n+' jour '+S.day+' P'+S.palier+' | '+Object.entries(errs).map(([k,v])=>v+'x '+k).join(' | ')+' | actes: '+Object.keys(acts).length;},800);})();</script>

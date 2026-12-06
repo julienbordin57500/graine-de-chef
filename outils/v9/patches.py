@@ -76,3 +76,5 @@ rep("  if(v<0&&k==='normal'&&unl('defis')){","  if(JUDGE){k='juge';v=-1;JUDGE=0;
 # --- v9 bloc H : météo ---
 rep("cnt:{last:'',on:null,med:{}},","cnt:{last:'',on:null,med:{}},wx:'soleil',")
 rep("'Rien de spécial au village aujourd\\'hui.'}</div></div></div>`;","'Rien de spécial au village aujourd\\'hui.'}</div></div></div>`+wxCard();")
+# --- correctif : nouvelle partie = bonus de rénovation remis à zéro, météo et décor rafraîchis ---
+rep("S=fresh();Object.assign(S,{music:m,sound:s,opt:o,pwa:1,seen:true}","S=fresh();BONC=null;setTimeout(()=>{try{wxSync();}catch(e){}},0);Object.assign(S,{music:m,sound:s,opt:o,pwa:1,seen:true}")

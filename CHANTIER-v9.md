@@ -1,5 +1,5 @@
 STATUT : EN COURS
-DERNIÈRE ACTIVITÉ : 2026-12-06 02:14 (session du soir arrêtée : la session de 3 h 45 peut travailler)
+DERNIÈRE ACTIVITÉ : 2026-12-06 02:18 (session du soir arrêtée : la session de 3 h 45 peut travailler)
 
 > **Session de 3 h 45 : si la dernière activité ci-dessus date de moins de 25 minutes, la session du soir travaille encore. Arrête-toi sans rien toucher.**
 
@@ -68,7 +68,7 @@ DERNIÈRE ACTIVITÉ après chaque publication. Si un point résiste plus de 20 m
 - [x] B2. Deux histoires de demande de plus par habitant (`REQT` devient une liste par habitant, tirée au hasard).
 - [x] B3. (fait : `catTap`, `sons/miaou.mp3`) Un chat dans la salle (« Pistache »), avec un vrai miaulement CC0 de Freesound (même méthode que les autres sons,
   crédit dans `CREDITS`) : il dort dans le coin pendant le service ; le toucher fait un cœur et +1 de série, une fois par soir.
-- [ ] B5. Pistache aussi dans l'aperçu de « Ma salle » (`sheetDeco`, `catSVG`).
+- [x] B5. Pistache aussi dans l'aperçu de « Ma salle » (`sheetDeco`, `catSVG`).
 - [ ] B6. Vérifier en capture le décor au palier 0 (food truck) : guirlande, plante et nappes s'affichent bien ; corriger si un objet flotte.
 - [ ] B7. Robot d'équilibrage sur 15 jours (normal et `&skill=0.7`) : si la Brasserie arrive avant le jour 7 chez le joueur moyen, baisser doucement l'XP des plats (2 → 1,5).
 - [ ] B8. Le dimanche, rappeler les juges dans le bilan du soir (une ligne « Concours : X étoiles »).
@@ -85,6 +85,7 @@ DERNIÈRE ACTIVITÉ après chaque publication. Si un point résiste plus de 20 m
 - 00 h 54 : I fini et publié : carte du village (Domaine → « Voir la carte du village »), 8 maisons, fiche de l'habitant, point rose = demande, météo du jour en coin. Test : `WS=390,844 e2e.sh "t9i=1&demo=1" inject-v9.txt 6000`. Suite : G (animaux légers).
 - 01 h 03 : G fait (cris des animaux), Mamie présente les nouveautés aux anciennes parties (`S.tut.v9`), service sur petit iPhone corrigé (tables et clients rangés par rangée, `custZ`), B1 et B2 faits. Reste B3, B4 pour la session de 3 h 45.
 - 02 h 13 : Julien réveillé (« améliore encore, publie directement »). Fait : rappels au tableau du matin et en cuisine, météo dans la barre du haut, bouton Potager/Cuisine plus lisible. Idées libres pour la suite si du crédit reste : voir « Comment travailler ».
+- 02 h 18 : chasse aux bugs avec un robot qui touche tout au hasard (`outils/tests/inject-monkey.txt`, `e2e.sh "monkey=1&demo=1" inject-monkey.txt 120000`) : 0 erreur sur 40+ jours, dimanche et petit écran compris. Correctif : nouvelle partie = bonus remis à zéro. B5 fait.
 
 ## Comment travailler
 - Lire `CLAUDE.md` (repères dans `index.html`, chercher avec `grep`, ne pas tout relire).
