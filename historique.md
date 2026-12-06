@@ -7,6 +7,8 @@ Demandé par Julien : vraie appli plein écran qui marche sans réseau, sauvegar
 récolte rééquilibrée (les légumes repoussent). Puis, la même nuit : service du soir plein écran avec le passe (le bon plat au bon client, clients pressés et indécis),
 vrai bug des rectangles corrigé, « Ma salle » (nom du resto, nappes, murs, objets), demandes des villageois avec cadeaux uniques,
 concours du dimanche (médailles), météo du jour, carte du village, cris des animaux.
+Session de 3 h 45 : ligne « Concours » dans le bilan du dimanche, dernier carré sombre derrière les clients corrigé (client de passage « Trop cher »),
+déco du food truck vérifiée, robot d'équilibrage sur 15 jours (Brasserie jour 6 joueur rapide, jour 9 joueur moyen : rien changé).
 
 ## 05/12/2026 — v8 : décors vivants, domaine visible, salles par palier, scènes et nouveaux dessins
 - Demande de Julien : « améliore l'esthétique, que ce soit très joli, que ça donne envie de voir », puis « améliorer les graphismes ».

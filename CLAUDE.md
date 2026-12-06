@@ -32,6 +32,8 @@ Jeu idle / clicker de Julien (pour lui seul pour l'instant), sur iPhone dans Saf
   mauvais plat (`wrongDish`) = série à zéro et patience −1,5 s. Clients **pressés** (pourboire ×2) et **indécis** (changent d'avis une fois).
 - **Bug des rectangles** derrière les clients : c'étaient les styles `.k-noel` / `.k-riche` (fond des fiches) appliqués aux clients de la salle
   → `.cust.k-noel,.cust.k-riche{background:none}`. Les plats des bulles sont dessinés sans masque (`artF`).
+  Et le client de passage (« Trop cher », `visitor`) prenait la classe `.talk` de la fenêtre de Mamie (voile sombre) : renommée `spk` (06/12, 3 h 45).
+- Le dimanche, le bilan du soir a une ligne « Concours » (`v9k.js`).
 - **Ma salle** (`v9e.js`, `sheetDeco`, `S.look`, `S.own`) : nom du resto sur toutes les enseignes (`restoName`), nappes, murs ;
   14 objets (`DECO`) sur les tables / dans le coin / au plafond, chacun un petit bonus (passe par `bon()` → `decoB`).
 - **Demandes des villageois** (`S.req`, `reqRoll`, `reqCard`) : une histoire, 3 jours de délai, livrée depuis la salle ; récompense =

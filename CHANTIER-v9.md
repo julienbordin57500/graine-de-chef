@@ -1,5 +1,5 @@
-STATUT : EN COURS
-DERNIÈRE ACTIVITÉ : 2026-12-06 03:50 (session de 3 h 45 en cours)
+STATUT : TERMINÉ
+DERNIÈRE ACTIVITÉ : 2026-12-06 03:57 (session de 3 h 45 finie)
 
 > **Session de 3 h 45 : si la dernière activité ci-dessus date de moins de 25 minutes, la session du soir travaille encore. Arrête-toi sans rien toucher.**
 
@@ -70,7 +70,7 @@ DERNIÈRE ACTIVITÉ après chaque publication. Si un point résiste plus de 20 m
   crédit dans `CREDITS`) : il dort dans le coin pendant le service ; le toucher fait un cœur et +1 de série, une fois par soir.
 - [x] B5. Pistache aussi dans l'aperçu de « Ma salle » (`sheetDeco`, `catSVG`).
 - [x] B6. (fait à 3 h 45 : déco du food truck correcte ; capture `shot.sh … "test=v-hall&demo=1&pal=0&deco=ampoules,plante,bougie"`) Vérifier en capture le décor au palier 0 (food truck) : guirlande, plante et nappes s'affichent bien ; corriger si un objet flotte.
-- [ ] B7. Robot d'équilibrage sur 15 jours (normal et `&skill=0.7`) : si la Brasserie arrive avant le jour 7 chez le joueur moyen, baisser doucement l'XP des plats (2 → 1,5).
+- [x] B7. (fait à 3 h 56 : rapide Brasserie J6, moyen J9 : rien changé) Robot d'équilibrage sur 15 jours (normal et `&skill=0.7`) : si la Brasserie arrive avant le jour 7 chez le joueur moyen, baisser doucement l'XP des plats (2 → 1,5).
 - [x] B8. (fait à 3 h 45 : `v9k.js`, ligne `.cn` du bilan) Le dimanche, rappeler les juges dans le bilan du soir (une ligne « Concours : X étoiles »).
 - [x] B4. (nappe noire faite ; objets en plus : pas fait, place limitée) Petit plus de « Ma salle » : un 6e choix de nappe (Vichy noir) et 2 objets à acheter de plus (une horloge au mur… seulement si la place le permet).
 
@@ -89,6 +89,7 @@ DERNIÈRE ACTIVITÉ après chaque publication. Si un point résiste plus de 20 m
 
 - 03 h 47 : session de 3 h 45 : la branche `v9-chantier` était en retard, avancée sur `main`. B8 fait et publié (ligne « Concours » dans le bilan du soir, test t9f complété). Toutes les suites et le robot au hasard passent.
 - 03:50 : B6 vérifié en capture (guirlande, plante, bougies, nappes bien placées au food truck). **Vrai bug des rectangles trouvé** : le client de passage (« Trop cher ») prenait la classe `.talk` de la fenêtre de Mamie (voile sombre, position fixe) → carré sombre autour de lui. Classe renommée `spk` (patches.py), test ajouté dans t9k. Publié.
+- 03:57 : B7 fait (robot 15 jours : joueur rapide Brasserie J6, moyen J9, donc pas de baisse d'XP). Remarque pour plus tard : chez le robot rapide, la réputation plafonne vers 12-16 du jour 7 au jour 15 (l'Étoilé reste loin). CLAUDE.md et historique à jour. **Chantier terminé.** La relance de 3 h 45 était unique et est déjà désactivée.
 
 ## Comment travailler
 - Lire `CLAUDE.md` (repères dans `index.html`, chercher avec `grep`, ne pas tout relire).
